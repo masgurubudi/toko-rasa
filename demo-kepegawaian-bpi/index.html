@@ -127,7 +127,7 @@
       </div>
     </div>
     <div class="akun-demo">
-      <div class="judul-akun">Akun demo untuk dicoba:</div>
+      <div class="judul-akun">Akun demo siap pakai</div>
       <div class="baris-akun"><span class="peran">Pegawai:</span><code>pegawai@demo.yar</code><span>/</span><code>demo123</code></div>
       <div class="baris-akun"><span class="peran">Admin:</span><code>admin@demo.yar</code><span>/</span><code>admin123</code></div>
       <div class="peringatan"><strong>Perhatian:</strong> ini hanya demo. Jangan memasukkan data pegawai asli, password asli, atau berkas asli. Semua data contoh hanya tersimpan di perangkat ini.</div>
@@ -265,38 +265,46 @@
   </div>
   <div class="isi">
     <div class="kartu" style="margin-top:0">
-      <div class="profil-kepala">
+      <div style="display:flex;align-items:center;gap:16px">
         <div id="profil-foto"></div>
-        <label for="profil-foto-input" style="text-align:center">Unggah foto profil</label>
-        <input id="profil-foto-input" type="file" accept="image/*">
-        <p class="muted kecil">Foto diperkecil otomatis (maks. sekitar 200px) dan hanya tersimpan di perangkat ini.</p>
+        <div>
+          <div style="font-size:14px;line-height:20px;font-weight:600">Foto pegawai</div>
+          <div style="font-size:14px;line-height:20px;color:#5b7268">Foto ini tampil di menu utama menggantikan logo.</div>
+          <button type="button" id="tombol-unggah-foto" style="margin-top:8px;background:#e3f0ea;border:1px solid #cfe0d8;border-radius:12px;padding:10px 16px;font-size:14px;line-height:20px;font-weight:700;color:#065f46;cursor:pointer;font-family:inherit">Unggah Foto</button>
+          <input id="profil-foto-input" type="file" accept="image/jpeg,image/png,image/webp" style="display:none">
+        </div>
       </div>
       <div id="pesan-profil" class="pesan" role="alert"></div>
       <form id="form-profil">
         <label for="p-nama">Nama lengkap</label>
-        <input id="p-nama" type="text" required>
+        <input id="p-nama" type="text" placeholder="Nama lengkap beserta gelar" required>
         <label for="p-email">Email (dari akun)</label>
-        <input id="p-email" type="email" readonly>
+        <input id="p-email" type="email" readonly style="opacity:.7">
         <label for="p-lembaga">Lembaga / unit</label>
         <select id="p-lembaga"></select>
         <label for="p-amanah">Amanah saat ini</label>
-        <input id="p-amanah" type="text">
-        <label for="p-nipnik">NIP / NIK (contoh)</label>
-        <input id="p-nipnik" type="text">
-        <label for="p-ttl">Tempat, tanggal lahir</label>
-        <input id="p-ttl" type="text" placeholder="Contoh: Pacitan, 1 Januari 1990">
+        <select id="p-amanah"></select>
+        <label for="p-nohp">Nomor HP / WA</label>
+        <input id="p-nohp" type="tel" placeholder="08xx-xxxx-xxxx">
         <label for="p-alamat">Alamat</label>
         <textarea id="p-alamat" rows="2"></textarea>
-        <label for="p-nohp">Nomor HP / WA</label>
-        <input id="p-nohp" type="tel">
+        <label for="p-ttl">Tanggal lahir</label>
+        <input id="p-ttl" type="date">
+        <label for="p-mulai">Tanggal mulai bekerja</label>
+        <input id="p-mulai" type="date">
         <label for="p-pendidikan">Pendidikan terakhir</label>
         <input id="p-pendidikan" type="text" placeholder="Contoh: S1 Pendidikan Matematika">
+        <label for="p-status">Status pegawai</label>
+        <select id="p-status"></select>
         <button type="submit" class="btn">Simpan Profil</button>
       </form>
-      <h3 style="margin-top:24px">Berkas Pribadi</h3>
-      <p class="muted kecil">Pada demo ini yang disimpan nama berkas dan status unggahnya.</p>
-      <div id="daftar-berkas"></div>
     </div>
+    <div class="kartu-plain">
+      <h3>Berkas Pribadi</h3>
+      <p style="font-size:14px;line-height:20px;color:#5b7268;margin:4px 0 0">Pada demo ini yang disimpan nama berkas dan status unggahnya.</p>
+      <div id="daftar-berkas" style="margin-top:16px"></div>
+    </div>
+    <button type="button" class="btn btn-keluar" style="color:#065f46" id="profil-ganti-pw">Ganti Password</button>
   </div>
 </section>
 
@@ -398,16 +406,18 @@
 
 <script>
 "use strict";
-var KUNCI = "yar_demo_v1";
-var KUNCI_SESI = "yar_demo_v1_sesi";
-var LEMBAGA = ["SDIT","SMPIT","PP","SMABA","TOKIT","BMT","YAR"];
-var PEKAN = ["Pekan ke-1 Desember 2026","Pekan ke-2 Desember 2026","Pekan ke-3 Desember 2026","Pekan ke-4 Desember 2026"];
+var KUNCI = "yar_demo_v2";
+var KUNCI_SESI = "yar_demo_v2_sesi";
+var LEMBAGA = ["SDIT AR RAHMAH","SMPIT AR RAHMAH","PP AR RAHMAH","SMABA AR RAHMAH","PEGAWAI TOKIT","BMT","YAR"];
+var AMANAH = ["Kepala Sekolah","Wakil Kepala Sekolah","Guru Kelas","Guru Mapel","Guru BTA","Guru Tahfidz","Guru Diniyah","Pengasuh","Musyrif","Musyrifah","Kepala Asrama","Staf Tata Usaha","Staf Kebersihan","Staf Keamanan","Staf Dapur","Staf Sarana Prasarana","Pegawai Yayasan","Lainnya"];
+var STATUS_PEGAWAI = ["Pegawai Tetap","Pegawai Kontrak","Pegawai Honorer","Magang","Lainnya"];
+var PEKAN = ["Pekan ke-1: 5 Desember 2026","Pekan ke-2: 12 Desember 2026","Pekan ke-3: 19 Desember 2026","Pekan ke-4: 26 Desember 2026"];
 var BERKAS = [
   {kunci:"ktp", nama:"KTP"},
-  {kunci:"kk", nama:"KK (Kartu Keluarga)"},
-  {kunci:"ijazah", nama:"Ijazah"},
+  {kunci:"kk", nama:"KK"},
+  {kunci:"ijazah", nama:"Ijazah Terakhir"},
   {kunci:"sk", nama:"SK Pengangkatan"},
-  {kunci:"sertifikat", nama:"Sertifikat"}
+  {kunci:"sertifikat", nama:"Sertifikat Pendidik/Pelatihan"}
 ];
 var PILIHAN_SERing = ["Sering","Kadang-Kadang","Tidak Pernah"];
 var PILIHAN_YA_TIDAK = ["Ya","Tidak"];
@@ -446,18 +456,19 @@ function mutContoh(pegawaiId, pekan, subuh, tilawah, dhuha, tahajud, kajian, ber
 }
 function dataAwal(){
   var pegawai = [
-    {id:"p1", nama:"Contoh Pegawai Satu", email:"pegawai@demo.yar", lembaga:"SMPIT", amanah:"Guru Matematika", nipnik:"198001012005011001 (contoh)", ttl:"Pacitan, 1 Januari 1980 (contoh)", alamat:"Jl. Contoh No. 1, Pacitan (contoh)", nohp:"0812-0000-0001 (contoh)", pendidikan:"S1 Pendidikan Matematika (contoh)", foto:"", berkas:berkasAwal(["ktp","kk","ijazah"])},
-    {id:"p2", nama:"Contoh Pegawai Dua", email:"pegawai2@demo.yar", lembaga:"SDIT", amanah:"Guru Kelas", nipnik:"198502022010012002 (contoh)", ttl:"Pacitan, 2 Februari 1985 (contoh)", alamat:"Jl. Contoh No. 2, Pacitan (contoh)", nohp:"0812-0000-0002 (contoh)", pendidikan:"S1 PGSD (contoh)", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk"])},
-    {id:"p3", nama:"Contoh Pegawai Tiga", email:"pegawai3@demo.yar", lembaga:"PP", amanah:"Musyrif Pondok", nipnik:"199003032015011003 (contoh)", ttl:"Pacitan, 3 Maret 1990 (contoh)", alamat:"Jl. Contoh No. 3, Pacitan (contoh)", nohp:"0812-0000-0003 (contoh)", pendidikan:"S1 Pendidikan Agama Islam (contoh)", foto:"", berkas:berkasAwal(["ktp","ijazah"])},
-    {id:"p4", nama:"Contoh Pegawai Empat", email:"pegawai4@demo.yar", lembaga:"SMABA", amanah:"Guru Tahfidz", nipnik:"198804042012012004 (contoh)", ttl:"Pacitan, 4 April 1988 (contoh)", alamat:"Jl. Contoh No. 4, Pacitan (contoh)", nohp:"0812-0000-0004 (contoh)", pendidikan:"S1 Ilmu Al-Qur'an dan Tafsir (contoh)", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk","sertifikat"])},
-    {id:"p5", nama:"Contoh Pegawai Lima", email:"pegawai5@demo.yar", lembaga:"TOKIT", amanah:"Staf Toko", nipnik:"199505052018011005 (contoh)", ttl:"Pacitan, 5 Mei 1995 (contoh)", alamat:"Jl. Contoh No. 5, Pacitan (contoh)", nohp:"0812-0000-0005 (contoh)", pendidikan:"SMA (contoh)", foto:"", berkas:berkasAwal(["ktp","kk"])},
-    {id:"p6", nama:"Contoh Pegawai Enam", email:"pegawai6@demo.yar", lembaga:"BMT", amanah:"Staf Layanan BMT", nipnik:"199206062016012006 (contoh)", ttl:"Pacitan, 6 Juni 1992 (contoh)", alamat:"Jl. Contoh No. 6, Pacitan (contoh)", nohp:"0812-0000-0006 (contoh)", pendidikan:"S1 Ekonomi Syariah (contoh)", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk"])},
-    {id:"p7", nama:"Contoh Pegawai Tujuh", email:"pegawai7@demo.yar", lembaga:"YAR", amanah:"Staf Sekretariat Yayasan", nipnik:"198707072011012007 (contoh)", ttl:"Pacitan, 7 Juli 1987 (contoh)", alamat:"Jl. Contoh No. 7, Pacitan (contoh)", nohp:"0812-0000-0007 (contoh)", pendidikan:"S1 Administrasi (contoh)", foto:"", berkas:berkasAwal(["ktp","ijazah","sk"])},
-    {id:"p8", nama:"Contoh Admin YAR", email:"admin@demo.yar", lembaga:"YAR", amanah:"Admin Kepegawaian dan BPI", nipnik:"198308082008011008 (contoh)", ttl:"Pacitan, 8 Agustus 1983 (contoh)", alamat:"Jl. Contoh No. 8, Pacitan (contoh)", nohp:"0812-0000-0008 (contoh)", pendidikan:"S1 Manajemen (contoh)", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk","sertifikat"])}
+    {id:"p1", nama:"Ahmad Fauzi, S.Pd.", email:"pegawai@demo.yar", lembaga:"SMPIT AR RAHMAH", amanah:"Guru Mapel", ttl:"1990-05-17", mulai:"2018-07-16", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 1, Pacitan", nohp:"0812-3456-7801", pendidikan:"S1 Pendidikan Matematika", foto:"", berkas:berkasAwal(["ktp","kk","ijazah"])},
+    {id:"p2", nama:"Siti Maryam, S.Pd.I.", email:"siti.maryam@demo.yar", lembaga:"SDIT AR RAHMAH", amanah:"Guru Kelas", ttl:"1993-09-03", mulai:"2019-07-15", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 2, Pacitan", nohp:"0812-3456-7802", pendidikan:"S1 PGMI", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk"])},
+    {id:"p3", nama:"Muhammad Rizki, S.Pd.", email:"m.rizki@demo.yar", lembaga:"PP AR RAHMAH", amanah:"Musyrif", ttl:"1996-01-25", mulai:"2021-07-12", status:"Pegawai Kontrak", alamat:"Asrama Pondok, Pacitan", nohp:"0812-3456-7803", pendidikan:"S1 Pendidikan Agama Islam", foto:"", berkas:berkasAwal(["ktp","ijazah"])},
+    {id:"p4", nama:"Fatimah Zahra, S.Pd.", email:"fatimah.zahra@demo.yar", lembaga:"SMABA AR RAHMAH", amanah:"Guru Tahfidz", ttl:"1995-11-30", mulai:"2020-07-13", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 4, Pacitan", nohp:"0812-3456-7804", pendidikan:"S1 Ilmu Al-Qur'an dan Tafsir", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk","sertifikat"])},
+    {id:"p5", nama:"Abdullah Hasan", email:"abdullah.hasan@demo.yar", lembaga:"BMT", amanah:"Pegawai Yayasan", ttl:"1988-07-19", mulai:"2016-01-04", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 5, Pacitan", nohp:"0812-3456-7805", pendidikan:"S1 Ekonomi Syariah", foto:"", berkas:berkasAwal(["ktp","kk"])},
+    {id:"p6", nama:"Nur Aisyah, A.Md.", email:"nur.aisyah@demo.yar", lembaga:"PEGAWAI TOKIT", amanah:"Staf Tata Usaha", ttl:"1998-04-08", mulai:"2022-08-01", status:"Pegawai Kontrak", alamat:"Jl. Contoh No. 6, Pacitan", nohp:"0812-3456-7806", pendidikan:"D3 Administrasi", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk"])},
+    {id:"p7", nama:"Yusuf Ibrahim, M.Pd.", email:"yusuf.ibrahim@demo.yar", lembaga:"SMPIT AR RAHMAH", amanah:"Wakil Kepala Sekolah", ttl:"1986-12-21", mulai:"2014-07-14", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 7, Pacitan", nohp:"0812-3456-7807", pendidikan:"S2 Manajemen Pendidikan", foto:"", berkas:berkasAwal(["ktp","ijazah","sk"])},
+    {id:"p8", nama:"Khadijah Nur, S.Pd.", email:"khadijah.nur@demo.yar", lembaga:"SDIT AR RAHMAH", amanah:"Guru BTA", ttl:"1994-02-14", mulai:"2019-01-07", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 8, Pacitan", nohp:"0812-3456-7808", pendidikan:"S1 Pendidikan Bahasa Arab", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk","sertifikat"])},
+    {id:"p9", nama:"Admin Yayasan (Contoh)", email:"admin@demo.yar", lembaga:"BMT", amanah:"Pegawai Yayasan", ttl:"1985-03-12", mulai:"2015-07-01", status:"Pegawai Tetap", alamat:"Pacitan, Jawa Timur", nohp:"0812-0000-0001", pendidikan:"S1", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk","sertifikat"])}
   ];
   var users = [
     {email:"pegawai@demo.yar", password:"demo123", peran:"pegawai", pegawaiId:"p1", wajibGanti:false},
-    {email:"admin@demo.yar", password:"admin123", peran:"admin", pegawaiId:"p8", wajibGanti:false}
+    {email:"admin@demo.yar", password:"admin123", peran:"admin", pegawaiId:"p9", wajibGanti:false}
   ];
   var mutabaah = [
     mutContoh("p1",0,5,2,4,3,"Hadir",14,4,"Sering","Kadang-Kadang","Ya","Ya","Ya","Ya","Ya","Contoh Naqib Satu"),
@@ -471,8 +482,8 @@ function dataAwal(){
     mutContoh("p6",0,3,1,2,1,"Tidak Hadir",8,2,"Kadang-Kadang","Tidak Pernah","Tidak","Ya","Ya","Ya","Tidak",""),
     mutContoh("p6",1,4,1.5,3,2,"Hadir",11,3,"Kadang-Kadang","Kadang-Kadang","Ya","Ya","Ya","Ya","Ya","Contoh Naqib Enam"),
     mutContoh("p7",0,5,2.5,4,3,"Hadir",15,4,"Sering","Kadang-Kadang","Ya","Tidak","Ya","Tidak","Ya","Contoh Naqib Tujuh"),
-    mutContoh("p8",0,6,3,5,4,"Hadir",17,5,"Sering","Sering","Ya","Ya","Ya","Ya","Ya","Contoh Naqib Delapan"),
-    mutContoh("p8",1,6,3,6,4,"Hadir",18,5,"Sering","Kadang-Kadang","Ya","Ya","Ya","Ya","Ya","Contoh Naqib Delapan")
+    mutContoh("p9",0,6,3,5,4,"Hadir",17,5,"Sering","Sering","Ya","Ya","Ya","Ya","Ya","Contoh Naqib Delapan"),
+    mutContoh("p9",1,6,3,6,4,"Hadir",18,5,"Sering","Kadang-Kadang","Ya","Ya","Ya","Ya","Ya","Contoh Naqib Delapan")
   ];
   return {users:users, pegawai:pegawai, mutabaah:mutabaah};
 }
@@ -561,7 +572,7 @@ function renderProfil(){
   $("profil-foto").innerHTML = htmlFoto(p);
   $("p-nama").value = p.nama; $("p-email").value = p.email;
   $("p-lembaga").value = p.lembaga; $("p-amanah").value = p.amanah;
-  $("p-nipnik").value = p.nipnik; $("p-ttl").value = p.ttl;
+  $("p-ttl").value = p.ttl||""; $("p-mulai").value = p.mulai||""; $("p-status").value = p.status||"";
   $("p-alamat").value = p.alamat; $("p-nohp").value = p.nohp;
   $("p-pendidikan").value = p.pendidikan;
   renderBerkas(p);
@@ -570,10 +581,10 @@ function renderBerkas(p){
   var html = "";
   BERKAS.forEach(function(b){
     var sudah = !!(p.berkas && p.berkas[b.kunci]);
-    html += '<div class="baris"><div><strong>' + esc(b.nama) + '</strong><br>' +
-      '<span class="status">Status: ' + (sudah ? "✓ Terunggah" : "○ Belum terunggah") + '</span></div>' +
-      '<button type="button" class="btn btn-sekunder btn-kecil" data-unggah-berkas="' + b.kunci + '">' +
-      (sudah ? "Unggah Ulang (Simulasi)" : "Unggah (Simulasi)") + '</button></div>';
+    html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:#e3f0ea;border:1px solid #cfe0d8;border-radius:16px;padding:16px;margin-bottom:12px"><div><strong>' + esc(b.nama) + '</strong><br>' +
+      '<span style="font-size:14px;color:#5b7268">' + (sudah ? esc(b.nama.replace(/[^A-Za-z]+/g,"_") + "_contoh.pdf") : "Belum ada berkas") + '</span><br>' +
+      '<span style="display:inline-block;margin-top:8px;padding:2px 12px;border-radius:999px;font-size:12px;line-height:16px;font-weight:700;background:' + (sudah ? "#dcfce7;color:#166534" : "#fef3c7;color:#b45309") + '">' + (sudah ? "✓ Sudah Diunggah" : "Belum Diunggah") + '</span></div>' +
+      '<button type="button" data-unggah-berkas="' + b.kunci + '" style="background:#fff;border:1px solid #cfe0d8;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700;color:#065f46;cursor:pointer;font-family:inherit">' + (sudah ? "Ganti" : "Unggah") + '</button></div>';
   });
   $("daftar-berkas").innerHTML = html;
 }
@@ -670,8 +681,7 @@ function renderDetail(){
     '<tr><th>Email</th><td>' + esc(p.email) + '</td></tr>' +
     '<tr><th>Lembaga</th><td>' + esc(p.lembaga) + '</td></tr>' +
     '<tr><th>Amanah</th><td>' + esc(p.amanah) + '</td></tr>' +
-    '<tr><th>NIP / NIK</th><td>' + esc(p.nipnik) + '</td></tr>' +
-    '<tr><th>Tempat, tanggal lahir</th><td>' + esc(p.ttl) + '</td></tr>' +
+    '<tr><th>Tanggal lahir</th><td>' + esc(p.ttl) + '</td></tr>' +
     '<tr><th>Alamat</th><td>' + esc(p.alamat) + '</td></tr>' +
     '<tr><th>No. HP</th><td>' + esc(p.nohp) + '</td></tr>' +
     '<tr><th>Pendidikan terakhir</th><td>' + esc(p.pendidikan) + '</td></tr></table>';
@@ -911,7 +921,7 @@ $("form-profil").addEventListener("submit", function(e){
   var nama = $("p-nama").value.trim();
   if(!nama){ pesan("pesan-profil","Nama lengkap tidak boleh kosong.",false); return; }
   p.nama = nama; p.lembaga = $("p-lembaga").value; p.amanah = $("p-amanah").value.trim();
-  p.nipnik = $("p-nipnik").value.trim(); p.ttl = $("p-ttl").value.trim();
+  p.ttl = $("p-ttl").value; p.mulai = $("p-mulai").value; p.status = $("p-status").value;
   p.alamat = $("p-alamat").value.trim(); p.nohp = $("p-nohp").value.trim();
   p.pendidikan = $("p-pendidikan").value.trim();
   simpanDB();
@@ -991,7 +1001,11 @@ $("form-mutabaah").addEventListener("submit", function(e){
 
 /* ---------- Mulai ---------- */
 muatDB();
-isiPilihan("p-lembaga", LEMBAGA, "YAR");
+isiPilihan("p-lembaga", LEMBAGA, "SMPIT AR RAHMAH");
+isiPilihan("p-amanah", AMANAH, "Guru Mapel");
+isiPilihan("p-status", STATUS_PEGAWAI, "Pegawai Tetap");
+document.getElementById("tombol-unggah-foto").addEventListener("click",function(){ document.getElementById("profil-foto-input").click(); });
+document.getElementById("profil-ganti-pw").addEventListener("click",function(){ tampil("view-ganti-password"); });
 isiPilihan("m-pekan", PEKAN, PEKAN[1]);
 isiPilihan("a-pekan", PEKAN, PEKAN[1]);
 isiPilihan("m-kahfi", PILIHAN_SERing, "Sering");
