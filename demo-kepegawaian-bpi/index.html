@@ -3,69 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
 <title>Sistem Kepegawaian dan BPI YAR — Versi Demo</title>
 <style>
+  :root{color-scheme:light;--hijau-tua:#064e3b;--teal:#0f766e;--teks:#17352a;--muted:#5f7268;--garis:#d9e4dc;--krem:#fef3c7;--krem-teks:#b45309;--mint:#eef6f1;--ubin:#e3f0e8;--merah:#b91c1c}
   *{box-sizing:border-box}
-  :root{--hijau:#146c43;--hijau2:#0f5132;--latar:#f2f5f3;--kartu:#fff;--teks:#1c2521;--muted:#5a6a62;--garis:#cfdad3;--peringatan:#7a4a00;--peringatan-bg:#fff4d6;--sukses-bg:#e2f2e7;--gagal-bg:#fbe4e4;--gagal:#7a1f1f}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);font-size:17px;line-height:1.5}
-  .wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
-  .kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:20px 18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-  h1{font-size:1.45rem;margin:.2em 0 .3em;text-align:center}
-  h2{font-size:1.2rem;margin:.2em 0 .6em}
-  h3{font-size:1.05rem;margin:1.1em 0 .5em;border-bottom:2px solid var(--garis);padding-bottom:4px}
-  .subjudul{text-align:center;color:var(--muted);margin:0 0 14px}
-  .logo{width:72px;height:72px;margin:6px auto 4px;border-radius:50%;background:var(--hijau);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;letter-spacing:1px}
-  .demo-label{display:block;text-align:center;font-weight:800;font-size:1.05rem;border:2px dashed var(--peringatan);background:var(--peringatan-bg);color:var(--peringatan);border-radius:12px;padding:10px;margin:12px 0}
-  .peringatan{background:var(--peringatan-bg);border:1px solid var(--peringatan);color:#4d3000;border-radius:12px;padding:12px 14px;margin:12px 0}
-  .akun-demo{background:#eef4f0;border:1px solid var(--garis);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:.98rem}
-  .akun-demo code{background:#fff;border:1px solid var(--garis);border-radius:6px;padding:1px 6px;font-size:.95rem;word-break:break-all}
-  label{display:block;font-weight:700;margin:14px 0 6px}
-  input,select,textarea{width:100%;padding:14px 12px;font-size:1.05rem;border:2px solid var(--garis);border-radius:12px;background:#fff;color:var(--teks)}
-  input:focus,select:focus,textarea:focus{outline:3px solid #9fd3b4;border-color:var(--hijau)}
+  html{color-scheme:light}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--mint);color:var(--teks);font-size:17px;line-height:1.5}
+  .wrap{max-width:560px;margin:0 auto;padding-bottom:42px}
+  .kepala-hijau{background:linear-gradient(140deg,#05402f 0%,#065f46 55%,#0f766e 100%);color:#fff;padding:26px 22px 66px}
+  .isi{padding:0 18px}
+  .kartu{background:#fff;border-radius:28px;padding:24px 22px;margin:-44px 0 16px;box-shadow:0 10px 28px rgba(6,78,59,.13)}
+  .kartu-plain{background:#fff;border-radius:28px;padding:24px 22px;margin-bottom:16px;box-shadow:0 10px 28px rgba(6,78,59,.10)}
+  .demo-label{display:inline-block;background:var(--krem);color:var(--krem-teks);font-weight:700;font-size:.95rem;border-radius:999px;padding:7px 16px}
+  .kepala-atas{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .tanggal-kepala{color:#fff;font-size:.98rem;text-align:right;padding-top:6px}
+  h1.judul-login{font-size:2.25rem;line-height:1.15;margin:22px 0 8px;font-weight:800;color:#fff}
+  .subjudul-login{font-size:1.15rem;margin:0 0 14px;color:#fff}
+  .penjelasan-login{margin:0;color:rgba(255,255,255,.84);font-size:1.02rem}
+  h2.judul-halaman{font-size:1.7rem;line-height:1.2;margin:18px 0 8px;font-weight:800;color:#fff}
+  .penjelasan-halaman{margin:0;color:rgba(255,255,255,.84)}
+  .kembali{background:none;border:none;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;padding:6px 0 14px;text-decoration:underline;text-underline-offset:3px}
+  label{display:block;font-weight:700;margin:16px 0 7px;color:var(--teks)}
+  label:first-child{margin-top:0}
+  input,select,textarea{width:100%;padding:15px 14px;font-size:1.05rem;border:1.5px solid var(--garis);border-radius:14px;background:#fff;color:var(--teks);font-family:inherit}
+  input::placeholder,textarea::placeholder{color:#93a69b}
+  input:focus,select:focus,textarea:focus{outline:3px solid #a7d7c5;border-color:var(--teal)}
   .pw-wrap{position:relative}
   .pw-wrap input{padding-right:58px}
-  .eye-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:46px;height:46px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:10px;color:#33413a;padding:0}
-  .eye-btn:focus{outline:3px solid #9fd3b4}
+  .eye-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:46px;height:46px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:10px;color:#476155;padding:0}
+  .eye-btn:focus{outline:3px solid #a7d7c5}
   .eye-btn svg{width:27px;height:27px;pointer-events:none}
-  .btn{display:block;width:100%;padding:16px;font-size:1.1rem;font-weight:800;border:none;border-radius:14px;background:var(--hijau);color:#fff;cursor:pointer;margin-top:18px;text-align:center;text-decoration:none}
-  .btn:active{background:var(--hijau2)}
-  .btn-sekunder{background:#fff;color:var(--hijau2);border:2px solid var(--hijau)}
+  .btn{display:block;width:100%;padding:17px;font-size:1.12rem;font-weight:800;border:none;border-radius:16px;background:var(--teal);color:#fff;cursor:pointer;margin-top:20px;text-align:center;text-decoration:none;font-family:inherit}
+  .btn:active{background:var(--hijau-tua)}
+  .btn-sekunder{background:#fff;color:var(--hijau-tua);border:1.5px solid var(--garis);padding:13px;font-size:1rem;font-weight:700;border-radius:14px;margin-top:14px}
   .btn-kecil{width:auto;display:inline-block;padding:11px 18px;font-size:1rem;margin-top:8px}
-  .btn-keluar{background:#fff;color:var(--gagal);border:2px solid var(--gagal)}
-  .tautan-baris{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
-  .tautan-baris button{background:none;border:none;color:var(--hijau2);font-size:1.02rem;font-weight:700;text-decoration:underline;cursor:pointer;padding:8px 2px}
-  .pesan{display:none;border-radius:12px;padding:13px 15px;margin:14px 0;font-weight:700}
-  .pesan.sukses{display:block;background:var(--sukses-bg);border:2px solid var(--hijau);color:var(--hijau2)}
-  .pesan.gagal{display:block;background:var(--gagal-bg);border:2px solid var(--gagal);color:var(--gagal)}
-  .simulasi-email{border:2px solid #33413a;border-radius:14px;padding:16px;margin-top:16px;background:#fbfbf7}
+  .btn-keluar{background:#fff;color:var(--merah);border:none;border-radius:22px;padding:19px;font-size:1.12rem;box-shadow:0 8px 22px rgba(6,78,59,.10);margin-top:4px}
+  .tautan-baris{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .tautan-baris button{background:none;border:none;color:var(--hijau-tua);font-size:1.03rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 2px;font-family:inherit}
+  .akun-demo{background:#fffbeb;border:1.5px solid #fde68a;border-radius:22px;padding:18px 20px;margin-bottom:16px;color:#57431a}
+  .akun-demo .judul-akun{font-weight:800;margin-bottom:8px;color:#7c4a03}
+  .baris-akun{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:7px 0}
+  .baris-akun .peran{font-weight:700;min-width:64px}
+  .akun-demo code{background:#fff;border:1px solid #f3d98b;border-radius:8px;padding:2px 9px;font-size:.98rem;white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .peringatan{margin-top:12px;font-size:.95rem;line-height:1.45}
+  .pesan{display:none;border-radius:16px;padding:14px 16px;margin:14px 0;font-weight:700}
+  .pesan.sukses{display:block;background:#e2f2e7;border:1.5px solid #2e7d5b;color:#0f5132}
+  .pesan.gagal{display:block;background:#fbe4e4;border:1.5px solid #c0504d;color:#7a1f1f}
+  .simulasi-email{border:1.5px solid var(--garis);border-radius:20px;padding:18px;margin-top:18px;background:#fbfdfb}
   .simulasi-email .kepala{font-weight:800;border-bottom:1px solid var(--garis);padding-bottom:8px;margin-bottom:10px}
-  .pw-sementara{font-size:1.35rem;font-weight:800;letter-spacing:1px;background:#fff;border:2px dashed #33413a;border-radius:10px;padding:10px;text-align:center;margin:10px 0;word-break:break-all}
-  .kaki{text-align:center;margin-top:22px;color:var(--muted)}
-  .kaki .desain{font-size:1rem;font-weight:700}
-  .kaki .versi{font-size:75%}
+  .pw-sementara{font-size:1.35rem;font-weight:800;letter-spacing:1px;background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:10px;text-align:center;margin:10px 0;word-break:break-all}
+  .kaki{text-align:center;margin-top:24px;color:var(--muted)}
+  .kaki .desain{font-size:1rem;font-weight:600}
+  .kaki .versi{font-size:75%;margin-top:2px}
+  .profil-baris{display:flex;align-items:center;gap:18px;margin-top:28px}
+  .foto{width:104px;height:104px;border-radius:50%;object-fit:cover;display:block;background:#dfe9e2}
+  .inisial{width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.20);color:#fff;font-size:2.1rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .kepala-hijau .foto,.kepala-hijau .inisial{border:3px solid rgba(255,255,255,.55);flex:0 0 auto}
+  .profil-kepala .foto{margin:4px auto;border:3px solid var(--teal)}
+  .profil-kepala .inisial{margin:4px auto;background:var(--teal);border:3px solid var(--hijau-tua)}
   .profil-kepala{text-align:center}
-  .foto{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--hijau);margin:4px auto;display:block;background:#dfe9e2}
-  .inisial{width:110px;height:110px;border-radius:50%;background:var(--hijau);color:#fff;font-size:2.2rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:4px auto;border:3px solid var(--hijau2)}
-  .nama-besar{font-size:1.3rem;font-weight:800;margin:8px 0 2px}
-  .muted{color:var(--muted)}
-  .menu-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
-  .menu-item{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--hijau);border-radius:16px;padding:18px;cursor:pointer;color:var(--teks)}
-  .menu-item .judul{font-size:1.2rem;font-weight:800;color:var(--hijau2)}
-  .menu-item .ket{color:var(--muted);margin-top:3px}
-  .kembali{background:none;border:none;color:var(--hijau2);font-size:1.05rem;font-weight:800;cursor:pointer;padding:10px 2px;text-decoration:underline}
-  .baris{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--garis);align-items:center}
+  .sapaan{color:rgba(255,255,255,.88);font-size:1.02rem}
+  .nama-besar{font-size:1.65rem;font-weight:800;line-height:1.2;color:#fff;margin:2px 0}
+  .lembaga-amanah{color:rgba(255,255,255,.86)}
+  .lencana-admin{display:inline-block;background:rgba(255,255,255,.24);color:#fff;font-weight:700;font-size:.9rem;border-radius:999px;padding:3px 14px;margin-top:8px}
+  .menu-daftar{margin-top:-44px}
+  .menu-item{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:#fff;border:none;border-radius:26px;padding:20px;cursor:pointer;color:var(--teks);margin-bottom:16px;box-shadow:0 10px 26px rgba(6,78,59,.11);font-family:inherit}
+  .menu-item:active{background:#f2f8f4}
+  .ubin-icon{flex:0 0 auto;width:64px;height:64px;border-radius:18px;background:var(--ubin);display:flex;align-items:center;justify-content:center;color:var(--hijau-tua)}
+  .ubin-icon svg{width:31px;height:31px}
+  .menu-item .judul{font-size:1.24rem;font-weight:800;color:#052e22}
+  .menu-item .ket{color:var(--muted);margin-top:2px;font-size:1rem;line-height:1.4}
+  .menu-item .panah{margin-left:auto;color:#8aa396;font-size:1.5rem;font-weight:700;padding-left:6px}
+  h3{font-size:1.08rem;margin:24px 0 6px;border-bottom:2px solid var(--ubin);padding-bottom:6px;color:var(--hijau-tua)}
+  .baris{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #e6efe9;align-items:center}
   .baris:last-child{border-bottom:none}
   .status{font-weight:800;white-space:nowrap}
-  .cek{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-weight:700}
+  .cek{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-weight:700}
   .cek input{width:28px;height:28px;flex:0 0 auto;margin-top:2px}
-  .riwayat-item{border:1px solid var(--garis);border-radius:12px;padding:13px 15px;margin-bottom:10px;background:#fbfcfa}
-  .pegawai-item{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--garis);border-radius:12px;padding:14px 15px;margin-bottom:10px;cursor:pointer;color:var(--teks);font-size:1rem}
-  .pegawai-item .nm{font-weight:800;font-size:1.08rem}
+  .riwayat-item{border:1.5px solid #e2ece5;border-radius:18px;padding:14px 16px;margin-bottom:10px;background:#fbfdfb}
+  .pegawai-item{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #e2ece5;border-radius:18px;padding:15px 16px;margin-bottom:10px;cursor:pointer;color:var(--teks);font-size:1rem;font-family:inherit}
+  .pegawai-item .nm{font-weight:800;font-size:1.08rem;color:#052e22}
   .tersembunyi{display:none!important}
+  .muted{color:var(--muted)}
   .kecil{font-size:.92rem}
   table{width:100%;border-collapse:collapse;font-size:.98rem}
-  td,th{border-bottom:1px solid var(--garis);padding:9px 6px;text-align:left;vertical-align:top}
-  @media (min-width:520px){.menu-grid{grid-template-columns:1fr 1fr}.menu-item{min-height:118px}}
+  td,th{border-bottom:1px solid #e6efe9;padding:9px 6px;text-align:left;vertical-align:top}
 </style>
 </head>
 <body>
@@ -73,260 +96,304 @@
 
 <!-- ================= LOGIN ================= -->
 <section id="view-login">
-  <div class="kartu">
-    <div class="logo" aria-hidden="true">YAR</div>
-    <h1>Sistem Kepegawaian dan BPI YAR</h1>
-    <p class="subjudul">Yayasan Ar Rahmah</p>
+  <header class="kepala-hijau">
     <span class="demo-label">Versi Demo — data contoh</span>
-    <div class="peringatan"><strong>Perhatian:</strong> ini hanya demo. Jangan memasukkan data pegawai asli, password asli, atau berkas asli. Semua data contoh hanya tersimpan di perangkat ini (localStorage).</div>
-    <div class="akun-demo">
-      <strong>Akun demo untuk dicoba:</strong><br>
-      Pegawai: <code>pegawai@demo.yar</code> / <code>demo123</code><br>
-      Admin: <code>admin@demo.yar</code> / <code>admin123</code>
-    </div>
-    <div id="pesan-login" class="pesan" role="alert"></div>
-    <form id="form-login">
-      <label for="login-email">Email</label>
-      <input id="login-email" type="email" autocomplete="username" placeholder="nama@demo.yar" required>
-      <label for="login-password">Password</label>
-      <div class="pw-wrap">
-        <input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
-        <button type="button" class="eye-btn" data-eye="login-password" aria-label="Tampilkan password" title="Tampilkan password"></button>
+    <h1 class="judul-login">Sistem Kepegawaian &amp; BPI</h1>
+    <p class="subjudul-login">Yayasan Ar Rahmah Pacitan</p>
+    <p class="penjelasan-login">Masuk dengan email dan password masing-masing untuk mengisi profil pegawai dan laporan mutabaah pekanan.</p>
+  </header>
+  <div class="isi">
+    <div class="kartu">
+      <div id="pesan-login" class="pesan" role="alert"></div>
+      <form id="form-login">
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" autocomplete="username" placeholder="nama@email.com" required>
+        <label for="login-password">Password</label>
+        <div class="pw-wrap">
+          <input id="login-password" type="password" autocomplete="current-password" placeholder="Password Anda" required>
+          <button type="button" class="eye-btn" data-eye="login-password" aria-label="Tampilkan password" title="Tampilkan password"></button>
+        </div>
+        <button type="submit" class="btn">Masuk</button>
+      </form>
+      <div class="tautan-baris">
+        <button type="button" id="ke-buat-akun">Buat Akun</button>
+        <button type="button" id="ke-lupa-password">Lupa Password?</button>
       </div>
-      <button type="submit" class="btn">Masuk</button>
-    </form>
-    <div class="tautan-baris">
-      <button type="button" id="ke-buat-akun">Buat Akun</button>
-      <button type="button" id="ke-lupa-password">Lupa Password</button>
     </div>
-    <button type="button" class="btn btn-sekunder" data-reset>Atur ulang data demo</button>
+    <div class="akun-demo">
+      <div class="judul-akun">Akun demo untuk dicoba:</div>
+      <div class="baris-akun"><span class="peran">Pegawai:</span><code>pegawai@demo.yar</code><span>/</span><code>demo123</code></div>
+      <div class="baris-akun"><span class="peran">Admin:</span><code>admin@demo.yar</code><span>/</span><code>admin123</code></div>
+      <div class="peringatan"><strong>Perhatian:</strong> ini hanya demo. Jangan memasukkan data pegawai asli, password asli, atau berkas asli. Semua data contoh hanya tersimpan di perangkat ini.</div>
+      <button type="button" class="btn btn-sekunder" data-reset>Atur ulang data demo</button>
+    </div>
+    <footer class="kaki">
+      <div class="desain">Design by rasa.web.id</div>
+      <div class="versi">Versi 1.0</div>
+    </footer>
   </div>
-  <footer class="kaki">
-    <div class="desain">Design by rasa.web.id</div>
-    <div class="versi">Versi 1.0</div>
-  </footer>
 </section>
 
 <!-- ================= BUAT AKUN ================= -->
 <section id="view-buat-akun" class="tersembunyi">
-  <button type="button" class="kembali" data-ke="view-login">&larr; Kembali ke halaman masuk</button>
-  <div class="kartu">
-    <h2>Buat Akun</h2>
+  <header class="kepala-hijau">
+    <button type="button" class="kembali" data-ke="view-login">&larr; Kembali ke halaman masuk</button><br>
     <span class="demo-label">Versi Demo — data contoh</span>
-    <p>Masukkan email aktif Anda. Pada sistem sebenarnya, password sementara akan dikirim ke email tersebut. Pada demo ini email <strong>tidak benar-benar terkirim</strong> — password sementara ditampilkan sebagai simulasi di bawah.</p>
-    <div id="pesan-buat-akun" class="pesan" role="alert"></div>
-    <form id="form-buat-akun">
-      <label for="buat-email">Email</label>
-      <input id="buat-email" type="email" autocomplete="email" placeholder="nama@contoh.id" required>
-      <button type="submit" class="btn">Buat Akun &amp; Kirim Password Sementara</button>
-    </form>
-    <div id="simulasi-buat-akun"></div>
+    <h2 class="judul-halaman">Buat Akun</h2>
+    <p class="penjelasan-halaman">Masukkan email aktif Anda. Pada sistem sebenarnya, password sementara akan dikirim ke email tersebut. Pada demo ini email <strong>tidak benar-benar terkirim</strong> — password sementara ditampilkan sebagai simulasi di bawah.</p>
+  </header>
+  <div class="isi">
+    <div class="kartu">
+      <div id="pesan-buat-akun" class="pesan" role="alert"></div>
+      <form id="form-buat-akun">
+        <label for="buat-email">Email</label>
+        <input id="buat-email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+        <button type="submit" class="btn">Buat Akun &amp; Kirim Password Sementara</button>
+      </form>
+      <div id="simulasi-buat-akun"></div>
+    </div>
   </div>
 </section>
 
 <!-- ================= LUPA PASSWORD ================= -->
 <section id="view-lupa-password" class="tersembunyi">
-  <button type="button" class="kembali" data-ke="view-login">&larr; Kembali ke halaman masuk</button>
-  <div class="kartu">
-    <h2>Lupa Password</h2>
+  <header class="kepala-hijau">
+    <button type="button" class="kembali" data-ke="view-login">&larr; Kembali ke halaman masuk</button><br>
     <span class="demo-label">Versi Demo — data contoh</span>
-    <p>Masukkan email yang sudah terdaftar. Pada sistem sebenarnya, password sementara akan dikirim ke email tersebut. Pada demo ini email <strong>tidak benar-benar terkirim</strong> — password sementara ditampilkan sebagai simulasi di bawah.</p>
-    <div id="pesan-lupa-password" class="pesan" role="alert"></div>
-    <form id="form-lupa-password">
-      <label for="lupa-email">Email terdaftar</label>
-      <input id="lupa-email" type="email" autocomplete="email" placeholder="nama@demo.yar" required>
-      <button type="submit" class="btn">Kirim Password Sementara</button>
-    </form>
-    <div id="simulasi-lupa-password"></div>
+    <h2 class="judul-halaman">Lupa Password</h2>
+    <p class="penjelasan-halaman">Masukkan email yang sudah terdaftar. Pada sistem sebenarnya, password sementara akan dikirim ke email tersebut. Pada demo ini email <strong>tidak benar-benar terkirim</strong> — password sementara ditampilkan sebagai simulasi di bawah.</p>
+  </header>
+  <div class="isi">
+    <div class="kartu">
+      <div id="pesan-lupa-password" class="pesan" role="alert"></div>
+      <form id="form-lupa-password">
+        <label for="lupa-email">Email terdaftar</label>
+        <input id="lupa-email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+        <button type="submit" class="btn">Kirim Password Sementara</button>
+      </form>
+      <div id="simulasi-lupa-password"></div>
+    </div>
   </div>
 </section>
 
 <!-- ================= GANTI PASSWORD ================= -->
 <section id="view-ganti-password" class="tersembunyi">
-  <div class="kartu">
-    <h2>Ganti Password</h2>
+  <header class="kepala-hijau">
     <span class="demo-label">Versi Demo — data contoh</span>
-    <p id="ket-ganti-password">Demi keamanan, Anda wajib mengganti password sementara sebelum masuk ke menu utama.</p>
-    <div id="pesan-ganti-password" class="pesan" role="alert"></div>
-    <form id="form-ganti-password">
-      <label for="pw-baru">Password baru</label>
-      <div class="pw-wrap">
-        <input id="pw-baru" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter" required>
-        <button type="button" class="eye-btn" data-eye="pw-baru" aria-label="Tampilkan password" title="Tampilkan password"></button>
-      </div>
-      <label for="pw-ulangi">Ulangi password baru</label>
-      <div class="pw-wrap">
-        <input id="pw-ulangi" type="password" autocomplete="new-password" placeholder="Ketik ulang password baru" required>
-        <button type="button" class="eye-btn" data-eye="pw-ulangi" aria-label="Tampilkan password" title="Tampilkan password"></button>
-      </div>
-      <button type="submit" class="btn">Simpan Password Baru</button>
-    </form>
+    <h2 class="judul-halaman">Ganti Password</h2>
+    <p class="penjelasan-halaman" id="ket-ganti-password">Demi keamanan, Anda wajib mengganti password sementara sebelum masuk ke menu utama.</p>
+  </header>
+  <div class="isi">
+    <div class="kartu">
+      <div id="pesan-ganti-password" class="pesan" role="alert"></div>
+      <form id="form-ganti-password">
+        <label for="pw-baru">Password baru</label>
+        <div class="pw-wrap">
+          <input id="pw-baru" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter" required>
+          <button type="button" class="eye-btn" data-eye="pw-baru" aria-label="Tampilkan password" title="Tampilkan password"></button>
+        </div>
+        <label for="pw-ulangi">Ulangi password baru</label>
+        <div class="pw-wrap">
+          <input id="pw-ulangi" type="password" autocomplete="new-password" placeholder="Ketik ulang password baru" required>
+          <button type="button" class="eye-btn" data-eye="pw-ulangi" aria-label="Tampilkan password" title="Tampilkan password"></button>
+        </div>
+        <button type="submit" class="btn">Simpan Password Baru</button>
+      </form>
+    </div>
     <button type="button" class="btn btn-keluar" data-keluar>Keluar</button>
   </div>
 </section>
 
 <!-- ================= MENU UTAMA ================= -->
 <section id="view-menu" class="tersembunyi">
-  <div class="kartu profil-kepala">
-    <span class="demo-label">Versi Demo — data contoh</span>
-    <div id="menu-foto"></div>
-    <div class="nama-besar" id="menu-nama">—</div>
-    <div id="menu-lembaga-amanah" class="muted">—</div>
-    <div id="menu-tanggal" style="font-weight:700;margin-top:6px">—</div>
-    <div id="pesan-menu" class="pesan" role="alert"></div>
-    <div class="menu-grid">
+  <header class="kepala-hijau">
+    <div class="kepala-atas">
+      <span class="demo-label">Versi Demo — data contoh</span>
+      <div class="tanggal-kepala" id="menu-tanggal">—</div>
+    </div>
+    <div class="profil-baris">
+      <div id="menu-foto"></div>
+      <div>
+        <div class="sapaan">Assalamu'alaikum,</div>
+        <div class="nama-besar" id="menu-nama">—</div>
+        <div class="lembaga-amanah" id="menu-lembaga-amanah">—</div>
+        <span class="lencana-admin tersembunyi" id="menu-lencana-admin">Admin</span>
+      </div>
+    </div>
+  </header>
+  <div class="isi">
+    <div class="menu-daftar">
+      <div id="pesan-menu" class="pesan" role="alert" style="margin-top:0;margin-bottom:16px"></div>
       <button type="button" class="menu-item" id="menu-profil">
-        <div class="judul">Profil Pegawai</div>
-        <div class="ket">Data pribadi dan berkas saya</div>
+        <span class="ubin-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+        <span><span class="judul">Profil Pegawai</span><div class="ket">Data pribadi dan unggahan berkas Anda</div></span>
+        <span class="panah" aria-hidden="true">&rsaquo;</span>
       </button>
       <button type="button" class="menu-item" id="menu-mutabaah">
-        <div class="judul">Mutabaah</div>
-        <div class="ket">Laporan amal pekanan (BPI)</div>
+        <span class="ubin-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="m9 14 2 2 4-4.5"/></svg></span>
+        <span><span class="judul">Mutabaah</span><div class="ket">Laporan amal yaumiyah pekanan (Sabtu setelah Isya – Senin 09.00)</div></span>
+        <span class="panah" aria-hidden="true">&rsaquo;</span>
       </button>
       <button type="button" class="menu-item tersembunyi" id="menu-admin">
-        <div class="judul">Admin &amp; Rekap</div>
-        <div class="ket">Data semua pegawai dan rekap pekanan</div>
+        <span class="ubin-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 20v-6"/><path d="M12 20V6"/><path d="M17 20v-9"/></svg></span>
+        <span><span class="judul">Admin &amp; Rekap</span><div class="ket">Detail seluruh pegawai dan rekap mutabaah per pekan</div></span>
+        <span class="panah" aria-hidden="true">&rsaquo;</span>
       </button>
       <button type="button" class="menu-item" id="menu-ganti-pw">
-        <div class="judul">Ganti Password</div>
-        <div class="ket">Ubah password akun saya</div>
+        <span class="ubin-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3"/><path d="M16 7l3 3"/></svg></span>
+        <span><span class="judul">Ganti Password</span><div class="ket">Ubah password akun saya</div></span>
+        <span class="panah" aria-hidden="true">&rsaquo;</span>
       </button>
+      <button type="button" class="btn btn-keluar" data-keluar>Keluar</button>
+      <button type="button" class="btn btn-sekunder" data-reset>Atur ulang data demo</button>
     </div>
-    <button type="button" class="btn btn-sekunder" data-reset>Atur ulang data demo</button>
-    <button type="button" class="btn btn-keluar" data-keluar>Keluar</button>
+    <footer class="kaki">
+      <div class="desain">Design by rasa.web.id</div>
+      <div class="versi">Versi 1.0</div>
+    </footer>
   </div>
-  <footer class="kaki">
-    <div class="desain">Design by rasa.web.id</div>
-    <div class="versi">Versi 1.0</div>
-  </footer>
 </section>
 
 <!-- ================= PROFIL ================= -->
 <section id="view-profil" class="tersembunyi">
-  <button type="button" class="kembali" data-ke="view-menu">&larr; Kembali ke menu utama</button>
-  <div class="kartu">
-    <h2>Profil Pegawai</h2>
+  <header class="kepala-hijau">
+    <button type="button" class="kembali" data-ke="view-menu">&larr; Kembali ke menu utama</button><br>
     <span class="demo-label">Versi Demo — data contoh</span>
-    <div class="profil-kepala">
-      <div id="profil-foto"></div>
-      <label for="profil-foto-input" style="text-align:center">Unggah foto profil</label>
-      <input id="profil-foto-input" type="file" accept="image/*">
-      <p class="muted kecil">Foto diperkecil otomatis (maks. sekitar 200px) dan hanya tersimpan di perangkat ini.</p>
+    <h2 class="judul-halaman">Profil Pegawai</h2>
+    <p class="penjelasan-halaman">Data pribadi dan unggahan berkas Anda.</p>
+  </header>
+  <div class="isi">
+    <div class="kartu">
+      <div class="profil-kepala">
+        <div id="profil-foto"></div>
+        <label for="profil-foto-input" style="text-align:center">Unggah foto profil</label>
+        <input id="profil-foto-input" type="file" accept="image/*">
+        <p class="muted kecil">Foto diperkecil otomatis (maks. sekitar 200px) dan hanya tersimpan di perangkat ini.</p>
+      </div>
+      <div id="pesan-profil" class="pesan" role="alert"></div>
+      <form id="form-profil">
+        <label for="p-nama">Nama lengkap</label>
+        <input id="p-nama" type="text" required>
+        <label for="p-email">Email</label>
+        <input id="p-email" type="email" readonly>
+        <label for="p-lembaga">Lembaga</label>
+        <select id="p-lembaga"></select>
+        <label for="p-amanah">Amanah / jabatan</label>
+        <input id="p-amanah" type="text">
+        <label for="p-nipnik">NIP / NIK (contoh)</label>
+        <input id="p-nipnik" type="text">
+        <label for="p-ttl">Tempat, tanggal lahir</label>
+        <input id="p-ttl" type="text" placeholder="Contoh: Pacitan, 1 Januari 1990">
+        <label for="p-alamat">Alamat</label>
+        <textarea id="p-alamat" rows="2"></textarea>
+        <label for="p-nohp">No. HP / WhatsApp</label>
+        <input id="p-nohp" type="tel">
+        <label for="p-pendidikan">Pendidikan terakhir</label>
+        <input id="p-pendidikan" type="text" placeholder="Contoh: S1 Pendidikan Matematika">
+        <button type="submit" class="btn">Simpan Profil</button>
+      </form>
+      <h3>Berkas Pegawai</h3>
+      <p class="muted kecil">Unggah di sini hanya simulasi: status berubah, tetapi tidak ada berkas yang benar-benar diunggah ke mana pun.</p>
+      <div id="daftar-berkas"></div>
     </div>
-    <div id="pesan-profil" class="pesan" role="alert"></div>
-    <form id="form-profil">
-      <label for="p-nama">Nama lengkap</label>
-      <input id="p-nama" type="text" required>
-      <label for="p-email">Email</label>
-      <input id="p-email" type="email" readonly>
-      <label for="p-lembaga">Lembaga</label>
-      <select id="p-lembaga"></select>
-      <label for="p-amanah">Amanah / jabatan</label>
-      <input id="p-amanah" type="text">
-      <label for="p-nipnik">NIP / NIK (contoh)</label>
-      <input id="p-nipnik" type="text">
-      <label for="p-ttl">Tempat, tanggal lahir</label>
-      <input id="p-ttl" type="text" placeholder="Contoh: Pacitan, 1 Januari 1990">
-      <label for="p-alamat">Alamat</label>
-      <textarea id="p-alamat" rows="2"></textarea>
-      <label for="p-nohp">No. HP / WhatsApp</label>
-      <input id="p-nohp" type="tel">
-      <label for="p-pendidikan">Pendidikan terakhir</label>
-      <input id="p-pendidikan" type="text" placeholder="Contoh: S1 Pendidikan Matematika">
-      <button type="submit" class="btn">Simpan Profil</button>
-    </form>
-    <h3>Berkas Pegawai</h3>
-    <p class="muted kecil">Unggah di sini hanya simulasi: status berubah, tetapi tidak ada berkas yang benar-benar diunggah ke mana pun.</p>
-    <div id="daftar-berkas"></div>
   </div>
 </section>
 
 <!-- ================= MUTABAAH ================= -->
 <section id="view-mutabaah" class="tersembunyi">
-  <button type="button" class="kembali" data-ke="view-menu">&larr; Kembali ke menu utama</button>
-  <div class="kartu">
-    <h2>Mutabaah Amal Yaumiyah</h2>
+  <header class="kepala-hijau">
+    <button type="button" class="kembali" data-ke="view-menu">&larr; Kembali ke menu utama</button><br>
     <span class="demo-label">Versi Demo — data contoh</span>
-    <p class="muted">Formulir pekanan BPI. Satu laporan untuk satu pekan; menyimpan ulang pada pekan yang sama akan menimpa laporan sebelumnya.</p>
-    <div id="pesan-mutabaah" class="pesan" role="alert"></div>
-    <form id="form-mutabaah">
-      <label for="m-pekan">Pekan laporan</label>
-      <select id="m-pekan"></select>
-      <p id="m-status-pekan" style="font-weight:700"></p>
+    <h2 class="judul-halaman">Mutabaah Amal Yaumiyah</h2>
+    <p class="penjelasan-halaman">Formulir pekanan BPI. Satu laporan untuk satu pekan; menyimpan ulang pada pekan yang sama akan menimpa laporan sebelumnya.</p>
+  </header>
+  <div class="isi">
+    <div class="kartu">
+      <div id="pesan-mutabaah" class="pesan" role="alert"></div>
+      <form id="form-mutabaah">
+        <label for="m-pekan">Pekan laporan</label>
+        <select id="m-pekan"></select>
+        <p id="m-status-pekan" style="font-weight:700"></p>
 
-      <h3>Aktivitas Primer</h3>
-      <label for="m-subuh">Sholat subuh berjamaah di masjid (0–7 kali)</label>
-      <input id="m-subuh" type="number" min="0" max="7" step="1" required>
-      <label for="m-tilawah">Tilawah Al-Qur'an (juz)</label>
-      <input id="m-tilawah" type="number" min="0" step="0.5" required>
-      <label for="m-dhuha">Sholat dhuha (0–7 kali)</label>
-      <input id="m-dhuha" type="number" min="0" max="7" step="1" required>
-      <label for="m-tahajud">Sholat tahajud (0–7 kali)</label>
-      <input id="m-tahajud" type="number" min="0" max="7" step="1" required>
-      <label for="m-kajian">Kehadiran kajian pekanan</label>
-      <select id="m-kajian">
-        <option value="Hadir">Hadir</option>
-        <option value="Tidak Hadir">Tidak Hadir</option>
-      </select>
-      <div id="wrap-alasan" class="tersembunyi">
-        <label for="m-alasan">Alasan tidak hadir kajian</label>
-        <input id="m-alasan" type="text" placeholder="Tulis alasan Anda">
-      </div>
+        <h3>Aktivitas Primer</h3>
+        <label for="m-subuh">Sholat subuh berjamaah di masjid (0–7 kali)</label>
+        <input id="m-subuh" type="number" min="0" max="7" step="1" required>
+        <label for="m-tilawah">Tilawah Al-Qur'an (juz)</label>
+        <input id="m-tilawah" type="number" min="0" step="0.5" required>
+        <label for="m-dhuha">Sholat dhuha (0–7 kali)</label>
+        <input id="m-dhuha" type="number" min="0" max="7" step="1" required>
+        <label for="m-tahajud">Sholat tahajud (0–7 kali)</label>
+        <input id="m-tahajud" type="number" min="0" max="7" step="1" required>
+        <label for="m-kajian">Kehadiran kajian pekanan</label>
+        <select id="m-kajian">
+          <option value="Hadir">Hadir</option>
+          <option value="Tidak Hadir">Tidak Hadir</option>
+        </select>
+        <div id="wrap-alasan" class="tersembunyi">
+          <label for="m-alasan">Alasan tidak hadir kajian</label>
+          <input id="m-alasan" type="text" placeholder="Tulis alasan Anda">
+        </div>
 
-      <h3>Aktivitas Sekunder</h3>
-      <label for="m-berjamaah">Sholat berjamaah selain subuh (jumlah)</label>
-      <input id="m-berjamaah" type="number" min="0" max="35" step="1" required>
-      <label for="m-dzikir">Dzikir pagi–petang (skala 0–5)</label>
-      <input id="m-dzikir" type="number" min="0" max="5" step="1" required>
-      <label for="m-kahfi">Membaca Al-Kahfi hari Jumat</label>
-      <select id="m-kahfi"></select>
-      <label for="m-puasa">Puasa sunnah</label>
-      <select id="m-puasa"></select>
-      <label for="m-rawatib">Sholat rawatib</label>
-      <select id="m-rawatib"></select>
-      <label for="m-infaq">Infaq / shodaqoh</label>
-      <select id="m-infaq"></select>
-      <label for="m-baca">Membaca buku / mendengarkan kajian</label>
-      <select id="m-baca"></select>
-      <label for="m-olahraga">Olahraga</label>
-      <select id="m-olahraga"></select>
-      <label for="m-mutarobbi">Mutabaah dengan mutarobbi / naqib</label>
-      <select id="m-mutarobbi"></select>
-      <label for="m-nama-mutarobbi">Nama mutarobbi / naqib</label>
-      <input id="m-nama-mutarobbi" type="text" placeholder="Nama mutarobbi / naqib Anda">
+        <h3>Aktivitas Sekunder</h3>
+        <label for="m-berjamaah">Sholat berjamaah selain subuh (jumlah)</label>
+        <input id="m-berjamaah" type="number" min="0" max="35" step="1" required>
+        <label for="m-dzikir">Dzikir pagi–petang (skala 0–5)</label>
+        <input id="m-dzikir" type="number" min="0" max="5" step="1" required>
+        <label for="m-kahfi">Membaca Al-Kahfi hari Jumat</label>
+        <select id="m-kahfi"></select>
+        <label for="m-puasa">Puasa sunnah</label>
+        <select id="m-puasa"></select>
+        <label for="m-rawatib">Sholat rawatib</label>
+        <select id="m-rawatib"></select>
+        <label for="m-infaq">Infaq / shodaqoh</label>
+        <select id="m-infaq"></select>
+        <label for="m-baca">Membaca buku / mendengarkan kajian</label>
+        <select id="m-baca"></select>
+        <label for="m-olahraga">Olahraga</label>
+        <select id="m-olahraga"></select>
+        <label for="m-mutarobbi">Mutabaah dengan mutarobbi / naqib</label>
+        <select id="m-mutarobbi"></select>
+        <label for="m-nama-mutarobbi">Nama mutarobbi / naqib</label>
+        <input id="m-nama-mutarobbi" type="text" placeholder="Nama mutarobbi / naqib Anda">
 
-      <label class="cek" for="m-jujur">
-        <input id="m-jujur" type="checkbox">
-        <span>Saya menyatakan mengisi laporan ini dengan jujur.</span>
-      </label>
-      <button type="submit" class="btn">Simpan Laporan Mutabaah</button>
-    </form>
+        <label class="cek" for="m-jujur">
+          <input id="m-jujur" type="checkbox">
+          <span>Saya menyatakan mengisi laporan ini dengan jujur.</span>
+        </label>
+        <button type="submit" class="btn">Simpan Laporan Mutabaah</button>
+      </form>
 
-    <h3>Riwayat Laporan Saya</h3>
-    <div id="riwayat-mutabaah"></div>
+      <h3>Riwayat Laporan Saya</h3>
+      <div id="riwayat-mutabaah"></div>
+    </div>
   </div>
 </section>
 
 <!-- ================= ADMIN ================= -->
 <section id="view-admin" class="tersembunyi">
-  <button type="button" class="kembali" data-ke="view-menu">&larr; Kembali ke menu utama</button>
-  <div class="kartu">
-    <h2>Admin &amp; Rekap</h2>
+  <header class="kepala-hijau">
+    <button type="button" class="kembali" data-ke="view-menu">&larr; Kembali ke menu utama</button><br>
     <span class="demo-label">Versi Demo — data contoh</span>
-    <div id="pesan-admin" class="pesan" role="alert"></div>
-    <label for="a-cari">Cari nama pegawai</label>
-    <input id="a-cari" type="search" placeholder="Ketik sebagian nama…">
-    <label for="a-filter-lembaga">Filter lembaga</label>
-    <select id="a-filter-lembaga"></select>
-    <h3>Daftar Pegawai</h3>
-    <div id="daftar-pegawai"></div>
-    <div id="detail-pegawai"></div>
+    <h2 class="judul-halaman">Admin &amp; Rekap</h2>
+    <p class="penjelasan-halaman">Detail seluruh pegawai dan rekap mutabaah per pekan.</p>
+  </header>
+  <div class="isi">
+    <div class="kartu">
+      <div id="pesan-admin" class="pesan" role="alert"></div>
+      <label for="a-cari">Cari nama pegawai</label>
+      <input id="a-cari" type="search" placeholder="Ketik sebagian nama…">
+      <label for="a-filter-lembaga">Filter lembaga</label>
+      <select id="a-filter-lembaga"></select>
+      <h3>Daftar Pegawai</h3>
+      <div id="daftar-pegawai"></div>
+      <div id="detail-pegawai"></div>
 
-    <h3>Rekap per Pekan</h3>
-    <label for="a-pekan">Pekan rekap</label>
-    <select id="a-pekan"></select>
-    <div id="isi-rekap" style="margin-top:12px"></div>
-    <button type="button" class="btn" id="a-unduh-csv">Unduh Rekap CSV</button>
+      <h3>Rekap per Pekan</h3>
+      <label for="a-pekan">Pekan rekap</label>
+      <select id="a-pekan"></select>
+      <div id="isi-rekap" style="margin-top:12px"></div>
+      <button type="button" class="btn" id="a-unduh-csv">Unduh Rekap CSV</button>
+    </div>
   </div>
 </section>
 
@@ -476,7 +543,8 @@ function renderMenu(){
   var p = pegawaiSaya(); if(!p) return;
   $("menu-foto").innerHTML = htmlFoto(p);
   $("menu-nama").textContent = p.nama;
-  $("menu-lembaga-amanah").textContent = p.lembaga + " — " + p.amanah + (sesi.peran==="admin" ? " (Admin)" : "");
+  $("menu-lembaga-amanah").textContent = p.lembaga + " \u2022 " + p.amanah;
+  $("menu-lencana-admin").classList.toggle("tersembunyi", sesi.peran !== "admin");
   $("menu-tanggal").textContent = tanggalHariIni();
   $("menu-admin").classList.toggle("tersembunyi", sesi.peran !== "admin");
 }
