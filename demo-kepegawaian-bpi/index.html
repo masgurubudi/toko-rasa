@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Kepegawaian dan BPI YAR — Versi Demo</title>
+<style>
+  *{box-sizing:border-box}
+  :root{--hijau:#146c43;--hijau2:#0f5132;--latar:#f2f5f3;--kartu:#fff;--teks:#1c2521;--muted:#5a6a62;--garis:#cfdad3;--peringatan:#7a4a00;--peringatan-bg:#fff4d6;--sukses-bg:#e2f2e7;--gagal-bg:#fbe4e4;--gagal:#7a1f1f}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);font-size:17px;line-height:1.5}
+  .wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+  .kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:20px 18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  h1{font-size:1.45rem;margin:.2em 0 .3em;text-align:center}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  h3{font-size:1.05rem;margin:1.1em 0 .5em;border-bottom:2px solid var(--garis);padding-bottom:4px}
+  .subjudul{text-align:center;color:var(--muted);margin:0 0 14px}
+  .logo{width:72px;height:72px;margin:6px auto 4px;border-radius:50%;background:var(--hijau);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;letter-spacing:1px}
+  .demo-label{display:block;text-align:center;font-weight:800;font-size:1.05rem;border:2px dashed var(--peringatan);background:var(--peringatan-bg);color:var(--peringatan);border-radius:12px;padding:10px;margin:12px 0}
+  .peringatan{background:var(--peringatan-bg);border:1px solid var(--peringatan);color:#4d3000;border-radius:12px;padding:12px 14px;margin:12px 0}
+  .akun-demo{background:#eef4f0;border:1px solid var(--garis);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:.98rem}
+  .akun-demo code{background:#fff;border:1px solid var(--garis);border-radius:6px;padding:1px 6px;font-size:.95rem;word-break:break-all}
+  label{display:block;font-weight:700;margin:14px 0 6px}
+  input,select,textarea{width:100%;padding:14px 12px;font-size:1.05rem;border:2px solid var(--garis);border-radius:12px;background:#fff;color:var(--teks)}
+  input:focus,select:focus,textarea:focus{outline:3px solid #9fd3b4;border-color:var(--hijau)}
+  .pw-wrap{position:relative}
+  .pw-wrap input{padding-right:58px}
+  .eye-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:46px;height:46px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:10px;color:#33413a;padding:0}
+  .eye-btn:focus{outline:3px solid #9fd3b4}
+  .eye-btn svg{width:27px;height:27px;pointer-events:none}
+  .btn{display:block;width:100%;padding:16px;font-size:1.1rem;font-weight:800;border:none;border-radius:14px;background:var(--hijau);color:#fff;cursor:pointer;margin-top:18px;text-align:center;text-decoration:none}
+  .btn:active{background:var(--hijau2)}
+  .btn-sekunder{background:#fff;color:var(--hijau2);border:2px solid var(--hijau)}
+  .btn-kecil{width:auto;display:inline-block;padding:11px 18px;font-size:1rem;margin-top:8px}
+  .btn-keluar{background:#fff;color:var(--gagal);border:2px solid var(--gagal)}
+  .tautan-baris{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .tautan-baris button{background:none;border:none;color:var(--hijau2);font-size:1.02rem;font-weight:700;text-decoration:underline;cursor:pointer;padding:8px 2px}
+  .pesan{display:none;border-radius:12px;padding:13px 15px;margin:14px 0;font-weight:700}
+  .pesan.sukses{display:block;background:var(--sukses-bg);border:2px solid var(--hijau);color:var(--hijau2)}
+  .pesan.gagal{display:block;background:var(--gagal-bg);border:2px solid var(--gagal);color:var(--gagal)}
+  .simulasi-email{border:2px solid #33413a;border-radius:14px;padding:16px;margin-top:16px;background:#fbfbf7}
+  .simulasi-email .kepala{font-weight:800;border-bottom:1px solid var(--garis);padding-bottom:8px;margin-bottom:10px}
+  .pw-sementara{font-size:1.35rem;font-weight:800;letter-spacing:1px;background:#fff;border:2px dashed #33413a;border-radius:10px;padding:10px;text-align:center;margin:10px 0;word-break:break-all}
+  .kaki{text-align:center;margin-top:22px;color:var(--muted)}
+  .kaki .desain{font-size:1rem;font-weight:700}
+  .kaki .versi{font-size:75%}
+  .profil-kepala{text-align:center}
+  .foto{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--hijau);margin:4px auto;display:block;background:#dfe9e2}
+  .inisial{width:110px;height:110px;border-radius:50%;background:var(--hijau);color:#fff;font-size:2.2rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:4px auto;border:3px solid var(--hijau2)}
+  .nama-besar{font-size:1.3rem;font-weight:800;margin:8px 0 2px}
+  .muted{color:var(--muted)}
+  .menu-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+  .menu-item{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--hijau);border-radius:16px;padding:18px;cursor:pointer;color:var(--teks)}
+  .menu-item .judul{font-size:1.2rem;font-weight:800;color:var(--hijau2)}
+  .menu-item .ket{color:var(--muted);margin-top:3px}
+  .kembali{background:none;border:none;color:var(--hijau2);font-size:1.05rem;font-weight:800;cursor:pointer;padding:10px 2px;text-decoration:underline}
+  .baris{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--garis);align-items:center}
+  .baris:last-child{border-bottom:none}
+  .status{font-weight:800;white-space:nowrap}
+  .cek{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-weight:700}
+  .cek input{width:28px;height:28px;flex:0 0 auto;margin-top:2px}
+  .riwayat-item{border:1px solid var(--garis);border-radius:12px;padding:13px 15px;margin-bottom:10px;background:#fbfcfa}
+  .pegawai-item{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--garis);border-radius:12px;padding:14px 15px;margin-bottom:10px;cursor:pointer;color:var(--teks);font-size:1rem}
+  .pegawai-item .nm{font-weight:800;font-size:1.08rem}
+  .tersembunyi{display:none!important}
+  .kecil{font-size:.92rem}
+  table{width:100%;border-collapse:collapse;font-size:.98rem}
+  td,th{border-bottom:1px solid var(--garis);padding:9px 6px;text-align:left;vertical-align:top}
+  @media (min-width:520px){.menu-grid{grid-template-columns:1fr 1fr}.menu-item{min-height:118px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= LOGIN ================= -->
+<section id="view-login">
+  <div class="kartu">
+    <div class="logo" aria-hidden="true">YAR</div>
+    <h1>Sistem Kepegawaian dan BPI YAR</h1>
+    <p class="subjudul">Yayasan Ar Rahmah</p>
+    <span class="demo-label">Versi Demo — data contoh</span>
+    <div class="peringatan"><strong>Perhatian:</strong> ini hanya demo. Jangan memasukkan data pegawai asli, password asli, atau berkas asli. Semua data contoh hanya tersimpan di perangkat ini (localStorage).</div>
+    <div class="akun-demo">
+      <strong>Akun demo untuk dicoba:</strong><br>
+      Pegawai: <code>pegawai@demo.yar</code> / <code>demo123</code><br>
+      Admin: <code>admin@demo.yar</code> / <code>admin123</code>
+    </div>
+    <div id="pesan-login" class="pesan" role="alert"></div>
+    <form id="form-login">
+      <label for="login-email">Email</label>
+      <input id="login-email" type="email" autocomplete="username" placeholder="nama@demo.yar" required>
+      <label for="login-password">Password</label>
+      <div class="pw-wrap">
+        <input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+        <button type="button" class="eye-btn" data-eye="login-password" aria-label="Tampilkan password" title="Tampilkan password"></button>
+      </div>
+      <button type="submit" class="btn">Masuk</button>
+    </form>
+    <div class="tautan-baris">
+      <button type="button" id="ke-buat-akun">Buat Akun</button>
+      <button type="button" id="ke-lupa-password">Lupa Password</button>
+    </div>
+    <button type="button" class="btn btn-sekunder" data-reset>Atur ulang data demo</button>
+  </div>
+  <footer class="kaki">
+    <div class="desain">Design by rasa.web.id</div>
+    <div class="versi">Versi 1.0</div>
+  </footer>
+</section>
+
+<!-- ================= BUAT AKUN ================= -->
+<section id="view-buat-akun" class="tersembunyi">
+  <button type="button" class="kembali" data-ke="view-login">&larr; Kembali ke halaman masuk</button>
+  <div class="kartu">
+    <h2>Buat Akun</h2>
+    <span class="demo-label">Versi Demo — data contoh</span>
+    <p>Masukkan email aktif Anda. Pada sistem sebenarnya, password sementara akan dikirim ke email tersebut. Pada demo ini email <strong>tidak benar-benar terkirim</strong> — password sementara ditampilkan sebagai simulasi di bawah.</p>
+    <div id="pesan-buat-akun" class="pesan" role="alert"></div>
+    <form id="form-buat-akun">
+      <label for="buat-email">Email</label>
+      <input id="buat-email" type="email" autocomplete="email" placeholder="nama@contoh.id" required>
+      <button type="submit" class="btn">Buat Akun &amp; Kirim Password Sementara</button>
+    </form>
+    <div id="simulasi-buat-akun"></div>
+  </div>
+</section>
+
+<!-- ================= LUPA PASSWORD ================= -->
+<section id="view-lupa-password" class="tersembunyi">
+  <button type="button" class="kembali" data-ke="view-login">&larr; Kembali ke halaman masuk</button>
+  <div class="kartu">
+    <h2>Lupa Password</h2>
+    <span class="demo-label">Versi Demo — data contoh</span>
+    <p>Masukkan email yang sudah terdaftar. Pada sistem sebenarnya, password sementara akan dikirim ke email tersebut. Pada demo ini email <strong>tidak benar-benar terkirim</strong> — password sementara ditampilkan sebagai simulasi di bawah.</p>
+    <div id="pesan-lupa-password" class="pesan" role="alert"></div>
+    <form id="form-lupa-password">
+      <label for="lupa-email">Email terdaftar</label>
+      <input id="lupa-email" type="email" autocomplete="email" placeholder="nama@demo.yar" required>
+      <button type="submit" class="btn">Kirim Password Sementara</button>
+    </form>
+    <div id="simulasi-lupa-password"></div>
+  </div>
+</section>
+
+<!-- ================= GANTI PASSWORD ================= -->
+<section id="view-ganti-password" class="tersembunyi">
+  <div class="kartu">
+    <h2>Ganti Password</h2>
+    <span class="demo-label">Versi Demo — data contoh</span>
+    <p id="ket-ganti-password">Demi keamanan, Anda wajib mengganti password sementara sebelum masuk ke menu utama.</p>
+    <div id="pesan-ganti-password" class="pesan" role="alert"></div>
+    <form id="form-ganti-password">
+      <label for="pw-baru">Password baru</label>
+      <div class="pw-wrap">
+        <input id="pw-baru" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter" required>
+        <button type="button" class="eye-btn" data-eye="pw-baru" aria-label="Tampilkan password" title="Tampilkan password"></button>
+      </div>
+      <label for="pw-ulangi">Ulangi password baru</label>
+      <div class="pw-wrap">
+        <input id="pw-ulangi" type="password" autocomplete="new-password" placeholder="Ketik ulang password baru" required>
+        <button type="button" class="eye-btn" data-eye="pw-ulangi" aria-label="Tampilkan password" title="Tampilkan password"></button>
+      </div>
+      <button type="submit" class="btn">Simpan Password Baru</button>
+    </form>
+    <button type="button" class="btn btn-keluar" data-keluar>Keluar</button>
+  </div>
+</section>
+
+<!-- ================= MENU UTAMA ================= -->
+<section id="view-menu" class="tersembunyi">
+  <div class="kartu profil-kepala">
+    <span class="demo-label">Versi Demo — data contoh</span>
+    <div id="menu-foto"></div>
+    <div class="nama-besar" id="menu-nama">—</div>
+    <div id="menu-lembaga-amanah" class="muted">—</div>
+    <div id="menu-tanggal" style="font-weight:700;margin-top:6px">—</div>
+    <div id="pesan-menu" class="pesan" role="alert"></div>
+    <div class="menu-grid">
+      <button type="button" class="menu-item" id="menu-profil">
+        <div class="judul">Profil Pegawai</div>
+        <div class="ket">Data pribadi dan berkas saya</div>
+      </button>
+      <button type="button" class="menu-item" id="menu-mutabaah">
+        <div class="judul">Mutabaah</div>
+        <div class="ket">Laporan amal pekanan (BPI)</div>
+      </button>
+      <button type="button" class="menu-item tersembunyi" id="menu-admin">
+        <div class="judul">Admin &amp; Rekap</div>
+        <div class="ket">Data semua pegawai dan rekap pekanan</div>
+      </button>
+      <button type="button" class="menu-item" id="menu-ganti-pw">
+        <div class="judul">Ganti Password</div>
+        <div class="ket">Ubah password akun saya</div>
+      </button>
+    </div>
+    <button type="button" class="btn btn-sekunder" data-reset>Atur ulang data demo</button>
+    <button type="button" class="btn btn-keluar" data-keluar>Keluar</button>
+  </div>
+  <footer class="kaki">
+    <div class="desain">Design by rasa.web.id</div>
+    <div class="versi">Versi 1.0</div>
+  </footer>
+</section>
+
+<!-- ================= PROFIL ================= -->
+<section id="view-profil" class="tersembunyi">
+  <button type="button" class="kembali" data-ke="view-menu">&larr; Kembali ke menu utama</button>
+  <div class="kartu">
+    <h2>Profil Pegawai</h2>
+    <span class="demo-label">Versi Demo — data contoh</span>
+    <div class="profil-kepala">
+      <div id="profil-foto"></div>
+      <label for="profil-foto-input" style="text-align:center">Unggah foto profil</label>
+      <input id="profil-foto-input" type="file" accept="image/*">
+      <p class="muted kecil">Foto diperkecil otomatis (maks. sekitar 200px) dan hanya tersimpan di perangkat ini.</p>
+    </div>
+    <div id="pesan-profil" class="pesan" role="alert"></div>
+    <form id="form-profil">
+      <label for="p-nama">Nama lengkap</label>
+      <input id="p-nama" type="text" required>
+      <label for="p-email">Email</label>
+      <input id="p-email" type="email" readonly>
+      <label for="p-lembaga">Lembaga</label>
+      <select id="p-lembaga"></select>
+      <label for="p-amanah">Amanah / jabatan</label>
+      <input id="p-amanah" type="text">
+      <label for="p-nipnik">NIP / NIK (contoh)</label>
+      <input id="p-nipnik" type="text">
+      <label for="p-ttl">Tempat, tanggal lahir</label>
+      <input id="p-ttl" type="text" placeholder="Contoh: Pacitan, 1 Januari 1990">
+      <label for="p-alamat">Alamat</label>
+      <textarea id="p-alamat" rows="2"></textarea>
+      <label for="p-nohp">No. HP / WhatsApp</label>
+      <input id="p-nohp" type="tel">
+      <label for="p-pendidikan">Pendidikan terakhir</label>
+      <input id="p-pendidikan" type="text" placeholder="Contoh: S1 Pendidikan Matematika">
+      <button type="submit" class="btn">Simpan Profil</button>
+    </form>
+    <h3>Berkas Pegawai</h3>
+    <p class="muted kecil">Unggah di sini hanya simulasi: status berubah, tetapi tidak ada berkas yang benar-benar diunggah ke mana pun.</p>
+    <div id="daftar-berkas"></div>
+  </div>
+</section>
+
+<!-- ================= MUTABAAH ================= -->
+<section id="view-mutabaah" class="tersembunyi">
+  <button type="button" class="kembali" data-ke="view-menu">&larr; Kembali ke menu utama</button>
+  <div class="kartu">
+    <h2>Mutabaah Amal Yaumiyah</h2>
+    <span class="demo-label">Versi Demo — data contoh</span>
+    <p class="muted">Formulir pekanan BPI. Satu laporan untuk satu pekan; menyimpan ulang pada pekan yang sama akan menimpa laporan sebelumnya.</p>
+    <div id="pesan-mutabaah" class="pesan" role="alert"></div>
+    <form id="form-mutabaah">
+      <label for="m-pekan">Pekan laporan</label>
+      <select id="m-pekan"></select>
+      <p id="m-status-pekan" style="font-weight:700"></p>
+
+      <h3>Aktivitas Primer</h3>
+      <label for="m-subuh">Sholat subuh berjamaah di masjid (0–7 kali)</label>
+      <input id="m-subuh" type="number" min="0" max="7" step="1" required>
+      <label for="m-tilawah">Tilawah Al-Qur'an (juz)</label>
+      <input id="m-tilawah" type="number" min="0" step="0.5" required>
+      <label for="m-dhuha">Sholat dhuha (0–7 kali)</label>
+      <input id="m-dhuha" type="number" min="0" max="7" step="1" required>
+      <label for="m-tahajud">Sholat tahajud (0–7 kali)</label>
+      <input id="m-tahajud" type="number" min="0" max="7" step="1" required>
+      <label for="m-kajian">Kehadiran kajian pekanan</label>
+      <select id="m-kajian">
+        <option value="Hadir">Hadir</option>
+        <option value="Tidak Hadir">Tidak Hadir</option>
+      </select>
+      <div id="wrap-alasan" class="tersembunyi">
+        <label for="m-alasan">Alasan tidak hadir kajian</label>
+        <input id="m-alasan" type="text" placeholder="Tulis alasan Anda">
+      </div>
+
+      <h3>Aktivitas Sekunder</h3>
+      <label for="m-berjamaah">Sholat berjamaah selain subuh (jumlah)</label>
+      <input id="m-berjamaah" type="number" min="0" max="35" step="1" required>
+      <label for="m-dzikir">Dzikir pagi–petang (skala 0–5)</label>
+      <input id="m-dzikir" type="number" min="0" max="5" step="1" required>
+      <label for="m-kahfi">Membaca Al-Kahfi hari Jumat</label>
+      <select id="m-kahfi"></select>
+      <label for="m-puasa">Puasa sunnah</label>
+      <select id="m-puasa"></select>
+      <label for="m-rawatib">Sholat rawatib</label>
+      <select id="m-rawatib"></select>
+      <label for="m-infaq">Infaq / shodaqoh</label>
+      <select id="m-infaq"></select>
+      <label for="m-baca">Membaca buku / mendengarkan kajian</label>
+      <select id="m-baca"></select>
+      <label for="m-olahraga">Olahraga</label>
+      <select id="m-olahraga"></select>
+      <label for="m-mutarobbi">Mutabaah dengan mutarobbi / naqib</label>
+      <select id="m-mutarobbi"></select>
+      <label for="m-nama-mutarobbi">Nama mutarobbi / naqib</label>
+      <input id="m-nama-mutarobbi" type="text" placeholder="Nama mutarobbi / naqib Anda">
+
+      <label class="cek" for="m-jujur">
+        <input id="m-jujur" type="checkbox">
+        <span>Saya menyatakan mengisi laporan ini dengan jujur.</span>
+      </label>
+      <button type="submit" class="btn">Simpan Laporan Mutabaah</button>
+    </form>
+
+    <h3>Riwayat Laporan Saya</h3>
+    <div id="riwayat-mutabaah"></div>
+  </div>
+</section>
+
+<!-- ================= ADMIN ================= -->
+<section id="view-admin" class="tersembunyi">
+  <button type="button" class="kembali" data-ke="view-menu">&larr; Kembali ke menu utama</button>
+  <div class="kartu">
+    <h2>Admin &amp; Rekap</h2>
+    <span class="demo-label">Versi Demo — data contoh</span>
+    <div id="pesan-admin" class="pesan" role="alert"></div>
+    <label for="a-cari">Cari nama pegawai</label>
+    <input id="a-cari" type="search" placeholder="Ketik sebagian nama…">
+    <label for="a-filter-lembaga">Filter lembaga</label>
+    <select id="a-filter-lembaga"></select>
+    <h3>Daftar Pegawai</h3>
+    <div id="daftar-pegawai"></div>
+    <div id="detail-pegawai"></div>
+
+    <h3>Rekap per Pekan</h3>
+    <label for="a-pekan">Pekan rekap</label>
+    <select id="a-pekan"></select>
+    <div id="isi-rekap" style="margin-top:12px"></div>
+    <button type="button" class="btn" id="a-unduh-csv">Unduh Rekap CSV</button>
+  </div>
+</section>
+
+</div>
+
+<script>
+"use strict";
+var KUNCI = "yar_demo_v1";
+var KUNCI_SESI = "yar_demo_v1_sesi";
+var LEMBAGA = ["SDIT","SMPIT","PP","SMABA","TOKIT","BMT","YAR"];
+var PEKAN = ["Pekan ke-1 Desember 2026","Pekan ke-2 Desember 2026","Pekan ke-3 Desember 2026","Pekan ke-4 Desember 2026"];
+var BERKAS = [
+  {kunci:"ktp", nama:"KTP"},
+  {kunci:"kk", nama:"KK (Kartu Keluarga)"},
+  {kunci:"ijazah", nama:"Ijazah"},
+  {kunci:"sk", nama:"SK Pengangkatan"},
+  {kunci:"sertifikat", nama:"Sertifikat"}
+];
+var PILIHAN_SERing = ["Sering","Kadang-Kadang","Tidak Pernah"];
+var PILIHAN_YA_TIDAK = ["Ya","Tidak"];
+
+var ICON_MATA_TERBUKA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+var ICON_MATA_TERCoret = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function pesan(id, teks, sukses){
+  var el = $(id);
+  if(!el) return;
+  el.textContent = (sukses ? "✓ Berhasil: " : "✗ Gagal: ") + teks;
+  el.className = "pesan " + (sukses ? "sukses" : "gagal");
+}
+function bersihPesan(id){ var el = $(id); if(el){ el.textContent=""; el.className="pesan"; } }
+
+function berkasAwal(terunggah){
+  var b = {};
+  BERKAS.forEach(function(x){ b[x.kunci] = terunggah.indexOf(x.kunci) >= 0; });
+  return b;
+}
+function mutContoh(pegawaiId, pekan, subuh, tilawah, dhuha, tahajud, kajian, berjamaah, dzikir, kahfi, puasa, rawatib, infaq, baca, olahraga, mutarobbi, namaMut){
+  return {
+    id: "mut-" + pegawaiId + "-" + pekan, pegawaiId: pegawaiId, pekan: PEKAN[pekan],
+    subuh: subuh, tilawah: tilawah, dhuha: dhuha, tahajud: tahajud, kajian: kajian,
+    alasan: kajian === "Hadir" ? "" : "Contoh alasan: ada keperluan keluarga",
+    berjamaah: berjamaah, dzikir: dzikir, kahfi: kahfi, puasa: puasa, rawatib: rawatib,
+    infaq: infaq, baca: baca, olahraga: olahraga, mutarobbi: mutarobbi, namaMutarobbi: namaMut,
+    jujur: true, diperbarui: "Data contoh"
+  };
+}
+function dataAwal(){
+  var pegawai = [
+    {id:"p1", nama:"Contoh Pegawai Satu", email:"pegawai@demo.yar", lembaga:"SMPIT", amanah:"Guru Matematika (contoh)", nipnik:"198001012005011001 (contoh)", ttl:"Pacitan, 1 Januari 1980 (contoh)", alamat:"Jl. Contoh No. 1, Pacitan (contoh)", nohp:"0812-0000-0001 (contoh)", pendidikan:"S1 Pendidikan Matematika (contoh)", foto:"", berkas:berkasAwal(["ktp","kk","ijazah"])},
+    {id:"p2", nama:"Contoh Pegawai Dua", email:"pegawai2@demo.yar", lembaga:"SDIT", amanah:"Guru Kelas (contoh)", nipnik:"198502022010012002 (contoh)", ttl:"Pacitan, 2 Februari 1985 (contoh)", alamat:"Jl. Contoh No. 2, Pacitan (contoh)", nohp:"0812-0000-0002 (contoh)", pendidikan:"S1 PGSD (contoh)", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk"])},
+    {id:"p3", nama:"Contoh Pegawai Tiga", email:"pegawai3@demo.yar", lembaga:"PP", amanah:"Musyrif Pondok (contoh)", nipnik:"199003032015011003 (contoh)", ttl:"Pacitan, 3 Maret 1990 (contoh)", alamat:"Jl. Contoh No. 3, Pacitan (contoh)", nohp:"0812-0000-0003 (contoh)", pendidikan:"S1 Pendidikan Agama Islam (contoh)", foto:"", berkas:berkasAwal(["ktp","ijazah"])},
+    {id:"p4", nama:"Contoh Pegawai Empat", email:"pegawai4@demo.yar", lembaga:"SMABA", amanah:"Guru Tahfidz (contoh)", nipnik:"198804042012012004 (contoh)", ttl:"Pacitan, 4 April 1988 (contoh)", alamat:"Jl. Contoh No. 4, Pacitan (contoh)", nohp:"0812-0000-0004 (contoh)", pendidikan:"S1 Ilmu Al-Qur'an dan Tafsir (contoh)", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk","sertifikat"])},
+    {id:"p5", nama:"Contoh Pegawai Lima", email:"pegawai5@demo.yar", lembaga:"TOKIT", amanah:"Staf Toko (contoh)", nipnik:"199505052018011005 (contoh)", ttl:"Pacitan, 5 Mei 1995 (contoh)", alamat:"Jl. Contoh No. 5, Pacitan (contoh)", nohp:"0812-0000-0005 (contoh)", pendidikan:"SMA (contoh)", foto:"", berkas:berkasAwal(["ktp","kk"])},
+    {id:"p6", nama:"Contoh Pegawai Enam", email:"pegawai6@demo.yar", lembaga:"BMT", amanah:"Staf Layanan BMT (contoh)", nipnik:"199206062016012006 (contoh)", ttl:"Pacitan, 6 Juni 1992 (contoh)", alamat:"Jl. Contoh No. 6, Pacitan (contoh)", nohp:"0812-0000-0006 (contoh)", pendidikan:"S1 Ekonomi Syariah (contoh)", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk"])},
+    {id:"p7", nama:"Contoh Pegawai Tujuh", email:"pegawai7@demo.yar", lembaga:"YAR", amanah:"Staf Sekretariat Yayasan (contoh)", nipnik:"198707072011012007 (contoh)", ttl:"Pacitan, 7 Juli 1987 (contoh)", alamat:"Jl. Contoh No. 7, Pacitan (contoh)", nohp:"0812-0000-0007 (contoh)", pendidikan:"S1 Administrasi (contoh)", foto:"", berkas:berkasAwal(["ktp","ijazah","sk"])},
+    {id:"p8", nama:"Contoh Admin YAR", email:"admin@demo.yar", lembaga:"YAR", amanah:"Admin Kepegawaian dan BPI (contoh)", nipnik:"198308082008011008 (contoh)", ttl:"Pacitan, 8 Agustus 1983 (contoh)", alamat:"Jl. Contoh No. 8, Pacitan (contoh)", nohp:"0812-0000-0008 (contoh)", pendidikan:"S1 Manajemen (contoh)", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk","sertifikat"])}
+  ];
+  var users = [
+    {email:"pegawai@demo.yar", password:"demo123", peran:"pegawai", pegawaiId:"p1", wajibGanti:false},
+    {email:"admin@demo.yar", password:"admin123", peran:"admin", pegawaiId:"p8", wajibGanti:false}
+  ];
+  var mutabaah = [
+    mutContoh("p1",0,5,2,4,3,"Hadir",14,4,"Sering","Kadang-Kadang","Ya","Ya","Ya","Ya","Ya","Contoh Naqib Satu"),
+    mutContoh("p1",1,6,3,5,4,"Hadir",16,5,"Sering","Sering","Ya","Ya","Ya","Tidak","Ya","Contoh Naqib Satu"),
+    mutContoh("p2",0,4,1.5,3,2,"Hadir",10,3,"Kadang-Kadang","Kadang-Kadang","Ya","Ya","Tidak","Ya","Ya","Contoh Naqib Dua"),
+    mutContoh("p2",1,5,2,4,3,"Tidak Hadir",12,4,"Sering","Kadang-Kadang","Ya","Tidak","Ya","Ya","Tidak",""),
+    mutContoh("p3",0,7,4,6,5,"Hadir",21,5,"Sering","Sering","Ya","Ya","Ya","Ya","Ya","Contoh Naqib Tiga"),
+    mutContoh("p3",1,7,5,7,6,"Hadir",24,5,"Sering","Sering","Ya","Ya","Ya","Ya","Ya","Contoh Naqib Tiga"),
+    mutContoh("p4",0,6,3.5,5,4,"Hadir",18,5,"Sering","Kadang-Kadang","Ya","Ya","Ya","Tidak","Ya","Contoh Naqib Empat"),
+    mutContoh("p4",1,6,4,6,5,"Hadir",20,5,"Sering","Sering","Ya","Ya","Tidak","Ya","Ya","Contoh Naqib Empat"),
+    mutContoh("p6",0,3,1,2,1,"Tidak Hadir",8,2,"Kadang-Kadang","Tidak Pernah","Tidak","Ya","Ya","Ya","Tidak",""),
+    mutContoh("p6",1,4,1.5,3,2,"Hadir",11,3,"Kadang-Kadang","Kadang-Kadang","Ya","Ya","Ya","Ya","Ya","Contoh Naqib Enam"),
+    mutContoh("p7",0,5,2.5,4,3,"Hadir",15,4,"Sering","Kadang-Kadang","Ya","Tidak","Ya","Tidak","Ya","Contoh Naqib Tujuh"),
+    mutContoh("p8",0,6,3,5,4,"Hadir",17,5,"Sering","Sering","Ya","Ya","Ya","Ya","Ya","Contoh Naqib Delapan"),
+    mutContoh("p8",1,6,3,6,4,"Hadir",18,5,"Sering","Kadang-Kadang","Ya","Ya","Ya","Ya","Ya","Contoh Naqib Delapan")
+  ];
+  return {users:users, pegawai:pegawai, mutabaah:mutabaah};
+}
+
+var DB = null;
+var sesi = null; /* {email, peran, pegawaiId} */
+var detailTerpilih = null;
+
+function simpanDB(){ try{ localStorage.setItem(KUNCI, JSON.stringify(DB)); }catch(e){} }
+function muatDB(){
+  try{
+    var mentah = localStorage.getItem(KUNCI);
+    if(mentah){ DB = JSON.parse(mentah); if(DB && DB.users && DB.pegawai && DB.mutabaah) return; }
+  }catch(e){}
+  DB = dataAwal(); simpanDB();
+}
+function cariUser(email){
+  email = String(email||"").trim().toLowerCase();
+  for(var i=0;i<DB.users.length;i++) if(DB.users[i].email.toLowerCase()===email) return DB.users[i];
+  return null;
+}
+function cariPegawai(id){
+  for(var i=0;i<DB.pegawai.length;i++) if(DB.pegawai[i].id===id) return DB.pegawai[i];
+  return null;
+}
+function pegawaiSaya(){ return sesi ? cariPegawai(sesi.pegawaiId) : null; }
+function passwordSementara(){
+  var huruf = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", hasil = "YAR-";
+  for(var i=0;i<6;i++) hasil += huruf.charAt(Math.floor(Math.random()*huruf.length));
+  return hasil;
+}
+function kotakSimulasiEmail(email, pw){
+  return '<div class="simulasi-email">' +
+    '<div class="kepala">Simulasi Email — email tidak benar-benar terkirim</div>' +
+    '<p>Kepada: <strong>' + esc(email) + '</strong></p>' +
+    '<p>Assalamu\'alaikum. Berikut password sementara Anda untuk masuk ke Sistem Kepegawaian dan BPI YAR:</p>' +
+    '<div class="pw-sementara">' + esc(pw) + '</div>' +
+    '<p>Silakan masuk dengan password sementara tersebut. Setelah masuk, Anda <strong>wajib mengganti password</strong> sebelum membuka menu utama. Jangan bagikan password ini kepada siapa pun.</p>' +
+    '<button type="button" class="btn" data-ke-login>Kembali ke Halaman Masuk</button></div>';
+}
+
+/* ---------- Navigasi ---------- */
+var SEMUA_VIEW = ["view-login","view-buat-akun","view-lupa-password","view-ganti-password","view-menu","view-profil","view-mutabaah","view-admin"];
+function tampil(id){
+  SEMUA_VIEW.forEach(function(v){ $(v).classList.toggle("tersembunyi", v !== id); });
+  window.scrollTo(0,0);
+}
+function inisial(nama){
+  var kata = String(nama||"?").trim().split(/\s+/), hasil = "";
+  for(var i=0;i<Math.min(2,kata.length);i++) hasil += kata[i].charAt(0).toUpperCase();
+  return hasil || "?";
+}
+function htmlFoto(p){
+  if(p && p.foto) return '<img class="foto" src="' + p.foto + '" alt="Foto profil ' + esc(p.nama) + '">';
+  return '<div class="inisial" aria-hidden="true">' + esc(inisial(p ? p.nama : "?")) + '</div>';
+}
+function tanggalHariIni(){
+  try{
+    return new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  }catch(e){ return new Date().toDateString(); }
+}
+
+/* ---------- Menu ---------- */
+function renderMenu(){
+  var p = pegawaiSaya(); if(!p) return;
+  $("menu-foto").innerHTML = htmlFoto(p);
+  $("menu-nama").textContent = p.nama;
+  $("menu-lembaga-amanah").textContent = p.lembaga + " — " + p.amanah + (sesi.peran==="admin" ? " (Admin)" : "");
+  $("menu-tanggal").textContent = tanggalHariIni();
+  $("menu-admin").classList.toggle("tersembunyi", sesi.peran !== "admin");
+}
+function keMenu(pesanSukses){
+  renderMenu(); tampil("view-menu");
+  if(pesanSukses) pesan("pesan-menu", pesanSukses, true); else bersihPesan("pesan-menu");
+}
+function keluar(){
+  sesi = null;
+  try{ sessionStorage.removeItem(KUNCI_SESI); }catch(e){}
+  $("login-password").value = "";
+  tampil("view-login");
+}
+
+/* ---------- Profil ---------- */
+function renderProfil(){
+  var p = pegawaiSaya(); if(!p) return;
+  $("profil-foto").innerHTML = htmlFoto(p);
+  $("p-nama").value = p.nama; $("p-email").value = p.email;
+  $("p-lembaga").value = p.lembaga; $("p-amanah").value = p.amanah;
+  $("p-nipnik").value = p.nipnik; $("p-ttl").value = p.ttl;
+  $("p-alamat").value = p.alamat; $("p-nohp").value = p.nohp;
+  $("p-pendidikan").value = p.pendidikan;
+  renderBerkas(p);
+}
+function renderBerkas(p){
+  var html = "";
+  BERKAS.forEach(function(b){
+    var sudah = !!(p.berkas && p.berkas[b.kunci]);
+    html += '<div class="baris"><div><strong>' + esc(b.nama) + '</strong><br>' +
+      '<span class="status">Status: ' + (sudah ? "✓ Terunggah" : "○ Belum terunggah") + '</span></div>' +
+      '<button type="button" class="btn btn-sekunder btn-kecil" data-unggah-berkas="' + b.kunci + '">' +
+      (sudah ? "Unggah Ulang (Simulasi)" : "Unggah (Simulasi)") + '</button></div>';
+  });
+  $("daftar-berkas").innerHTML = html;
+}
+
+/* ---------- Mutabaah ---------- */
+function laporanSaya(pekan){
+  for(var i=0;i<DB.mutabaah.length;i++)
+    if(DB.mutabaah[i].pegawaiId === sesi.pegawaiId && DB.mutabaah[i].pekan === pekan) return DB.mutabaah[i];
+  return null;
+}
+function isiFormMutabaah(){
+  var pekan = $("m-pekan").value;
+  var lap = laporanSaya(pekan);
+  $("m-status-pekan").textContent = lap
+    ? "Status pekan ini: ✓ Sudah ada laporan tersimpan — Anda dapat mengeditnya lalu menyimpan ulang."
+    : "Status pekan ini: ○ Belum ada laporan — silakan isi formulir di bawah.";
+  $("m-subuh").value = lap ? lap.subuh : "";
+  $("m-tilawah").value = lap ? lap.tilawah : "";
+  $("m-dhuha").value = lap ? lap.dhuha : "";
+  $("m-tahajud").value = lap ? lap.tahajud : "";
+  $("m-kajian").value = lap ? lap.kajian : "Hadir";
+  $("m-alasan").value = lap ? (lap.alasan||"") : "";
+  $("m-berjamaah").value = lap ? lap.berjamaah : "";
+  $("m-dzikir").value = lap ? lap.dzikir : "";
+  $("m-kahfi").value = lap ? lap.kahfi : "Sering";
+  $("m-puasa").value = lap ? lap.puasa : "Kadang-Kadang";
+  $("m-rawatib").value = lap ? lap.rawatib : "Ya";
+  $("m-infaq").value = lap ? lap.infaq : "Ya";
+  $("m-baca").value = lap ? lap.baca : "Ya";
+  $("m-olahraga").value = lap ? lap.olahraga : "Ya";
+  $("m-mutarobbi").value = lap ? lap.mutarobbi : "Ya";
+  $("m-nama-mutarobbi").value = lap ? (lap.namaMutarobbi||"") : "";
+  $("m-jujur").checked = false;
+  aturAlasan();
+  renderRiwayat();
+}
+function aturAlasan(){
+  $("wrap-alasan").classList.toggle("tersembunyi", $("m-kajian").value !== "Tidak Hadir");
+}
+function renderRiwayat(){
+  var milik = DB.mutabaah.filter(function(m){ return m.pegawaiId === sesi.pegawaiId; });
+  milik.sort(function(a,b){ return PEKAN.indexOf(a.pekan) - PEKAN.indexOf(b.pekan); });
+  if(!milik.length){
+    $("riwayat-mutabaah").innerHTML = '<p class="muted">Belum ada laporan mutabaah tersimpan.</p>';
+    return;
+  }
+  var html = "";
+  milik.forEach(function(m){
+    html += '<div class="riwayat-item"><strong>' + esc(m.pekan) + '</strong> — Status: ✓ Tersimpan<br>' +
+      '<span class="kecil">Subuh berjamaah: ' + esc(m.subuh) + '× · Tilawah: ' + esc(m.tilawah) + ' juz · Dhuha: ' + esc(m.dhuha) + '× · Tahajud: ' + esc(m.tahajud) + '× · Kajian: ' + esc(m.kajian) + '</span><br>' +
+      '<button type="button" class="btn btn-sekunder btn-kecil" data-edit-pekan="' + esc(m.pekan) + '">Edit Laporan Ini</button></div>';
+  });
+  $("riwayat-mutabaah").innerHTML = html;
+}
+function angkaDalamRentang(id, min, max, nama){
+  var v = Number($(id).value);
+  if($(id).value === "" || isNaN(v) || v < min || v > max){
+    pesan("pesan-mutabaah", nama + " harus berupa angka antara " + min + " sampai " + max + ".", false);
+    $(id).focus(); return null;
+  }
+  return v;
+}
+
+/* ---------- Admin ---------- */
+function renderAdmin(){
+  var cari = $("a-cari").value.trim().toLowerCase();
+  var filter = $("a-filter-lembaga").value;
+  var daftar = DB.pegawai.filter(function(p){
+    return (filter === "SEMUA" || p.lembaga === filter) &&
+           (cari === "" || p.nama.toLowerCase().indexOf(cari) >= 0);
+  });
+  if(!daftar.length){
+    $("daftar-pegawai").innerHTML = '<p class="muted">Tidak ada pegawai yang cocok dengan pencarian/filter.</p>';
+  }else{
+    var html = "";
+    daftar.forEach(function(p){
+      var jumlah = DB.mutabaah.filter(function(m){ return m.pegawaiId === p.id; }).length;
+      html += '<button type="button" class="pegawai-item" data-detail="' + p.id + '">' +
+        '<span class="nm">' + esc(p.nama) + '</span><br>' +
+        esc(p.lembaga) + ' — ' + esc(p.amanah) + '<br>' +
+        '<span class="kecil muted">Laporan mutabaah tersimpan: ' + jumlah + ' pekan · Ketuk untuk melihat detail</span></button>';
+    });
+    $("daftar-pegawai").innerHTML = html;
+  }
+  renderDetail();
+  renderRekap();
+}
+function renderDetail(){
+  var wadah = $("detail-pegawai");
+  var p = detailTerpilih ? cariPegawai(detailTerpilih) : null;
+  if(!p){ wadah.innerHTML = ""; return; }
+  var html = '<h3>Detail Pegawai</h3><div class="profil-kepala">' + htmlFoto(p) +
+    '<div class="nama-besar">' + esc(p.nama) + '</div></div><table>' +
+    '<tr><th>Email</th><td>' + esc(p.email) + '</td></tr>' +
+    '<tr><th>Lembaga</th><td>' + esc(p.lembaga) + '</td></tr>' +
+    '<tr><th>Amanah</th><td>' + esc(p.amanah) + '</td></tr>' +
+    '<tr><th>NIP / NIK</th><td>' + esc(p.nipnik) + '</td></tr>' +
+    '<tr><th>Tempat, tanggal lahir</th><td>' + esc(p.ttl) + '</td></tr>' +
+    '<tr><th>Alamat</th><td>' + esc(p.alamat) + '</td></tr>' +
+    '<tr><th>No. HP</th><td>' + esc(p.nohp) + '</td></tr>' +
+    '<tr><th>Pendidikan terakhir</th><td>' + esc(p.pendidikan) + '</td></tr></table>';
+  html += '<h3>Status Berkas — ' + esc(p.nama) + '</h3>';
+  BERKAS.forEach(function(b){
+    var sudah = !!(p.berkas && p.berkas[b.kunci]);
+    html += '<div class="baris"><span>' + esc(b.nama) + '</span><span class="status">Status: ' + (sudah ? "✓ Terunggah" : "○ Belum terunggah") + '</span></div>';
+  });
+  html += '<h3>Riwayat Mutabaah — ' + esc(p.nama) + '</h3>';
+  var milik = DB.mutabaah.filter(function(m){ return m.pegawaiId === p.id; });
+  milik.sort(function(a,b){ return PEKAN.indexOf(a.pekan) - PEKAN.indexOf(b.pekan); });
+  if(!milik.length) html += '<p class="muted">Belum ada laporan mutabaah.</p>';
+  milik.forEach(function(m){
+    html += '<div class="riwayat-item"><strong>' + esc(m.pekan) + '</strong><br><span class="kecil">' +
+      'Primer — Subuh berjamaah: ' + esc(m.subuh) + '× · Tilawah: ' + esc(m.tilawah) + ' juz · Dhuha: ' + esc(m.dhuha) + '× · Tahajud: ' + esc(m.tahajud) + '× · Kajian: ' + esc(m.kajian) +
+      (m.alasan ? ' (alasan: ' + esc(m.alasan) + ')' : '') + '<br>' +
+      'Sekunder — Berjamaah selain subuh: ' + esc(m.berjamaah) + ' · Dzikir pagi–petang: ' + esc(m.dzikir) + '/5 · Al-Kahfi: ' + esc(m.kahfi) +
+      ' · Puasa sunnah: ' + esc(m.puasa) + ' · Rawatib: ' + esc(m.rawatib) + ' · Infaq: ' + esc(m.infaq) +
+      ' · Baca buku/kajian: ' + esc(m.baca) + ' · Olahraga: ' + esc(m.olahraga) +
+      ' · Mutabaah mutarobbi/naqib: ' + esc(m.mutarobbi) + (m.namaMutarobbi ? ' (' + esc(m.namaMutarobbi) + ')' : '') +
+      '</span></div>';
+  });
+  wadah.innerHTML = html;
+}
+function laporanPekan(pekan){
+  return DB.mutabaah.filter(function(m){ return m.pekan === pekan; });
+}
+function rataRata(daftar, kunci){
+  if(!daftar.length) return "—";
+  var total = 0;
+  daftar.forEach(function(m){ total += Number(m[kunci]) || 0; });
+  return (Math.round((total / daftar.length) * 100) / 100).toString().replace(".", ",");
+}
+function renderRekap(){
+  var pekan = $("a-pekan").value;
+  var lap = laporanPekan(pekan);
+  var hadir = lap.filter(function(m){ return m.kajian === "Hadir"; }).length;
+  $("isi-rekap").innerHTML =
+    '<p><strong>' + esc(pekan) + '</strong></p>' +
+    '<div class="baris"><span>Pegawai yang sudah mengisi</span><span class="status">' + lap.length + ' dari ' + DB.pegawai.length + ' pegawai</span></div>' +
+    '<div class="baris"><span>Rata-rata subuh berjamaah di masjid</span><span class="status">' + rataRata(lap,"subuh") + ' kali</span></div>' +
+    '<div class="baris"><span>Rata-rata tilawah</span><span class="status">' + rataRata(lap,"tilawah") + ' juz</span></div>' +
+    '<div class="baris"><span>Rata-rata sholat dhuha</span><span class="status">' + rataRata(lap,"dhuha") + ' kali</span></div>' +
+    '<div class="baris"><span>Rata-rata sholat tahajud</span><span class="status">' + rataRata(lap,"tahajud") + ' kali</span></div>' +
+    '<div class="baris"><span>Hadir kajian pekanan</span><span class="status">' + hadir + ' dari ' + lap.length + ' pengisi</span></div>';
+}
+function selCSV(v){
+  var s = String(v == null ? "" : v);
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+function unduhCSV(){
+  var pekan = $("a-pekan").value;
+  var kepala = ["Pekan","Nama Pegawai","Lembaga","Amanah","Status Mengisi","Subuh Berjamaah (kali)","Tilawah (juz)","Dhuha (kali)","Tahajud (kali)","Kajian Pekanan","Alasan Tidak Hadir","Berjamaah Selain Subuh","Dzikir Pagi-Petang (0-5)","Al-Kahfi Jumat","Puasa Sunnah","Rawatib","Infaq/Shodaqoh","Baca Buku/Dengar Kajian","Olahraga","Mutabaah Mutarobbi/Naqib","Nama Mutarobbi/Naqib"];
+  var baris = [kepala.map(selCSV).join(";")];
+  DB.pegawai.forEach(function(p){
+    var m = null;
+    DB.mutabaah.forEach(function(x){ if(x.pegawaiId === p.id && x.pekan === pekan) m = x; });
+    if(m){
+      baris.push([pekan,p.nama,p.lembaga,p.amanah,"Sudah mengisi",m.subuh,m.tilawah,m.dhuha,m.tahajud,m.kajian,m.alasan||"",m.berjamaah,m.dzikir,m.kahfi,m.puasa,m.rawatib,m.infaq,m.baca,m.olahraga,m.mutarobbi,m.namaMutarobbi||""].map(selCSV).join(";"));
+    }else{
+      baris.push([pekan,p.nama,p.lembaga,p.amanah,"Belum mengisi","","","","","","","","","","","","","","","",""].map(selCSV).join(";"));
+    }
+  });
+  var blob = new Blob(["\ufeff" + baris.join("\r\n")], {type:"text/csv;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "rekap-mutabaah-" + pekan.toLowerCase().replace(/[^a-z0-9]+/g,"-") + ".csv";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  pesan("pesan-admin", "Berkas CSV rekap " + pekan + " sedang diunduh.", true);
+}
+
+/* ---------- Inisialisasi pilihan ---------- */
+function isiPilihan(id, daftar, nilaiAwal){
+  var el = $(id); el.innerHTML = "";
+  daftar.forEach(function(v){
+    var o = document.createElement("option"); o.value = v; o.textContent = v; el.appendChild(o);
+  });
+  if(nilaiAwal) el.value = nilaiAwal;
+}
+function siapkanMata(){
+  var tombol = document.querySelectorAll(".eye-btn");
+  for(var i=0;i<tombol.length;i++){
+    tombol[i].innerHTML = ICON_MATA_TERBUKA;
+    tombol[i].setAttribute("aria-label","Tampilkan password");
+    tombol[i].setAttribute("title","Tampilkan password");
+  }
+}
+
+/* ---------- Kejadian ---------- */
+document.addEventListener("click", function(e){
+  var t = e.target;
+  var mata = t.closest ? t.closest(".eye-btn") : null;
+  if(mata){
+    var input = $(mata.getAttribute("data-eye"));
+    if(input){
+      var tampilkan = input.type === "password";
+      input.type = tampilkan ? "text" : "password";
+      mata.innerHTML = tampilkan ? ICON_MATA_TERCoret : ICON_MATA_TERBUKA;
+      var label = tampilkan ? "Sembunyikan password" : "Tampilkan password";
+      mata.setAttribute("aria-label", label);
+      mata.setAttribute("title", label);
+    }
+    return;
+  }
+  var ke = t.closest ? t.closest("[data-ke]") : null;
+  if(ke){ tampil(ke.getAttribute("data-ke")); return; }
+  if(t.closest && t.closest("[data-ke-login]")){ tampil("view-login"); return; }
+  if(t.closest && t.closest("[data-keluar]")){ keluar(); return; }
+  if(t.closest && t.closest("[data-reset]")){
+    if(confirm("Atur ulang data demo? Semua perubahan demo di perangkat ini akan dihapus dan diganti data contoh awal.")){
+      DB = dataAwal(); simpanDB(); detailTerpilih = null; keluar();
+      pesan("pesan-login", "Data demo sudah diatur ulang ke data contoh awal.", true);
+    }
+    return;
+  }
+  var unggah = t.closest ? t.closest("[data-unggah-berkas]") : null;
+  if(unggah){
+    var p = pegawaiSaya(); if(!p) return;
+    var kunci = unggah.getAttribute("data-unggah-berkas");
+    if(!p.berkas) p.berkas = berkasAwal([]);
+    p.berkas[kunci] = true; simpanDB(); renderBerkas(p);
+    var namaBerkas = kunci;
+    BERKAS.forEach(function(b){ if(b.kunci===kunci) namaBerkas = b.nama; });
+    pesan("pesan-profil", "Simulasi unggah " + namaBerkas + " selesai. Status sekarang: Terunggah. (Tidak ada berkas yang benar-benar diunggah.)", true);
+    return;
+  }
+  var edit = t.closest ? t.closest("[data-edit-pekan]") : null;
+  if(edit){
+    $("m-pekan").value = edit.getAttribute("data-edit-pekan");
+    isiFormMutabaah();
+    pesan("pesan-mutabaah", "Laporan " + edit.getAttribute("data-edit-pekan") + " dimuat. Ubah isinya lalu simpan ulang untuk menimpa laporan lama.", true);
+    window.scrollTo(0,0);
+    return;
+  }
+  var detail = t.closest ? t.closest("[data-detail]") : null;
+  if(detail && sesi && sesi.peran === "admin"){
+    detailTerpilih = detail.getAttribute("data-detail");
+    renderDetail();
+    var wadah = $("detail-pegawai");
+    if(wadah.scrollIntoView) wadah.scrollIntoView({behavior:"smooth"});
+    return;
+  }
+});
+
+$("ke-buat-akun").addEventListener("click", function(){ bersihPesan("pesan-buat-akun"); tampil("view-buat-akun"); });
+$("ke-lupa-password").addEventListener("click", function(){ bersihPesan("pesan-lupa-password"); tampil("view-lupa-password"); });
+$("menu-profil").addEventListener("click", function(){ bersihPesan("pesan-profil"); renderProfil(); tampil("view-profil"); });
+$("menu-mutabaah").addEventListener("click", function(){ bersihPesan("pesan-mutabaah"); isiFormMutabaah(); tampil("view-mutabaah"); });
+$("menu-admin").addEventListener("click", function(){
+  if(!sesi || sesi.peran !== "admin") return;
+  bersihPesan("pesan-admin"); renderAdmin(); tampil("view-admin");
+});
+$("menu-ganti-pw").addEventListener("click", function(){
+  $("ket-ganti-password").textContent = "Masukkan password baru Anda. Setelah tersimpan, Anda kembali ke menu utama.";
+  bersihPesan("pesan-ganti-password"); tampil("view-ganti-password");
+});
+$("m-pekan").addEventListener("change", function(){ bersihPesan("pesan-mutabaah"); isiFormMutabaah(); });
+$("m-kajian").addEventListener("change", aturAlasan);
+$("a-cari").addEventListener("input", renderAdmin);
+$("a-filter-lembaga").addEventListener("change", renderAdmin);
+$("a-pekan").addEventListener("change", renderRekap);
+$("a-unduh-csv").addEventListener("click", unduhCSV);
+
+$("form-login").addEventListener("submit", function(e){
+  e.preventDefault();
+  var email = $("login-email").value.trim().toLowerCase();
+  var pw = $("login-password").value;
+  var user = cariUser(email);
+  if(!user || user.password !== pw){
+    pesan("pesan-login", "Email atau password salah. Periksa kembali, atau gunakan akun demo yang tertera di atas.", false);
+    return;
+  }
+  sesi = {email:user.email, peran:user.peran, pegawaiId:user.pegawaiId};
+  try{ sessionStorage.setItem(KUNCI_SESI, JSON.stringify(sesi)); }catch(err){}
+  bersihPesan("pesan-login");
+  if(user.wajibGanti){
+    $("ket-ganti-password").textContent = "Anda masuk dengan password sementara. Demi keamanan, Anda wajib mengganti password sebelum masuk ke menu utama.";
+    bersihPesan("pesan-ganti-password");
+    tampil("view-ganti-password");
+  }else{
+    keMenu("Selamat datang, " + (pegawaiSaya() ? pegawaiSaya().nama : user.email) + ".");
+  }
+});
+
+$("form-buat-akun").addEventListener("submit", function(e){
+  e.preventDefault();
+  var email = $("buat-email").value.trim().toLowerCase();
+  if(!email || email.indexOf("@") < 0){ pesan("pesan-buat-akun","Email tidak valid.",false); return; }
+  if(cariUser(email)){
+    pesan("pesan-buat-akun","Email tersebut sudah terdaftar. Silakan masuk, atau gunakan menu Lupa Password.",false);
+    $("simulasi-buat-akun").innerHTML = ""; return;
+  }
+  var pw = passwordSementara();
+  var idBaru = "p" + Date.now();
+  var namaAwal = email.split("@")[0].replace(/[._-]+/g," ").trim() || "Pegawai Baru";
+  namaAwal = namaAwal.charAt(0).toUpperCase() + namaAwal.slice(1) + " (contoh)";
+  DB.pegawai.push({id:idBaru, nama:namaAwal, email:email, lembaga:"YAR", amanah:"Belum diisi (contoh)",
+    nipnik:"", ttl:"", alamat:"", nohp:"", pendidikan:"", foto:"", berkas:berkasAwal([])});
+  DB.users.push({email:email, password:pw, peran:"pegawai", pegawaiId:idBaru, wajibGanti:true});
+  simpanDB();
+  pesan("pesan-buat-akun","Akun berhasil dibuat untuk " + email + ".",true);
+  $("simulasi-buat-akun").innerHTML = kotakSimulasiEmail(email, pw);
+});
+
+$("form-lupa-password").addEventListener("submit", function(e){
+  e.preventDefault();
+  var email = $("lupa-email").value.trim().toLowerCase();
+  var user = cariUser(email);
+  if(!user){
+    pesan("pesan-lupa-password","Email tersebut tidak terdaftar pada data demo ini. Periksa kembali penulisannya.",false);
+    $("simulasi-lupa-password").innerHTML = ""; return;
+  }
+  var pw = passwordSementara();
+  user.password = pw; user.wajibGanti = true; simpanDB();
+  pesan("pesan-lupa-password","Password sementara baru dibuat untuk " + email + ". Password lama tidak berlaku lagi.",true);
+  $("simulasi-lupa-password").innerHTML = kotakSimulasiEmail(email, pw);
+});
+
+$("form-ganti-password").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!sesi){ tampil("view-login"); return; }
+  var baru = $("pw-baru").value, ulangi = $("pw-ulangi").value;
+  if(baru.length < 6){ pesan("pesan-ganti-password","Password baru minimal 6 karakter.",false); return; }
+  if(baru !== ulangi){ pesan("pesan-ganti-password","Password baru dan ulangannya tidak sama. Periksa kembali.",false); return; }
+  var user = cariUser(sesi.email);
+  if(!user){ pesan("pesan-ganti-password","Akun tidak ditemukan. Silakan keluar lalu masuk kembali.",false); return; }
+  user.password = baru; user.wajibGanti = false; simpanDB();
+  $("pw-baru").value = ""; $("pw-ulangi").value = "";
+  keMenu("Password berhasil diganti.");
+});
+
+$("form-profil").addEventListener("submit", function(e){
+  e.preventDefault();
+  var p = pegawaiSaya(); if(!p) return;
+  var nama = $("p-nama").value.trim();
+  if(!nama){ pesan("pesan-profil","Nama lengkap tidak boleh kosong.",false); return; }
+  p.nama = nama; p.lembaga = $("p-lembaga").value; p.amanah = $("p-amanah").value.trim();
+  p.nipnik = $("p-nipnik").value.trim(); p.ttl = $("p-ttl").value.trim();
+  p.alamat = $("p-alamat").value.trim(); p.nohp = $("p-nohp").value.trim();
+  p.pendidikan = $("p-pendidikan").value.trim();
+  simpanDB();
+  pesan("pesan-profil","Profil pegawai berhasil disimpan.",true);
+});
+
+$("profil-foto-input").addEventListener("change", function(e){
+  var berkas = e.target.files && e.target.files[0];
+  if(!berkas) return;
+  if(berkas.type.indexOf("image/") !== 0){
+    pesan("pesan-profil","Berkas yang dipilih bukan gambar. Pilih berkas foto (JPG/PNG).",false); return;
+  }
+  var pembaca = new FileReader();
+  pembaca.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var maks = 200;
+      var skala = Math.min(1, maks / Math.max(img.width, img.height));
+      var kanvas = document.createElement("canvas");
+      kanvas.width = Math.max(1, Math.round(img.width * skala));
+      kanvas.height = Math.max(1, Math.round(img.height * skala));
+      kanvas.getContext("2d").drawImage(img, 0, 0, kanvas.width, kanvas.height);
+      var p = pegawaiSaya(); if(!p) return;
+      p.foto = kanvas.toDataURL("image/jpeg", 0.85);
+      simpanDB(); renderProfil();
+      pesan("pesan-profil","Foto profil berhasil diperbarui dan tersimpan di perangkat ini.",true);
+    };
+    img.onerror = function(){ pesan("pesan-profil","Foto tidak dapat dibaca. Coba berkas gambar lain.",false); };
+    img.src = pembaca.result;
+  };
+  pembaca.onerror = function(){ pesan("pesan-profil","Foto tidak dapat dibaca. Coba lagi.",false); };
+  pembaca.readAsDataURL(berkas);
+});
+
+$("form-mutabaah").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!sesi) return;
+  var subuh = angkaDalamRentang("m-subuh",0,7,"Sholat subuh berjamaah"); if(subuh===null) return;
+  var tilawah = angkaDalamRentang("m-tilawah",0,100,"Tilawah (juz)"); if(tilawah===null) return;
+  var dhuha = angkaDalamRentang("m-dhuha",0,7,"Sholat dhuha"); if(dhuha===null) return;
+  var tahajud = angkaDalamRentang("m-tahajud",0,7,"Sholat tahajud"); if(tahajud===null) return;
+  var berjamaah = angkaDalamRentang("m-berjamaah",0,35,"Sholat berjamaah selain subuh"); if(berjamaah===null) return;
+  var dzikir = angkaDalamRentang("m-dzikir",0,5,"Dzikir pagi–petang"); if(dzikir===null) return;
+  var kajian = $("m-kajian").value;
+  var alasan = $("m-alasan").value.trim();
+  if(kajian === "Tidak Hadir" && !alasan){
+    pesan("pesan-mutabaah","Anda memilih Tidak Hadir kajian, jadi alasan tidak hadir wajib diisi.",false);
+    $("m-alasan").focus(); return;
+  }
+  if(!$("m-jujur").checked){
+    pesan("pesan-mutabaah","Pernyataan mengisi dengan jujur wajib dicentang sebelum laporan disimpan.",false);
+    $("m-jujur").focus(); return;
+  }
+  var pekan = $("m-pekan").value;
+  var data = {
+    id:"mut-" + sesi.pegawaiId + "-" + PEKAN.indexOf(pekan),
+    pegawaiId:sesi.pegawaiId, pekan:pekan,
+    subuh:subuh, tilawah:tilawah, dhuha:dhuha, tahajud:tahajud,
+    kajian:kajian, alasan:kajian==="Hadir" ? "" : alasan,
+    berjamaah:berjamaah, dzikir:dzikir,
+    kahfi:$("m-kahfi").value, puasa:$("m-puasa").value, rawatib:$("m-rawatib").value,
+    infaq:$("m-infaq").value, baca:$("m-baca").value, olahraga:$("m-olahraga").value,
+    mutarobbi:$("m-mutarobbi").value, namaMutarobbi:$("m-nama-mutarobbi").value.trim(),
+    jujur:true, diperbarui:new Date().toISOString()
+  };
+  var lama = laporanSaya(pekan);
+  if(lama){
+    var idx = DB.mutabaah.indexOf(lama);
+    DB.mutabaah[idx] = data;
+  }else{
+    DB.mutabaah.push(data);
+  }
+  simpanDB();
+  isiFormMutabaah();
+  pesan("pesan-mutabaah","Laporan mutabaah " + pekan + " berhasil disimpan" + (lama ? " (menimpa laporan sebelumnya)" : "") + ".",true);
+});
+
+/* ---------- Mulai ---------- */
+muatDB();
+isiPilihan("p-lembaga", LEMBAGA, "YAR");
+isiPilihan("m-pekan", PEKAN, PEKAN[1]);
+isiPilihan("a-pekan", PEKAN, PEKAN[1]);
+isiPilihan("m-kahfi", PILIHAN_SERing, "Sering");
+isiPilihan("m-puasa", PILIHAN_SERing, "Kadang-Kadang");
+isiPilihan("m-rawatib", PILIHAN_YA_TIDAK, "Ya");
+isiPilihan("m-infaq", PILIHAN_YA_TIDAK, "Ya");
+isiPilihan("m-baca", PILIHAN_YA_TIDAK, "Ya");
+isiPilihan("m-olahraga", PILIHAN_YA_TIDAK, "Ya");
+isiPilihan("m-mutarobbi", PILIHAN_YA_TIDAK, "Ya");
+(function(){
+  var el = $("a-filter-lembaga");
+  var o = document.createElement("option"); o.value = "SEMUA"; o.textContent = "Semua lembaga"; el.appendChild(o);
+  LEMBAGA.forEach(function(v){
+    var opt = document.createElement("option"); opt.value = v; opt.textContent = v; el.appendChild(opt);
+  });
+  el.value = "SEMUA";
+})();
+siapkanMata();
+(function pulihkanSesi(){
+  try{
+    var mentah = sessionStorage.getItem(KUNCI_SESI);
+    if(mentah){
+      var s = JSON.parse(mentah);
+      var user = s && cariUser(s.email);
+      if(user && cariPegawai(user.pegawaiId)){
+        sesi = {email:user.email, peran:user.peran, pegawaiId:user.pegawaiId};
+        if(user.wajibGanti){ tampil("view-ganti-password"); return; }
+        keMenu(); return;
+      }
+    }
+  }catch(e){}
+  tampil("view-login");
+})();
+</script>
+</body>
+</html>
