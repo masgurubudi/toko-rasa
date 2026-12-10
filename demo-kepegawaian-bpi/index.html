@@ -9,24 +9,24 @@
   :root{color-scheme:light;--hijau-tua:#064e3b;--teal:#0f766e;--teks:#17352a;--muted:#5f7268;--garis:#d9e4dc;--krem:#fef3c7;--krem-teks:#b45309;--mint:#eef6f1;--ubin:#e3f0e8;--merah:#b91c1c}
   *{box-sizing:border-box}
   html{color-scheme:light}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--mint);color:var(--teks);font-size:17px;line-height:1.5}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--mint);color:var(--teks);font-size:16px;line-height:1.5}
   .wrap{max-width:560px;margin:0 auto;padding-bottom:42px}
   .kepala-hijau{background:linear-gradient(140deg,#05402f 0%,#065f46 55%,#0f766e 100%);color:#fff;padding:26px 22px 66px}
   .isi{padding:0 18px}
   .kartu{background:#fff;border-radius:28px;padding:24px 22px;margin:-44px 0 16px;box-shadow:0 10px 28px rgba(6,78,59,.13)}
   .kartu-plain{background:#fff;border-radius:28px;padding:24px 22px;margin-bottom:16px;box-shadow:0 10px 28px rgba(6,78,59,.10)}
-  .demo-label{display:inline-block;background:var(--krem);color:var(--krem-teks);font-weight:700;font-size:.95rem;border-radius:999px;padding:7px 16px}
+  .demo-label{display:inline-block;background:var(--krem);color:var(--krem-teks);font-weight:700;font-size:14px;line-height:20px;border-radius:999px;padding:7px 16px}
   .kepala-atas{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
-  .tanggal-kepala{color:#fff;font-size:.98rem;text-align:right;padding-top:6px}
-  h1.judul-login{font-size:2.25rem;line-height:1.15;margin:22px 0 8px;font-weight:800;color:#fff}
-  .subjudul-login{font-size:1.15rem;margin:0 0 14px;color:#fff}
-  .penjelasan-login{margin:0;color:rgba(255,255,255,.84);font-size:1.02rem}
-  h2.judul-halaman{font-size:1.7rem;line-height:1.2;margin:18px 0 8px;font-weight:800;color:#fff}
-  .penjelasan-halaman{margin:0;color:rgba(255,255,255,.84)}
-  .kembali{background:none;border:none;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;padding:6px 0 14px;text-decoration:underline;text-underline-offset:3px}
-  label{display:block;font-weight:700;margin:16px 0 7px;color:var(--teks)}
+  .tanggal-kepala{color:#fff;font-size:14px;line-height:20px;font-weight:500;text-align:right;padding-top:6px}
+  h1.judul-login{font-size:30px;line-height:37.5px;margin:22px 0 8px;font-weight:800;color:#fff}
+  .subjudul-login{font-size:16px;line-height:24px;font-weight:400;margin:0 0 14px;color:#fff}
+  .penjelasan-login{margin:0;color:rgba(255,255,255,.84);font-size:14px;line-height:20px;font-weight:400}
+  h2.judul-halaman{font-size:24px;line-height:30px;margin:18px 0 8px;font-weight:800;color:#fff}
+  .penjelasan-halaman{margin:0;color:rgba(255,255,255,.84);font-size:14px;line-height:20px}
+  .kembali{background:none;border:none;color:#fff;font-size:14px;line-height:20px;font-weight:700;cursor:pointer;padding:6px 0 14px;text-decoration:underline;text-underline-offset:3px}
+  label{display:block;font-size:14px;line-height:20px;font-weight:600;margin:16px 0 7px;color:var(--teks)}
   label:first-child{margin-top:0}
-  input,select,textarea{width:100%;padding:15px 14px;font-size:1.05rem;border:1.5px solid var(--garis);border-radius:14px;background:#fff;color:var(--teks);font-family:inherit}
+  input,select,textarea{width:100%;padding:15px 14px;font-size:16px;line-height:24px;font-weight:400;border:1.5px solid var(--garis);border-radius:14px;background:#fff;color:var(--teks);font-family:inherit}
   input::placeholder,textarea::placeholder{color:#93a69b}
   input:focus,select:focus,textarea:focus{outline:3px solid #a7d7c5;border-color:var(--teal)}
   .pw-wrap{position:relative}
@@ -34,13 +34,13 @@
   .eye-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:46px;height:46px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:10px;color:#476155;padding:0}
   .eye-btn:focus{outline:3px solid #a7d7c5}
   .eye-btn svg{width:27px;height:27px;pointer-events:none}
-  .btn{display:block;width:100%;padding:17px;font-size:1.12rem;font-weight:800;border:none;border-radius:16px;background:var(--teal);color:#fff;cursor:pointer;margin-top:20px;text-align:center;text-decoration:none;font-family:inherit}
+  .btn{display:block;width:100%;padding:17px;font-size:16px;line-height:24px;font-weight:700;border:none;border-radius:16px;background:var(--teal);color:#fff;cursor:pointer;margin-top:20px;text-align:center;text-decoration:none;font-family:inherit}
   .btn:active{background:var(--hijau-tua)}
-  .btn-sekunder{background:#fff;color:var(--hijau-tua);border:1.5px solid var(--garis);padding:13px;font-size:1rem;font-weight:700;border-radius:14px;margin-top:14px}
-  .btn-kecil{width:auto;display:inline-block;padding:11px 18px;font-size:1rem;margin-top:8px}
-  .btn-keluar{background:#fff;color:var(--merah);border:none;border-radius:22px;padding:19px;font-size:1.12rem;box-shadow:0 8px 22px rgba(6,78,59,.10);margin-top:4px}
+  .btn-sekunder{background:#fff;color:var(--hijau-tua);border:1.5px solid var(--garis);padding:13px;font-size:14px;line-height:20px;font-weight:700;border-radius:14px;margin-top:14px}
+  .btn-kecil{width:auto;display:inline-block;padding:11px 18px;font-size:14px;line-height:20px;margin-top:8px}
+  .btn-keluar{background:#fff;color:var(--merah);border:none;border-radius:22px;padding:19px;font-size:16px;line-height:24px;font-weight:700;box-shadow:0 8px 22px rgba(6,78,59,.10);margin-top:4px}
   .tautan-baris{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
-  .tautan-baris button{background:none;border:none;color:var(--hijau-tua);font-size:1.03rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 2px;font-family:inherit}
+  .tautan-baris button{background:none;border:none;color:var(--hijau-tua);font-size:14px;line-height:20px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 2px;font-family:inherit}
   .akun-demo{background:#fffbeb;border:1.5px solid #fde68a;border-radius:22px;padding:18px 20px;margin-bottom:16px;color:#57431a}
   .akun-demo .judul-akun{font-weight:800;margin-bottom:8px;color:#7c4a03}
   .baris-akun{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:7px 0}
@@ -54,27 +54,27 @@
   .simulasi-email .kepala{font-weight:800;border-bottom:1px solid var(--garis);padding-bottom:8px;margin-bottom:10px}
   .pw-sementara{font-size:1.35rem;font-weight:800;letter-spacing:1px;background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:10px;text-align:center;margin:10px 0;word-break:break-all}
   .kaki{text-align:center;margin-top:24px;color:var(--muted)}
-  .kaki .desain{font-size:1rem;font-weight:600}
-  .kaki .versi{font-size:75%;margin-top:2px}
+  .kaki .desain{font-size:14px;line-height:20px;font-weight:400}
+  .kaki .versi{font-size:12px;line-height:18px;font-weight:400;margin-top:2px}
   .profil-baris{display:flex;align-items:center;gap:18px;margin-top:28px}
   .foto{width:104px;height:104px;border-radius:50%;object-fit:cover;display:block;background:#dfe9e2}
-  .inisial{width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.20);color:#fff;font-size:2.1rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .inisial{width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.20);color:#fff;font-size:30.24px;font-weight:700;display:flex;align-items:center;justify-content:center}
   .kepala-hijau .foto,.kepala-hijau .inisial{border:3px solid rgba(255,255,255,.55);flex:0 0 auto}
   .profil-kepala .foto{margin:4px auto;border:3px solid var(--teal)}
   .profil-kepala .inisial{margin:4px auto;background:var(--teal);border:3px solid var(--hijau-tua)}
   .profil-kepala{text-align:center}
-  .sapaan{color:rgba(255,255,255,.88);font-size:1.02rem}
-  .nama-besar{font-size:1.65rem;font-weight:800;line-height:1.2;color:#fff;margin:2px 0}
-  .lembaga-amanah{color:rgba(255,255,255,.86)}
-  .lencana-admin{display:inline-block;background:rgba(255,255,255,.24);color:#fff;font-weight:700;font-size:.9rem;border-radius:999px;padding:3px 14px;margin-top:8px}
+  .sapaan{color:rgba(255,255,255,.88);font-size:14px;line-height:20px;font-weight:400}
+  .nama-besar{font-size:24px;font-weight:800;line-height:30px;color:#fff;margin:2px 0}
+  .lembaga-amanah{color:rgba(255,255,255,.86);font-size:14px;line-height:20px;font-weight:400}
+  .lencana-admin{display:inline-block;background:rgba(255,255,255,.24);color:#fff;font-weight:700;font-size:12px;line-height:16px;border-radius:999px;padding:3px 14px;margin-top:8px}
   .menu-daftar{margin-top:-44px}
   .menu-item{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:#fff;border:none;border-radius:26px;padding:20px;cursor:pointer;color:var(--teks);margin-bottom:16px;box-shadow:0 10px 26px rgba(6,78,59,.11);font-family:inherit}
   .menu-item:active{background:#f2f8f4}
   .ubin-icon{flex:0 0 auto;width:64px;height:64px;border-radius:18px;background:var(--ubin);display:flex;align-items:center;justify-content:center;color:var(--hijau-tua)}
   .ubin-icon svg{width:31px;height:31px}
-  .menu-item .judul{font-size:1.24rem;font-weight:800;color:#052e22}
-  .menu-item .ket{color:var(--muted);margin-top:2px;font-size:1rem;line-height:1.4}
-  .menu-item .panah{margin-left:auto;color:#8aa396;font-size:1.5rem;font-weight:700;padding-left:6px}
+  .menu-item .judul{font-size:18px;line-height:28px;font-weight:700;color:#052e22}
+  .menu-item .ket{color:var(--muted);margin-top:2px;font-size:14px;line-height:20px;font-weight:400}
+  .menu-item .panah{margin-left:auto;color:#8aa396;font-size:20px;line-height:28px;font-weight:700;padding-left:6px}
   h3{font-size:1.08rem;margin:24px 0 6px;border-bottom:2px solid var(--ubin);padding-bottom:6px;color:var(--hijau-tua)}
   .baris{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #e6efe9;align-items:center}
   .baris:last-child{border-bottom:none}
