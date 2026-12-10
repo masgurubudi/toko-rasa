@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
 <title>Sistem Kepegawaian dan BPI YAR — Versi Demo</title>
 <style>
   :root{color-scheme:light;--hijau-tua:#064e3b;--teal:#0f766e;--teks:#17352a;--muted:#5f7268;--garis:#d9e4dc;--krem:#fef3c7;--krem-teks:#b45309;--mint:#eef6f1;--ubin:#e3f0e8;--merah:#b91c1c}
   *{box-sizing:border-box}
-  html{color-scheme:light}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--mint);color:var(--teks);font-size:16px;line-height:1.5}
+  html{color-scheme:light;background:#eef6f1}
+  body{color-scheme:light;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--mint);color:var(--teks);font-size:16px;line-height:1.5}
   .wrap{max-width:576px;margin:0 auto;padding-bottom:42px}
   .kepala-hijau{background:linear-gradient(150deg,#043f31 0%,#065f46 55%,#0f766e 100%);color:#fff;padding:24px 20px 32px}
   .isi{padding:0 16px}
@@ -87,7 +88,7 @@
   .status{font-weight:800;white-space:nowrap}
   .cek{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-weight:700}
   .cek input{width:28px;height:28px;flex:0 0 auto;margin-top:2px}
-  .riwayat-item{border:1.5px solid #e2ece5;border-radius:18px;padding:14px 16px;margin-bottom:10px;background:#fbfdfb}
+  .riwayat-item{border:1px solid #cfe0d8;border-radius:16px;padding:16px;margin-bottom:16px;background:#e3f0ea}
   .pegawai-item{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #e2ece5;border-radius:18px;padding:15px 16px;margin-bottom:10px;cursor:pointer;color:var(--teks);font-size:1rem;font-family:inherit}
   .pegawai-item .nm{font-weight:800;font-size:1.08rem;color:#052e22}
   .tersembunyi{display:none!important}
@@ -95,6 +96,31 @@
   .kecil{font-size:.92rem}
   table{width:100%;border-collapse:collapse;font-size:.98rem}
   td,th{border-bottom:1px solid #e6efe9;padding:9px 6px;text-align:left;vertical-align:top}
+
+  .label-form{display:block;font-size:14px;line-height:20px;font-weight:600;margin:16px 0 4px;color:var(--teks)}
+  .pill-grup{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .pill{appearance:none;border:1px solid #cfe0d8;background:#fff;color:#12312a;border-radius:999px;padding:10px 16px;min-height:44px;font-size:14px;line-height:20px;font-weight:700;cursor:pointer;font-family:inherit}
+  .pill:active{background:var(--ubin)}
+  .pill.terpilih{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+  .pill:focus{outline:3px solid #a7d7c5;outline-offset:1px}
+  .tab-baris{display:grid;grid-template-columns:1fr 1fr;background:#e3f0ea;border:1px solid #cfe0d8;border-radius:16px;padding:8px;gap:8px;margin-bottom:16px}
+  .tab-btn{appearance:none;border:none;background:transparent;color:#12312a;border-radius:12px;padding:12px 16px;min-height:44px;font-size:16px;line-height:24px;font-weight:700;cursor:pointer;font-family:inherit}
+  .tab-btn.aktif{background:var(--teal);color:#fff}
+  .tab-btn:focus{outline:3px solid #a7d7c5;outline-offset:1px}
+  .riwayat-kepala{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:4px}
+  .riwayat-pekan{font-size:16px;line-height:24px;font-weight:700;color:#12312a}
+  .btn-edit{flex:0 0 auto;appearance:none;background:#fff;border:1px solid #cfe0d8;color:#065f46;border-radius:999px;padding:8px 16px;min-height:44px;font-size:14px;line-height:20px;font-weight:700;cursor:pointer;font-family:inherit}
+  .btn-edit:active{background:var(--ubin)}
+  .rincian-baris{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0;border-bottom:1px solid #cfe0d8;font-size:14px;line-height:20px}
+  .rincian-baris:last-child{border-bottom:none;padding-bottom:2px}
+  .rincian-label{color:#5b7268}
+  .rincian-nilai{font-weight:600;color:#12312a;text-align:right;white-space:nowrap}
+  @media (prefers-color-scheme:dark){
+    html,body{background:#eef6f1!important;color:#17352a!important}
+    .kartu,.kartu-plain,.menu-item,.pegawai-item,input,select,textarea,.pill,.btn-edit{background:#fff!important;color:#17352a!important}
+    .riwayat-item,.tab-baris{background:#e3f0ea!important;color:#12312a!important}
+    .pill.terpilih,.tab-btn.aktif,.btn{background:#0f766e!important;color:#fff!important}
+  }
 </style>
 </head>
 <body>
@@ -331,11 +357,9 @@
         <input id="m-dhuha" type="number" min="0" max="7" step="1" required>
         <label for="m-tahajud">Sholat tahajud berapa kali?</label>
         <input id="m-tahajud" type="number" min="0" max="7" step="1" required>
-        <label for="m-kajian">Hadir kajian pekanan?</label>
-        <select id="m-kajian">
-          <option value="Hadir">Hadir</option>
-          <option value="Tidak Hadir">Tidak Hadir</option>
-        </select>
+        <span class="label-form" id="label-m-kajian">Hadir kajian pekanan?</span>
+        <input type="hidden" id="m-kajian" value="Hadir">
+        <div class="pill-grup" data-pill-grup="m-kajian" role="group" aria-labelledby="label-m-kajian"></div>
         <div id="wrap-alasan" class="tersembunyi">
           <label for="m-alasan">Alasan tidak hadir kajian</label>
           <input id="m-alasan" type="text" placeholder="Tulis alasan Anda">
@@ -344,22 +368,30 @@
         <h3>Aktivitas Sekunder</h3>
         <label for="m-berjamaah">Sholat berjamaah di masjid selain subuh berapa kali?</label>
         <input id="m-berjamaah" type="number" min="0" max="35" step="1" required>
-        <label for="m-dzikir">Dzikir pagi dan petang berapa kali?</label>
-        <input id="m-dzikir" type="number" min="0" max="5" step="1" required>
-        <label for="m-kahfi">Membaca surat Al-Kahfi hari Jumat</label>
-        <select id="m-kahfi"></select>
-        <label for="m-puasa">Puasa sunnah</label>
-        <select id="m-puasa"></select>
-        <label for="m-rawatib">Sholat rawatib</label>
-        <select id="m-rawatib"></select>
-        <label for="m-infaq">Infaq / shodaqoh</label>
-        <select id="m-infaq"></select>
-        <label for="m-baca">Membaca buku / mendengarkan kajian islami</label>
-        <select id="m-baca"></select>
-        <label for="m-olahraga">Olahraga</label>
-        <select id="m-olahraga"></select>
-        <label for="m-mutarobbi">Sudah mutabaah dengan mutarobbi/naqib?</label>
-        <select id="m-mutarobbi"></select>
+        <span class="label-form" id="label-m-dzikir">Dzikir pagi dan petang berapa kali?</span>
+        <input type="hidden" id="m-dzikir" value="">
+        <div class="pill-grup" data-pill-grup="m-dzikir" role="group" aria-labelledby="label-m-dzikir"></div>
+        <span class="label-form" id="label-m-kahfi">Membaca surat Al-Kahfi hari Jumat</span>
+        <input type="hidden" id="m-kahfi" value="">
+        <div class="pill-grup" data-pill-grup="m-kahfi" role="group" aria-labelledby="label-m-kahfi"></div>
+        <span class="label-form" id="label-m-puasa">Puasa sunnah</span>
+        <input type="hidden" id="m-puasa" value="">
+        <div class="pill-grup" data-pill-grup="m-puasa" role="group" aria-labelledby="label-m-puasa"></div>
+        <span class="label-form" id="label-m-rawatib">Sholat rawatib</span>
+        <input type="hidden" id="m-rawatib" value="">
+        <div class="pill-grup" data-pill-grup="m-rawatib" role="group" aria-labelledby="label-m-rawatib"></div>
+        <span class="label-form" id="label-m-infaq">Infaq / shodaqoh</span>
+        <input type="hidden" id="m-infaq" value="">
+        <div class="pill-grup" data-pill-grup="m-infaq" role="group" aria-labelledby="label-m-infaq"></div>
+        <span class="label-form" id="label-m-baca">Membaca buku / mendengarkan kajian islami</span>
+        <input type="hidden" id="m-baca" value="">
+        <div class="pill-grup" data-pill-grup="m-baca" role="group" aria-labelledby="label-m-baca"></div>
+        <span class="label-form" id="label-m-olahraga">Olahraga</span>
+        <input type="hidden" id="m-olahraga" value="">
+        <div class="pill-grup" data-pill-grup="m-olahraga" role="group" aria-labelledby="label-m-olahraga"></div>
+        <span class="label-form" id="label-m-mutarobbi">Sudah mutabaah dengan mutarobbi/naqib?</span>
+        <input type="hidden" id="m-mutarobbi" value="">
+        <div class="pill-grup" data-pill-grup="m-mutarobbi" role="group" aria-labelledby="label-m-mutarobbi"></div>
         <label for="m-nama-mutarobbi">Nama mutarobbi/naqib</label>
         <input id="m-nama-mutarobbi" type="text" placeholder="Nama mutarobbi / naqib Anda">
 
@@ -385,19 +417,26 @@
   <div class="isi">
     <div class="kartu" style="margin-top:0">
       <div id="pesan-admin" class="pesan" role="alert"></div>
-      <label for="a-cari">Cari nama pegawai</label>
-      <input id="a-cari" type="search" placeholder="Ketik nama atau email">
-      <label for="a-filter-lembaga">Filter lembaga / unit</label>
-      <select id="a-filter-lembaga"></select>
-      <h3>Daftar Pegawai</h3>
-      <div id="daftar-pegawai"></div>
-      <div id="detail-pegawai"></div>
-
-      <h3 style="margin-top:24px">Rekap Mutabaah</h3>
-      <label for="a-pekan">Pekan rekap</label>
-      <select id="a-pekan"></select>
-      <div id="isi-rekap" style="margin-top:12px"></div>
-      <button type="button" class="btn" id="a-unduh-csv">Unduh CSV</button>
+      <div class="tab-baris" role="tablist" aria-label="Menu admin">
+        <button type="button" class="tab-btn aktif" id="tab-btn-daftar" data-tab-admin="daftar" role="tab" aria-selected="true" aria-controls="tab-daftar">Daftar Pegawai</button>
+        <button type="button" class="tab-btn" id="tab-btn-rekap" data-tab-admin="rekap" role="tab" aria-selected="false" aria-controls="tab-rekap">Rekap Mutabaah</button>
+      </div>
+      <div id="tab-daftar" role="tabpanel" aria-labelledby="tab-btn-daftar">
+        <label for="a-cari">Cari nama pegawai</label>
+        <input id="a-cari" type="search" placeholder="Ketik nama atau email">
+        <label for="a-filter-lembaga">Filter lembaga / unit</label>
+        <select id="a-filter-lembaga"></select>
+        <h3>Daftar Pegawai</h3>
+        <div id="daftar-pegawai"></div>
+      </div>
+      <div id="detail-pegawai" class="tersembunyi"></div>
+      <div id="tab-rekap" class="tersembunyi" role="tabpanel" aria-labelledby="tab-btn-rekap">
+        <h3>Rekap Mutabaah</h3>
+        <label for="a-pekan">Pekan rekap</label>
+        <select id="a-pekan"></select>
+        <div id="isi-rekap" style="margin-top:12px"></div>
+        <button type="button" class="btn" id="a-unduh-csv">Unduh CSV</button>
+      </div>
     </div>
   </div>
 </section>
@@ -421,6 +460,44 @@ var BERKAS = [
 ];
 var PILIHAN_SERing = ["Sering","Kadang-Kadang","Tidak Pernah"];
 var PILIHAN_YA_TIDAK = ["Ya","Tidak"];
+var PILIHAN_PILL = {
+  "m-kajian": ["Hadir","Tidak Hadir"],
+  "m-dzikir": ["0","1","2","3","4","5","Lainnya"],
+  "m-kahfi": PILIHAN_SERing,
+  "m-puasa": ["Sering","Kadang-Kadang"],
+  "m-rawatib": PILIHAN_YA_TIDAK,
+  "m-infaq": PILIHAN_YA_TIDAK,
+  "m-baca": PILIHAN_YA_TIDAK,
+  "m-olahraga": PILIHAN_YA_TIDAK,
+  "m-mutarobbi": PILIHAN_YA_TIDAK
+};
+function renderPill(){
+  var grup = document.querySelectorAll("[data-pill-grup]");
+  for(var i=0;i<grup.length;i++){
+    var id = grup[i].getAttribute("data-pill-grup");
+    var opsi = PILIHAN_PILL[id] || [];
+    grup[i].innerHTML = opsi.map(function(v){
+      return '<button type="button" class="pill" data-pill-target="' + id + '" data-pill-value="' + esc(v) + '" aria-pressed="false">' + esc(v) + '</button>';
+    }).join("");
+  }
+  sinkronPill();
+}
+function sinkronPill(){
+  var tombol = document.querySelectorAll("[data-pill-target]");
+  for(var i=0;i<tombol.length;i++){
+    var id = tombol[i].getAttribute("data-pill-target");
+    var nilai = tombol[i].getAttribute("data-pill-value");
+    var terpilih = String($(id).value) === nilai;
+    tombol[i].classList.toggle("terpilih", terpilih);
+    tombol[i].setAttribute("aria-pressed", terpilih ? "true" : "false");
+    tombol[i].textContent = (terpilih ? "\u2713 " : "") + nilai;
+  }
+}
+function aturPill(id, nilai){
+  $(id).value = nilai;
+  sinkronPill();
+  if(id === "m-kajian") aturAlasan();
+}
 
 var ICON_MATA_TERBUKA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
 var ICON_MATA_TERCoret = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
@@ -618,26 +695,48 @@ function isiFormMutabaah(){
   $("m-mutarobbi").value = lap ? lap.mutarobbi : "Ya";
   $("m-nama-mutarobbi").value = lap ? (lap.namaMutarobbi||"") : "";
   $("m-jujur").checked = false;
+  sinkronPill();
   aturAlasan();
   renderRiwayat();
 }
 function aturAlasan(){
   $("wrap-alasan").classList.toggle("tersembunyi", $("m-kajian").value !== "Tidak Hadir");
 }
+function barisRincian(label, nilai){
+  return '<div class="rincian-baris"><span class="rincian-label">' + esc(label) + '</span>' +
+    '<span class="rincian-nilai">' + esc(nilai) + '</span></div>';
+}
+function htmlKartuMutabaah(m, denganEdit){
+  var html = '<div class="riwayat-item"><div class="riwayat-kepala">' +
+    '<span class="riwayat-pekan">' + esc(m.pekan) + '</span>' +
+    (denganEdit ? '<button type="button" class="btn-edit" data-edit-pekan="' + esc(m.pekan) + '" aria-label="Edit laporan ' + esc(m.pekan) + '">Edit</button>' : '') +
+    '</div>';
+  html += barisRincian("Subuh berjamaah", m.subuh + " kali");
+  html += barisRincian("Tilawah", m.tilawah + " juz");
+  html += barisRincian("Sholat dhuha", m.dhuha + " kali");
+  html += barisRincian("Sholat tahajud", m.tahajud + " kali");
+  html += barisRincian("Kajian pekanan", m.kajian + (m.alasan ? " (" + m.alasan + ")" : ""));
+  html += barisRincian("Jamaah selain subuh", m.berjamaah + " kali");
+  html += barisRincian("Dzikir pagi-petang", m.dzikir === "Lainnya" ? "Lainnya" : m.dzikir + " kali");
+  html += barisRincian("Al-Kahfi hari Jumat", m.kahfi);
+  html += barisRincian("Puasa sunnah", m.puasa);
+  html += barisRincian("Sholat rawatib", m.rawatib);
+  html += barisRincian("Infaq/shodaqoh", m.infaq);
+  html += barisRincian("Baca buku / dengar kajian", m.baca);
+  html += barisRincian("Olahraga", m.olahraga);
+  html += barisRincian("Mutabaah dengan mutarobbi/naqib", m.mutarobbi);
+  html += barisRincian("Nama mutarobbi/naqib", m.namaMutarobbi || "\u2014");
+  html += '</div>';
+  return html;
+}
 function renderRiwayat(){
   var milik = DB.mutabaah.filter(function(m){ return m.pegawaiId === sesi.pegawaiId; });
-  milik.sort(function(a,b){ return PEKAN.indexOf(a.pekan) - PEKAN.indexOf(b.pekan); });
+  milik.sort(function(a,b){ return PEKAN.indexOf(b.pekan) - PEKAN.indexOf(a.pekan); });
   if(!milik.length){
     $("riwayat-mutabaah").innerHTML = '<p class="muted">Belum ada laporan mutabaah tersimpan.</p>';
     return;
   }
-  var html = "";
-  milik.forEach(function(m){
-    html += '<div class="riwayat-item"><strong>' + esc(m.pekan) + '</strong> — Status: ✓ Tersimpan<br>' +
-      '<span class="kecil">Subuh berjamaah: ' + esc(m.subuh) + '× · Tilawah: ' + esc(m.tilawah) + ' juz · Dhuha: ' + esc(m.dhuha) + '× · Tahajud: ' + esc(m.tahajud) + '× · Kajian: ' + esc(m.kajian) + '</span><br>' +
-      '<button type="button" class="btn btn-sekunder btn-kecil" data-edit-pekan="' + esc(m.pekan) + '">Edit Laporan Ini</button></div>';
-  });
-  $("riwayat-mutabaah").innerHTML = html;
+  $("riwayat-mutabaah").innerHTML = milik.map(function(m){ return htmlKartuMutabaah(m, true); }).join("");
 }
 function angkaDalamRentang(id, min, max, nama){
   var v = Number($(id).value);
@@ -649,6 +748,16 @@ function angkaDalamRentang(id, min, max, nama){
 }
 
 /* ---------- Admin ---------- */
+function tampilTabAdmin(nama){
+  var daftar = nama !== "rekap";
+  $("tab-daftar").classList.toggle("tersembunyi", !daftar);
+  $("tab-rekap").classList.toggle("tersembunyi", daftar);
+  $("tab-btn-daftar").classList.toggle("aktif", daftar);
+  $("tab-btn-rekap").classList.toggle("aktif", !daftar);
+  $("tab-btn-daftar").setAttribute("aria-selected", daftar ? "true" : "false");
+  $("tab-btn-rekap").setAttribute("aria-selected", daftar ? "false" : "true");
+  if(!daftar) renderRekap();
+}
 function renderAdmin(){
   var cari = $("a-cari").value.trim().toLowerCase();
   var filter = $("a-filter-lembaga").value;
@@ -675,8 +784,17 @@ function renderAdmin(){
 function renderDetail(){
   var wadah = $("detail-pegawai");
   var p = detailTerpilih ? cariPegawai(detailTerpilih) : null;
-  if(!p){ wadah.innerHTML = ""; return; }
-  var html = '<h3>Detail Pegawai</h3><div class="profil-kepala">' + htmlFoto(p) +
+  var tabBaris = document.querySelector(".tab-baris");
+  if(!p){
+    wadah.innerHTML = ""; wadah.classList.add("tersembunyi");
+    if(tabBaris) tabBaris.classList.remove("tersembunyi");
+    return;
+  }
+  if(tabBaris) tabBaris.classList.add("tersembunyi");
+  $("tab-daftar").classList.add("tersembunyi");
+  $("tab-rekap").classList.add("tersembunyi");
+  wadah.classList.remove("tersembunyi");
+  var html = '<button type="button" class="kembali-pill" data-kembali-daftar>&larr; Kembali ke Daftar Pegawai</button><h3>Detail Pegawai</h3><div class="profil-kepala">' + htmlFoto(p) +
     '<div class="nama-besar">' + esc(p.nama) + '</div></div><table>' +
     '<tr><th>Email</th><td>' + esc(p.email) + '</td></tr>' +
     '<tr><th>Lembaga</th><td>' + esc(p.lembaga) + '</td></tr>' +
@@ -694,16 +812,7 @@ function renderDetail(){
   var milik = DB.mutabaah.filter(function(m){ return m.pegawaiId === p.id; });
   milik.sort(function(a,b){ return PEKAN.indexOf(a.pekan) - PEKAN.indexOf(b.pekan); });
   if(!milik.length) html += '<p class="muted">Belum ada laporan mutabaah.</p>';
-  milik.forEach(function(m){
-    html += '<div class="riwayat-item"><strong>' + esc(m.pekan) + '</strong><br><span class="kecil">' +
-      'Primer — Subuh berjamaah: ' + esc(m.subuh) + '× · Tilawah: ' + esc(m.tilawah) + ' juz · Dhuha: ' + esc(m.dhuha) + '× · Tahajud: ' + esc(m.tahajud) + '× · Kajian: ' + esc(m.kajian) +
-      (m.alasan ? ' (alasan: ' + esc(m.alasan) + ')' : '') + '<br>' +
-      'Sekunder — Berjamaah selain subuh: ' + esc(m.berjamaah) + ' · Dzikir pagi–petang: ' + esc(m.dzikir) + '/5 · Al-Kahfi: ' + esc(m.kahfi) +
-      ' · Puasa sunnah: ' + esc(m.puasa) + ' · Rawatib: ' + esc(m.rawatib) + ' · Infaq: ' + esc(m.infaq) +
-      ' · Baca buku/kajian: ' + esc(m.baca) + ' · Olahraga: ' + esc(m.olahraga) +
-      ' · Mutabaah mutarobbi/naqib: ' + esc(m.mutarobbi) + (m.namaMutarobbi ? ' (' + esc(m.namaMutarobbi) + ')' : '') +
-      '</span></div>';
-  });
+  milik.forEach(function(m){ html += htmlKartuMutabaah(m, false); });
   wadah.innerHTML = html;
 }
 function laporanPekan(pekan){
@@ -788,6 +897,10 @@ document.addEventListener("click", function(e){
     }
     return;
   }
+  var pill = t.closest ? t.closest("[data-pill-target]") : null;
+  if(pill){ aturPill(pill.getAttribute("data-pill-target"), pill.getAttribute("data-pill-value")); return; }
+  var tab = t.closest ? t.closest("[data-tab-admin]") : null;
+  if(tab){ tampilTabAdmin(tab.getAttribute("data-tab-admin")); return; }
   var ke = t.closest ? t.closest("[data-ke]") : null;
   if(ke){ tampil(ke.getAttribute("data-ke")); return; }
   if(t.closest && t.closest("[data-ke-login]")){ tampil("view-login"); return; }
@@ -818,6 +931,9 @@ document.addEventListener("click", function(e){
     window.scrollTo(0,0);
     return;
   }
+  if(t.closest && t.closest("[data-kembali-daftar]")){
+    detailTerpilih = null; renderDetail(); tampilTabAdmin("daftar"); window.scrollTo(0,0); return;
+  }
   var detail = t.closest ? t.closest("[data-detail]") : null;
   if(detail && sesi && sesi.peran === "admin"){
     detailTerpilih = detail.getAttribute("data-detail");
@@ -834,14 +950,13 @@ $("menu-profil").addEventListener("click", function(){ bersihPesan("pesan-profil
 $("menu-mutabaah").addEventListener("click", function(){ bersihPesan("pesan-mutabaah"); isiFormMutabaah(); tampil("view-mutabaah"); });
 $("menu-admin").addEventListener("click", function(){
   if(!sesi || sesi.peran !== "admin") return;
-  bersihPesan("pesan-admin"); renderAdmin(); tampil("view-admin");
+  bersihPesan("pesan-admin"); detailTerpilih = null; tampilTabAdmin("daftar"); renderAdmin(); tampil("view-admin");
 });
 $("menu-ganti-pw").addEventListener("click", function(){
   $("ket-ganti-password").textContent = "Masukkan password baru Anda. Setelah tersimpan, Anda kembali ke menu utama.";
   bersihPesan("pesan-ganti-password"); tampil("view-ganti-password");
 });
 $("m-pekan").addEventListener("change", function(){ bersihPesan("pesan-mutabaah"); isiFormMutabaah(); });
-$("m-kajian").addEventListener("change", aturAlasan);
 $("a-cari").addEventListener("input", renderAdmin);
 $("a-filter-lembaga").addEventListener("change", renderAdmin);
 $("a-pekan").addEventListener("change", renderRekap);
@@ -964,7 +1079,7 @@ $("form-mutabaah").addEventListener("submit", function(e){
   var dhuha = angkaDalamRentang("m-dhuha",0,7,"Sholat dhuha"); if(dhuha===null) return;
   var tahajud = angkaDalamRentang("m-tahajud",0,7,"Sholat tahajud"); if(tahajud===null) return;
   var berjamaah = angkaDalamRentang("m-berjamaah",0,35,"Sholat berjamaah selain subuh"); if(berjamaah===null) return;
-  var dzikir = angkaDalamRentang("m-dzikir",0,5,"Dzikir pagi–petang"); if(dzikir===null) return;
+  var dzikir = $("m-dzikir").value === "Lainnya" ? "Lainnya" : angkaDalamRentang("m-dzikir",0,5,"Dzikir pagi–petang"); if(dzikir===null) return;
   var kajian = $("m-kajian").value;
   var alasan = $("m-alasan").value.trim();
   if(kajian === "Tidak Hadir" && !alasan){
@@ -1008,13 +1123,6 @@ document.getElementById("tombol-unggah-foto").addEventListener("click",function(
 document.getElementById("profil-ganti-pw").addEventListener("click",function(){ tampil("view-ganti-password"); });
 isiPilihan("m-pekan", PEKAN, PEKAN[1]);
 isiPilihan("a-pekan", PEKAN, PEKAN[1]);
-isiPilihan("m-kahfi", PILIHAN_SERing, "Sering");
-isiPilihan("m-puasa", PILIHAN_SERing, "Kadang-Kadang");
-isiPilihan("m-rawatib", PILIHAN_YA_TIDAK, "Ya");
-isiPilihan("m-infaq", PILIHAN_YA_TIDAK, "Ya");
-isiPilihan("m-baca", PILIHAN_YA_TIDAK, "Ya");
-isiPilihan("m-olahraga", PILIHAN_YA_TIDAK, "Ya");
-isiPilihan("m-mutarobbi", PILIHAN_YA_TIDAK, "Ya");
 (function(){
   var el = $("a-filter-lembaga");
   var o = document.createElement("option"); o.value = "SEMUA"; o.textContent = "Semua lembaga"; el.appendChild(o);
@@ -1023,6 +1131,7 @@ isiPilihan("m-mutarobbi", PILIHAN_YA_TIDAK, "Ya");
   });
   el.value = "SEMUA";
 })();
+renderPill();
 siapkanMata();
 (function pulihkanSesi(){
   try{
