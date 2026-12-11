@@ -167,7 +167,7 @@
     <span class="demo-label">Versi Demo — data contoh</span>
     <h1 class="judul-login">Sistem Kepegawaian &amp; BPI</h1>
     <p class="subjudul-login">Yayasan Ar Rahmah Pacitan</p>
-    <p class="penjelasan-login">Masuk dengan email dan password masing-masing untuk mengisi profil pegawai dan laporan mutabaah pekanan.</p>
+    <p class="penjelasan-login">Masuk dengan email dan password Anda untuk mengisi profil pegawai dan laporan mutabaah pekanan. Akun pegawai hanya dibuat oleh admin yayasan.</p>
   </header>
   <div class="isi">
     <div class="kartu">
@@ -182,8 +182,7 @@
         </div>
         <button type="submit" class="btn">Masuk</button>
       </form>
-      <div class="tautan-baris">
-        <button type="button" id="ke-buat-akun">Buat Akun</button>
+      <div class="tautan-baris" style="justify-content:flex-end">
         <button type="button" id="ke-lupa-password">Lupa Password?</button>
       </div>
     </div>
@@ -203,27 +202,6 @@
       <div class="versi">Versi 1.0</div>
     </footer>
   </div>
-</section>
-
-<!-- ================= BUAT AKUN ================= -->
-<section id="view-buat-akun" class="tersembunyi">
-  <header class="kepala-hijau">
-    <span class="demo-label">Versi Demo — data contoh</span>
-    <h1 class="judul-login">Buat Akun</h1>
-    <p class="subjudul-login">Sistem Kepegawaian &amp; BPI — Yayasan Ar Rahmah Pacitan</p>
-  </header>
-  <div class="isi">
-    <div class="kartu">
-      <p style="font-size:14px;line-height:20px;color:#5b7268;margin:0">Masukkan email aktif Anda. Sistem akan mengirimkan password sementara ke email tersebut; setelah masuk pertama kali, Anda diminta menggantinya dengan password sendiri.</p><div id="pesan-buat-akun" class="pesan" role="alert"></div>
-      <form id="form-buat-akun">
-        <label for="buat-email">Email aktif</label>
-        <input id="buat-email" type="email" autocomplete="email" placeholder="nama@email.com">
-        <button type="submit" class="btn">Buat Akun &amp; Kirim Password</button>
-      </form>
-      <div id="simulasi-buat-akun"></div><div style="text-align:center;margin-top:8px"><button type="button" class="kembali" style="color:#065f46" data-ke="view-login">Kembali ke Halaman Login</button></div>
-    </div>
-  </div>
-    <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.0</div></footer>
 </section>
 
 <!-- ================= LUPA PASSWORD ================= -->
@@ -472,6 +450,37 @@
     <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.0</div></footer>
 </section>
 
+<!-- ================= TAMBAH PEGAWAI (ADMIN) ================= -->
+<section id="view-tambah-pegawai" class="tersembunyi">
+  <div class="halaman-dalam">
+    <button type="button" class="kembali-pill" id="tambah-kembali">&larr; Kembali ke Admin &amp; Rekap</button>
+    <div class="judul-baris"><h2 class="judul-halaman">Tambah Pegawai</h2><span class="demo-label">Versi Demo — data contoh</span></div>
+  </div>
+  <div class="isi">
+    <div class="kartu" style="margin-top:0">
+      <p style="font-size:14px;line-height:20px;color:#5b7268;margin:0">Hanya admin yayasan yang bisa mendaftarkan pegawai baru. Sistem membuatkan akun dengan password sementara (dikirim ke email pegawai); pegawai wajib menggantinya saat pertama masuk, lalu melengkapi Profil Pegawai yang belum terisi.</p>
+      <div id="pesan-tambah-pegawai" class="pesan" role="alert"></div>
+      <form id="form-tambah-pegawai">
+        <label for="t-nama">Nama lengkap</label>
+        <input id="t-nama" type="text" placeholder="Nama lengkap beserta gelar">
+        <label for="t-email">Email aktif pegawai</label>
+        <input id="t-email" type="email" autocomplete="email" placeholder="nama@email.com">
+        <div class="cari-filter" style="margin:0">
+          <div><label for="t-lembaga">Lembaga / unit</label><select id="t-lembaga"></select></div>
+          <div><label for="t-amanah">Amanah saat ini</label><select id="t-amanah"></select></div>
+        </div>
+        <div class="cari-filter" style="margin:0">
+          <div><label for="t-gender">Jenis Kelamin</label><select id="t-gender"></select></div>
+          <div><label for="t-status">Status pegawai</label><select id="t-status"></select></div>
+        </div>
+        <button type="submit" class="btn">Daftarkan Pegawai &amp; Kirim Password</button>
+      </form>
+      <div id="simulasi-tambah-pegawai"></div>
+    </div>
+  </div>
+    <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.0</div></footer>
+</section>
+
 <!-- ================= ADMIN ================= -->
 <section id="view-admin" class="tersembunyi">
   <div class="halaman-dalam">
@@ -485,6 +494,7 @@
         <button type="button" class="tab-btn" id="tab-btn-rekap" data-tab-admin="rekap" role="tab" aria-selected="false" aria-controls="tab-rekap">Rekap Mutabaah</button>
       </div>
       <div id="tab-daftar" role="tabpanel" aria-labelledby="tab-btn-daftar">
+        <button type="button" class="btn" id="tombol-tambah-pegawai" style="margin:0 0 16px">+ Tambah Pegawai</button>
         <div class="cari-filter">
           <div><label for="a-cari">Cari nama pegawai</label>
           <input id="a-cari" type="search" placeholder="Ketik nama atau email"></div>
@@ -507,8 +517,8 @@
 
 <script>
 "use strict";
-var KUNCI = "yar_demo_v7";
-var KUNCI_SESI = "yar_demo_v7_sesi";
+var KUNCI = "yar_demo_v8";
+var KUNCI_SESI = "yar_demo_v8_sesi";
 var EMAIL_SEED = ["admin@demo.yar","pegawai@demo.yar","siti.maryam@demo.yar","m.rizki@demo.yar","fatimah.zahra@demo.yar","abdullah.hasan@demo.yar","nur.aisyah@demo.yar","yusuf.ibrahim@demo.yar","khadijah.nur@demo.yar"];
 var LEMBAGA = ["SDIT AR RAHMAH","SMPIT AR RAHMAH","PP AR RAHMAH","SMABA AR RAHMAH","Kesekretariatan Ar Rahmah","Kopmen BMT"];
 var AMANAH = ["Kepala Sekolah","Wakil Kepala Sekolah","Guru Kelas","Guru Mapel","Guru BTA","Guru Tahfidz","Guru Diniyah","Pengasuh","Musyrif","Musyrifah","Kepala Asrama","Staf Tata Usaha","Staf Kebersihan","Staf Keamanan","Staf Dapur","Staf Sarana Prasarana","Pegawai Yayasan","Lainnya"];
@@ -677,7 +687,7 @@ function kotakSimulasiEmail(email, pw){
 }
 
 /* ---------- Navigasi ---------- */
-var SEMUA_VIEW = ["view-login","view-buat-akun","view-lupa-password","view-ganti-password","view-menu","view-profil","view-mutabaah","view-admin"];
+var SEMUA_VIEW = ["view-login","view-lupa-password","view-ganti-password","view-menu","view-profil","view-mutabaah","view-admin","view-tambah-pegawai"];
 function tampil(id){
   SEMUA_VIEW.forEach(function(v){ $(v).classList.toggle("tersembunyi", v !== id); });
   window.scrollTo(0,0);
@@ -1190,7 +1200,6 @@ document.addEventListener("click", function(e){
   }
 });
 
-$("ke-buat-akun").addEventListener("click", function(){ bersihPesan("pesan-buat-akun"); tampil("view-buat-akun"); });
 $("ke-lupa-password").addEventListener("click", function(){ bersihPesan("pesan-lupa-password"); tampil("view-lupa-password"); });
 $("menu-profil").addEventListener("click", function(){ bersihPesan("pesan-profil"); renderProfil(); tampil("view-profil"); });
 $("menu-mutabaah").addEventListener("click", function(){ bersihPesan("pesan-mutabaah"); isiFormMutabaah(); tampil("view-mutabaah"); });
@@ -1213,7 +1222,11 @@ $("form-login").addEventListener("submit", function(e){
   if(!email){ pesan("pesan-login","Isi email terlebih dahulu.",false); return; }
   if(!pw){ pesan("pesan-login","Isi password terlebih dahulu.",false); return; }
   var user = cariUser(email);
-  if(!user || user.password !== pw){
+  if(!user){
+    pesan("pesan-login", "Email ini belum terdaftar di sistem. Hubungi admin yayasan untuk didaftarkan.", false);
+    return;
+  }
+  if(user.password !== pw){
     pesan("pesan-login", "Email atau password tidak sesuai. Periksa kembali, atau gunakan Lupa Password.", false);
     return;
   }
@@ -1224,25 +1237,44 @@ $("form-login").addEventListener("submit", function(e){
   else{ keMenu(); }
 });
 
-$("form-buat-akun").addEventListener("submit", function(e){
+$("tombol-tambah-pegawai").addEventListener("click", function(){
+  if(!sesi || sesi.peran !== "admin") return;
+  bersihPesan("pesan-tambah-pegawai");
+  $("simulasi-tambah-pegawai").innerHTML = "";
+  $("form-tambah-pegawai").reset();
+  tampil("view-tambah-pegawai");
+});
+$("tambah-kembali").addEventListener("click", function(){
+  detailTerpilih = null; renderAdmin(); tampilTabAdmin("daftar"); tampil("view-admin");
+});
+$("form-tambah-pegawai").addEventListener("submit", function(e){
   e.preventDefault();
-  var email = $("buat-email").value.trim().toLowerCase();
-  if(!email){ pesan("pesan-buat-akun","Isi email aktif Anda terlebih dahulu.",false); return; }
+  if(!sesi || sesi.peran !== "admin") return;
+  var nama = $("t-nama").value.trim();
+  var email = $("t-email").value.trim().toLowerCase();
+  if(!nama){ pesan("pesan-tambah-pegawai","Nama lengkap pegawai wajib diisi.",false); return; }
+  if(!email){ pesan("pesan-tambah-pegawai","Isi email aktif pegawai terlebih dahulu.",false); return; }
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-    pesan("pesan-buat-akun","Format email belum benar. Contoh: nama@email.com",false); return;
+    pesan("pesan-tambah-pegawai","Format email belum benar. Contoh: nama@email.com",false); return;
   }
   if(cariUser(email)){
-    pesan("pesan-buat-akun","Email ini sudah terdaftar. Silakan Masuk, atau gunakan Lupa Password bila lupa.",false);
-    $("simulasi-buat-akun").innerHTML = ""; return;
+    pesan("pesan-tambah-pegawai","Email ini sudah terdaftar di sistem.",false);
+    $("simulasi-tambah-pegawai").innerHTML = ""; return;
   }
+  if(!$("t-lembaga").value){ pesan("pesan-tambah-pegawai","Pilih lembaga / unit pegawai.",false); return; }
+  if(!$("t-amanah").value){ pesan("pesan-tambah-pegawai","Pilih amanah pegawai saat ini.",false); return; }
+  if(!$("t-status").value){ pesan("pesan-tambah-pegawai","Pilih status pegawai.",false); return; }
   var pw = passwordSementara();
   var idBaru = "p" + Date.now();
-  DB.pegawai.push({id:idBaru, nama:"", email:email, lembaga:"", amanah:"", gender:"",
-    ttl:"", mulai:"", status:"", alamat:"", nohp:"", pendidikan:"", foto:"", rekening:{bank:"",no:"",nama:""}, berkas:berkasAwal([])});
+  DB.pegawai.push({id:idBaru, nama:nama, email:email, lembaga:$("t-lembaga").value, amanah:$("t-amanah").value,
+    gender:$("t-gender").value, ttl:"", mulai:"", status:$("t-status").value, alamat:"", nohp:"",
+    pendidikan:"", foto:"", rekening:{bank:"",no:"",nama:""}, berkas:berkasAwal([])});
   DB.users.push({email:email, password:pw, peran:"pegawai", pegawaiId:idBaru, wajibGanti:true});
   simpanDB();
-  bersihPesan("pesan-buat-akun");
-  $("simulasi-buat-akun").innerHTML = kotakSimulasiEmail(email, pw);
+  bersihPesan("pesan-tambah-pegawai");
+  $("simulasi-tambah-pegawai").innerHTML = kotakSimulasiEmail(email, pw);
+  $("form-tambah-pegawai").reset();
+  renderAdmin();
 });
 
 $("form-lupa-password").addEventListener("submit", function(e){
@@ -1251,11 +1283,11 @@ $("form-lupa-password").addEventListener("submit", function(e){
   if(!email){ pesan("pesan-lupa-password","Isi email aktif Anda terlebih dahulu.",false); return; }
   var user = cariUser(email);
   if(!user){
-    pesan("pesan-lupa-password","Email tidak ditemukan. Periksa kembali, atau buat akun terlebih dahulu.",false);
+    pesan("pesan-lupa-password","Email ini belum terdaftar di sistem. Hubungi admin yayasan untuk didaftarkan.",false);
     $("simulasi-lupa-password").innerHTML = ""; return;
   }
   if(EMAIL_SEED.indexOf(email) >= 0){
-    pesan("pesan-lupa-password","Akun demo contoh tidak dapat diatur ulang passwordnya. Gunakan password demo yang tertera di halaman login, atau buat akun baru untuk mencoba fitur Lupa Password.",false);
+    pesan("pesan-lupa-password","Akun demo contoh tidak dapat diatur ulang passwordnya. Gunakan password demo yang tertera di halaman login.",false);
     $("simulasi-lupa-password").innerHTML = ""; return;
   }
   var pw = passwordSementara();
@@ -1384,6 +1416,14 @@ isiPilihan("p-status", [""].concat(STATUS_PEGAWAI), "");
 $("p-status").options[0].textContent = "\u2014 Pilih status \u2014";
 isiPilihan("p-gender", JENIS_KELAMIN, "");
 $("p-gender").options[0].textContent = "\u2014 Pilih \u2014";
+isiPilihan("t-lembaga", [""].concat(LEMBAGA), "");
+$("t-lembaga").options[0].textContent = "\u2014 Pilih lembaga \u2014";
+isiPilihan("t-amanah", [""].concat(AMANAH), "");
+$("t-amanah").options[0].textContent = "\u2014 Pilih amanah \u2014";
+isiPilihan("t-status", [""].concat(STATUS_PEGAWAI), "");
+$("t-status").options[0].textContent = "\u2014 Pilih status \u2014";
+isiPilihan("t-gender", JENIS_KELAMIN, "");
+$("t-gender").options[0].textContent = "\u2014 Pilih \u2014";
 isiPilihan("m-nama-murabbi", NAMA_MURABBI, "");
 $("m-nama-murabbi").options[0].textContent = "\u2014 Pilih nama murabbi/naqib \u2014";
 $("m-nama-murabbi").addEventListener("change", aturNamaMurabbiLain);
