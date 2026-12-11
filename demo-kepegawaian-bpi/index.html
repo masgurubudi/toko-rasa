@@ -507,10 +507,10 @@
 
 <script>
 "use strict";
-var KUNCI = "yar_demo_v6";
-var KUNCI_SESI = "yar_demo_v6_sesi";
+var KUNCI = "yar_demo_v7";
+var KUNCI_SESI = "yar_demo_v7_sesi";
 var EMAIL_SEED = ["admin@demo.yar","pegawai@demo.yar","siti.maryam@demo.yar","m.rizki@demo.yar","fatimah.zahra@demo.yar","abdullah.hasan@demo.yar","nur.aisyah@demo.yar","yusuf.ibrahim@demo.yar","khadijah.nur@demo.yar"];
-var LEMBAGA = ["SDIT AR RAHMAH","SMPIT AR RAHMAH","PP AR RAHMAH","SMABA AR RAHMAH","YAR-BMT-TOKIT"];
+var LEMBAGA = ["SDIT AR RAHMAH","SMPIT AR RAHMAH","PP AR RAHMAH","SMABA AR RAHMAH","Kesekretariatan Ar Rahmah","Kopmen BMT"];
 var AMANAH = ["Kepala Sekolah","Wakil Kepala Sekolah","Guru Kelas","Guru Mapel","Guru BTA","Guru Tahfidz","Guru Diniyah","Pengasuh","Musyrif","Musyrifah","Kepala Asrama","Staf Tata Usaha","Staf Kebersihan","Staf Keamanan","Staf Dapur","Staf Sarana Prasarana","Pegawai Yayasan","Lainnya"];
 var STATUS_PEGAWAI = ["Pegawai Tetap","Pegawai Kontrak","Pegawai Honorer","Pegawai Khusus","Magang","Lainnya"];
 var JENIS_KELAMIN = ["","Laki-laki","Perempuan"];
@@ -611,11 +611,11 @@ function dataAwal(){
     {id:"p2", nama:"Siti Maryam, S.Pd.I.", email:"siti.maryam@demo.yar", lembaga:"SDIT AR RAHMAH", amanah:"Guru Kelas", gender:"Perempuan", ttl:"1993-09-03", mulai:"2019-07-15", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 2, Pacitan", nohp:"0812-3456-7802", pendidikan:"S1 PGMI", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk"])},
     {id:"p3", nama:"Muhammad Rizki, S.Pd.", email:"m.rizki@demo.yar", lembaga:"PP AR RAHMAH", amanah:"Musyrif", gender:"", ttl:"1996-01-25", mulai:"2021-07-12", status:"Pegawai Kontrak", alamat:"Asrama Pondok, Pacitan", nohp:"0812-3456-7803", pendidikan:"S1 Pendidikan Agama Islam", foto:"", berkas:berkasAwal(["ktp","kk","ijazah"])},
     {id:"p4", nama:"Fatimah Zahra, S.Pd.", email:"fatimah.zahra@demo.yar", lembaga:"SMABA AR RAHMAH", amanah:"Guru Tahfidz", gender:"", ttl:"1995-11-30", mulai:"2020-07-13", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 4, Pacitan", nohp:"0812-3456-7804", pendidikan:"S1 Ilmu Al-Qur'an dan Tafsir", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk","sertifikat"])},
-    {id:"p5", nama:"Abdullah Hasan", email:"abdullah.hasan@demo.yar", lembaga:"YAR-BMT-TOKIT", amanah:"Pegawai Yayasan", gender:"", ttl:"1988-07-19", mulai:"2016-01-04", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 5, Pacitan", nohp:"0812-3456-7805", pendidikan:"S1 Ekonomi Syariah", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk"])},
-    {id:"p6", nama:"Nur Aisyah, A.Md.", email:"nur.aisyah@demo.yar", lembaga:"YAR-BMT-TOKIT", amanah:"Staf Tata Usaha", gender:"", ttl:"1998-04-08", mulai:"2022-08-01", status:"Pegawai Kontrak", alamat:"Jl. Contoh No. 6, Pacitan", nohp:"0812-3456-7806", pendidikan:"D3 Administrasi", foto:"", berkas:berkasAwal(["ktp","kk"])},
+    {id:"p5", nama:"Abdullah Hasan", email:"abdullah.hasan@demo.yar", lembaga:"Kopmen BMT", amanah:"Pegawai Yayasan", gender:"", ttl:"1988-07-19", mulai:"2016-01-04", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 5, Pacitan", nohp:"0812-3456-7805", pendidikan:"S1 Ekonomi Syariah", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk"])},
+    {id:"p6", nama:"Nur Aisyah, A.Md.", email:"nur.aisyah@demo.yar", lembaga:"Kesekretariatan Ar Rahmah", amanah:"Staf Tata Usaha", gender:"", ttl:"1998-04-08", mulai:"2022-08-01", status:"Pegawai Kontrak", alamat:"Jl. Contoh No. 6, Pacitan", nohp:"0812-3456-7806", pendidikan:"D3 Administrasi", foto:"", berkas:berkasAwal(["ktp","kk"])},
     {id:"p7", nama:"Yusuf Ibrahim, M.Pd.", email:"yusuf.ibrahim@demo.yar", lembaga:"SMPIT AR RAHMAH", amanah:"Wakil Kepala Sekolah", gender:"", ttl:"1986-12-21", mulai:"2014-07-14", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 7, Pacitan", nohp:"0812-3456-7807", pendidikan:"S2 Manajemen Pendidikan", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk","sertifikat"])},
     {id:"p8", nama:"Khadijah Nur, S.Pd.", email:"khadijah.nur@demo.yar", lembaga:"SDIT AR RAHMAH", amanah:"Guru BTA", gender:"", ttl:"1994-02-14", mulai:"2019-01-07", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 8, Pacitan", nohp:"0812-3456-7808", pendidikan:"S1 Pendidikan Bahasa Arab", foto:"", berkas:berkasAwal(["ktp","kk","ijazah"])},
-    {id:"p9", nama:"Admin Yayasan (Contoh)", email:"admin@demo.yar", lembaga:"YAR-BMT-TOKIT", amanah:"Pegawai Yayasan", gender:"", ttl:"1985-03-12", mulai:"2015-07-01", status:"Pegawai Tetap", alamat:"Pacitan, Jawa Timur", nohp:"0812-0000-0001", pendidikan:"S1", foto:"", berkas:berkasAwal([])}
+    {id:"p9", nama:"Admin Yayasan (Contoh)", email:"admin@demo.yar", lembaga:"Kopmen BMT", amanah:"Pegawai Yayasan", gender:"", ttl:"1985-03-12", mulai:"2015-07-01", status:"Pegawai Tetap", alamat:"Pacitan, Jawa Timur", nohp:"0812-0000-0001", pendidikan:"S1", foto:"", berkas:berkasAwal([])}
   ];
   var users = pegawai.map(function(p){
     return {email:p.email, password:p.id === "p9" ? "admin123" : "demo123",
