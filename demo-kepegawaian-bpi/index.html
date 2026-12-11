@@ -485,6 +485,27 @@
     <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.0</div></footer>
 </section>
 
+<!-- ================= IMPOR PEGAWAI ================= -->
+<section id="view-impor-pegawai" class="tersembunyi">
+  <div class="halaman-dalam">
+    <button type="button" class="kembali-pill" id="impor-kembali">&larr; Kembali ke Admin &amp; Rekap</button>
+    <div class="judul-baris"><h2 class="judul-halaman">Impor Pegawai (CSV)</h2><span class="demo-label">Versi Demo — data contoh</span></div>
+  </div>
+  <div class="isi">
+    <div class="kartu" style="margin-top:0">
+      <p style="font-size:14px;line-height:20px;color:#5b7268;margin:0">Unggah berkas CSV sesuai template (pemisah titik koma). Baris yang bermasalah tidak ikut diimpor dan ditampilkan alasannya di pratinjau. Pegawai yang diimpor dibuatkan akun dengan password sementara (dikirim ke email pegawai); pegawai wajib menggantinya saat pertama masuk, lalu melengkapi Profil Pegawai yang belum terisi.</p>
+      <div id="pesan-impor" class="pesan" role="alert"></div>
+      <label for="impor-file">Berkas CSV</label>
+      <input id="impor-file" type="file" accept=".csv,text/csv">
+      <div id="impor-pratinjau"></div>
+      <button type="button" class="btn tersembunyi" id="tombol-jalankan-impor">Impor</button>
+      <button type="button" class="btn btn-sekunder" id="tombol-batal-impor">Batal</button>
+      <div id="simulasi-impor-pegawai"></div>
+    </div>
+  </div>
+  <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.0</div></footer>
+</section>
+
 <!-- ================= TAMBAH ADMIN ================= -->
 <section id="view-tambah-admin" class="tersembunyi">
   <div class="halaman-dalam">
@@ -544,6 +565,11 @@
       </div>
       <div id="tab-daftar" role="tabpanel" aria-labelledby="tab-btn-daftar">
         <button type="button" class="btn" id="tombol-tambah-pegawai" style="margin:0 0 16px">+ Tambah Pegawai</button>
+        <div id="baris-impor-ekspor" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px">
+          <button type="button" class="btn btn-sekunder btn-kecil" id="tombol-unduh-template" style="margin:0">Unduh Template</button>
+          <button type="button" class="btn btn-sekunder btn-kecil" id="tombol-impor-csv" style="margin:0">Impor CSV</button>
+          <button type="button" class="btn btn-sekunder btn-kecil" id="tombol-ekspor-csv" style="margin:0">Ekspor CSV</button>
+        </div>
         <div class="cari-filter">
           <div><label for="a-cari">Cari nama pegawai</label>
           <input id="a-cari" type="search" placeholder="Ketik nama atau email"></div>
@@ -764,7 +790,7 @@ function kotakSimulasiEmail(email, pw){
 }
 
 /* ---------- Navigasi ---------- */
-var SEMUA_VIEW = ["view-login","view-ganti-password","view-menu","view-profil","view-mutabaah","view-admin","view-tambah-pegawai","view-tambah-admin"];
+var SEMUA_VIEW = ["view-login","view-ganti-password","view-menu","view-profil","view-mutabaah","view-admin","view-tambah-pegawai","view-tambah-admin","view-impor-pegawai"];
 function tampil(id){
   SEMUA_VIEW.forEach(function(v){ $(v).classList.toggle("tersembunyi", v !== id); });
   window.scrollTo(0,0);
@@ -1008,6 +1034,8 @@ function aturModeAdmin(){
   if(btnKelola) btnKelola.classList.toggle("tersembunyi", peran !== "super");
   var btnTambah = $("tombol-tambah-pegawai");
   if(btnTambah) btnTambah.classList.toggle("tersembunyi", peran === "bpi");
+  var barisImpor = $("baris-impor-ekspor");
+  if(barisImpor) barisImpor.classList.toggle("tersembunyi", peran === "bpi");
 }
 function tampilTabAdmin(nama){
   ["daftar","rekap","kelola"].forEach(function(t){
@@ -1416,6 +1444,178 @@ function selCSV(v){
   var s = String(v == null ? "" : v);
   return '"' + s.replace(/"/g, '""') + '"';
 }
+/* ---------- Impor / Ekspor Pegawai (CSV) ---------- */
+var KOLOM_PEGAWAI_CSV = ["Nama lengkap","Email aktif","Lembaga","Amanah","Jenis kelamin","Status pegawai","Nomor HP/WA","Alamat","Tanggal lahir (YYYY-MM-DD)","Pendidikan terakhir","Tanggal mulai bekerja (YYYY-MM-DD)"];
+var CONTOH_PEGAWAI_CSV = ["Contoh Pegawai","contoh@demo.yar","SDIT AR RAHMAH","Guru Kelas","Laki-laki","Pegawai Tetap","0812-3456-7890","Jl. Contoh No. 10, Pacitan","1992-03-14","S1 Pendidikan Guru Sekolah Dasar","2021-07-12"];
+var imporSiap = [];
+function bolehKelolaPegawai(){
+  return sesi && (sesi.peran === "super" || sesi.peran === "yayasan");
+}
+function unduhBerkasCSV(namaFile, teks){
+  var blob = new Blob(["﻿" + teks], {type:"text/csv;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = namaFile;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+}
+function barisPegawaiCSV(p){
+  return [p.nama, p.email, p.lembaga, p.amanah, p.gender, p.status, p.nohp, p.alamat, p.ttl, p.pendidikan, p.mulai];
+}
+function unduhTemplatePegawai(){
+  if(!bolehKelolaPegawai()) return;
+  unduhBerkasCSV("template-impor-pegawai.csv",
+    KOLOM_PEGAWAI_CSV.map(selCSV).join(";") + "\r\n" + CONTOH_PEGAWAI_CSV.map(selCSV).join(";"));
+}
+function unduhEksporPegawai(){
+  if(!bolehKelolaPegawai()) return;
+  var baris = [KOLOM_PEGAWAI_CSV.map(selCSV).join(";")];
+  pegawaiSaja().forEach(function(p){ baris.push(barisPegawaiCSV(p).map(selCSV).join(";")); });
+  unduhBerkasCSV("data-pegawai.csv", baris.join("\r\n"));
+}
+function parseCSV(teks){
+  if(teks.charCodeAt(0) === 0xFEFF) teks = teks.slice(1);
+  var baris = [], cur = [""], dalam = false, i = 0;
+  while(i < teks.length){
+    var c = teks[i];
+    if(dalam){
+      if(c === '"'){
+        if(teks[i + 1] === '"'){ cur[cur.length - 1] += '"'; i += 2; }
+        else { dalam = false; i++; }
+      } else { cur[cur.length - 1] += c; i++; }
+    } else if(c === '"'){ dalam = true; i++; }
+    else if(c === ';'){ cur.push(""); i++; }
+    else if(c === '\r'){ if(teks[i + 1] === '\n') i++; baris.push(cur); cur = [""]; i++; }
+    else if(c === '\n'){ baris.push(cur); cur = [""]; i++; }
+    else { cur[cur.length - 1] += c; i++; }
+  }
+  if(cur.length > 1 || cur[0] !== "") baris.push(cur);
+  return baris.filter(function(r){ return r.some(function(v){ return String(v).trim() !== ""; }); });
+}
+function tanggalValid(t){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t);
+  if(!m) return false;
+  var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3];
+}
+function cocokDaftar(v, daftar){
+  var cari = String(v || "").trim().toLowerCase();
+  var ketemu = null;
+  daftar.forEach(function(x){ if(x.toLowerCase() === cari) ketemu = x; });
+  return ketemu;
+}
+function cocokJenisKelamin(v){
+  var cari = String(v || "").trim().toLowerCase();
+  if(cari === "laki-laki" || cari === "l" || cari === "laki laki") return "Laki-laki";
+  if(cari === "perempuan" || cari === "p") return "Perempuan";
+  return "";
+}
+function validasiImpor(teks){
+  var baris = parseCSV(teks);
+  var mulai = 0;
+  if(baris.length && ((String(baris[0][0] || "").trim().toLowerCase() === "nama lengkap") ||
+      (String(baris[0][1] || "").trim().toLowerCase() === "email aktif"))) mulai = 1;
+  var emailAda = {};
+  DB.users.forEach(function(u){ emailAda[String(u.email || "").toLowerCase()] = true; });
+  var emailFile = {};
+  var valid = [], bermasalah = [];
+  for(var i = mulai; i < baris.length; i++){
+    var r = baris[i].slice();
+    while(r.length < 11) r.push("");
+    var nama = String(r[0] || "").trim();
+    var email = String(r[1] || "").trim().toLowerCase();
+    var alasan = [];
+    if(!nama) alasan.push("Nama lengkap kosong");
+    if(!email) alasan.push("Email kosong");
+    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) alasan.push("Format email tidak valid");
+    else if(emailAda[email] || emailFile[email]) alasan.push("Email duplikat");
+    if(email) emailFile[email] = true;
+    var lembaga = cocokDaftar(r[2], LEMBAGA);
+    if(!String(r[2] || "").trim()) alasan.push("Lembaga kosong");
+    else if(!lembaga) alasan.push("Lembaga tidak dikenal: " + String(r[2]).trim());
+    var amanah = cocokDaftar(r[3], AMANAH);
+    if(!String(r[3] || "").trim()) alasan.push("Amanah kosong");
+    else if(!amanah) alasan.push("Amanah tidak dikenal: " + String(r[3]).trim());
+    var gender = "";
+    if(String(r[4] || "").trim()){
+      gender = cocokJenisKelamin(r[4]);
+      if(!gender) alasan.push("Jenis kelamin tidak dikenal: " + String(r[4]).trim());
+    }
+    var status = cocokDaftar(r[5], STATUS_PEGAWAI);
+    if(!String(r[5] || "").trim()) alasan.push("Status pegawai kosong");
+    else if(!status) alasan.push("Status pegawai tidak dikenal: " + String(r[5]).trim());
+    var ttl = String(r[8] || "").trim();
+    if(ttl && !tanggalValid(ttl)) alasan.push("Tanggal lahir tidak valid (pakai YYYY-MM-DD): " + ttl);
+    var mulaiKerja = String(r[10] || "").trim();
+    if(mulaiKerja && !tanggalValid(mulaiKerja)) alasan.push("Tanggal mulai bekerja tidak valid (pakai YYYY-MM-DD): " + mulaiKerja);
+    if(alasan.length){
+      bermasalah.push({baris: i + 1, ringkas: (nama || "(tanpa nama)") + (email ? " — " + email : ""), alasan: alasan});
+    } else {
+      valid.push({nama: nama, email: email, lembaga: lembaga, amanah: amanah, gender: gender,
+        status: status, nohp: String(r[6] || "").trim(), alamat: String(r[7] || "").trim(),
+        ttl: ttl, pendidikan: String(r[9] || "").trim(), mulai: mulaiKerja});
+    }
+  }
+  return {valid: valid, bermasalah: bermasalah};
+}
+function tampilPratinjauImpor(hasil){
+  imporSiap = hasil.valid;
+  var html = "";
+  if(!hasil.valid.length && !hasil.bermasalah.length){
+    html = '<p class="muted">Tidak ada baris data pada berkas ini.</p>';
+  } else {
+    html = '<p style="font-size:14px;line-height:20px;color:#5b7268;margin:16px 0 0"><strong style="color:#12312a">' +
+      hasil.valid.length + ' baris valid</strong> siap diimpor' +
+      (hasil.bermasalah.length ? ' — <strong style="color:#b91c1c">' + hasil.bermasalah.length + ' baris bermasalah</strong> tidak ikut diimpor.' : '.') + '</p>';
+    if(hasil.valid.length){
+      html += '<h3 class="judul-rekap">Siap diimpor</h3><div class="tabel-gulung"><table class="tabel-rekap"><thead><tr><th>No</th><th>Nama</th><th>Email</th><th>Lembaga</th></tr></thead><tbody>';
+      hasil.valid.forEach(function(v, idx){
+        html += '<tr><td>' + (idx + 1) + '</td><td>' + esc(v.nama) + '</td><td>' + esc(v.email) + '</td><td>' + esc(v.lembaga) + '</td></tr>';
+      });
+      html += '</tbody></table></div>';
+    }
+    if(hasil.bermasalah.length){
+      html += '<h3 class="judul-rekap">Baris bermasalah (tidak diimpor)</h3><div class="tabel-gulung"><table class="tabel-rekap"><thead><tr><th>Baris</th><th>Data</th><th>Alasan</th></tr></thead><tbody>';
+      hasil.bermasalah.forEach(function(b){
+        html += '<tr><td>' + b.baris + '</td><td>' + esc(b.ringkas) + '</td><td>' + esc(b.alasan.join("; ")) + '</td></tr>';
+      });
+      html += '</tbody></table></div>';
+    }
+  }
+  $("impor-pratinjau").innerHTML = html;
+  $("tombol-jalankan-impor").classList.toggle("tersembunyi", !hasil.valid.length);
+}
+function kotakSimulasiImpor(daftar){
+  var html = '<div class="pesan sukses" style="display:block">Password sementara telah dikirim ke email masing-masing pegawai.</div>' +
+    '<div class="simulasi-email"><div class="kepala">Simulasi email (demo — tidak benar-benar terkirim)</div>';
+  daftar.forEach(function(d){
+    html += '<p>Kepada: <strong>' + esc(d.email) + '</strong> — password sementara: <strong class="pw-sementara">' + esc(d.pw) + '</strong></p>';
+  });
+  html += '<p style="color:#5b7268">Gunakan password sementara ini untuk masuk, lalu segera ganti dengan password masing-masing. Password asli tidak pernah dikirim atau disimpan dalam bentuk yang bisa dibaca.</p></div>';
+  return html;
+}
+function jalankanImpor(){
+  if(!bolehKelolaPegawai() || !imporSiap.length) return;
+  var dibuat = [];
+  var dasar = Date.now();
+  imporSiap.forEach(function(v, idx){
+    var idBaru = "p" + dasar + "-" + idx;
+    DB.pegawai.push({id: idBaru, nama: v.nama, email: v.email, lembaga: v.lembaga, amanah: v.amanah,
+      gender: v.gender, ttl: v.ttl, mulai: v.mulai, status: v.status, alamat: v.alamat, nohp: v.nohp,
+      pendidikan: v.pendidikan, foto: "", rekening: {bank: "", no: "", nama: ""}, berkas: berkasAwal([])});
+    var pw = passwordSementara();
+    DB.users.push({email: v.email, password: pw, peran: "pegawai", pegawaiId: idBaru, wajibGanti: true});
+    dibuat.push({email: v.email, pw: pw});
+  });
+  simpanDB();
+  var jumlah = dibuat.length;
+  imporSiap = [];
+  $("impor-pratinjau").innerHTML = "";
+  $("tombol-jalankan-impor").classList.add("tersembunyi");
+  $("impor-file").value = "";
+  pesan("pesan-impor", jumlah + " pegawai berhasil diimpor dan dibuatkan akun.", true);
+  $("simulasi-impor-pegawai").innerHTML = kotakSimulasiImpor(dibuat);
+}
 function unduhCSV(){
   var pekan = $("a-pekan").value;
   var kepala = ["Nama","Jenis Kelamin","Lembaga","Amanah","Status Mengisi","Sholat 5 Waktu","Tilawah (juz)","Dhuha","Sholat Malam (Tahajud)","Kajian (UPA) Pekanan","Alasan Tidak Hadir","Dzikir Pagi dan Petang","Al-Kahfi Hari Jumat","Puasa Sunnah (kali)","Infaq/shodaqoh","Membaca Buku/Mendengarkan Kajian Islami","Olahraga","Menjaga Wudhu di Tempat Kerja","Mengisi Kajian/Menjadi Murabbi/yah","Nama Murabbi/Naqib"];
@@ -1671,6 +1871,32 @@ $("form-tambah-admin").addEventListener("submit", function(e){
   isiPilihanTambahAdmin();
   renderDaftarAdmin();
 });
+$("tombol-unduh-template").addEventListener("click", function(){ unduhTemplatePegawai(); });
+$("tombol-ekspor-csv").addEventListener("click", function(){ unduhEksporPegawai(); });
+$("tombol-impor-csv").addEventListener("click", function(){
+  if(!bolehKelolaPegawai()) return;
+  bersihPesan("pesan-impor");
+  $("impor-pratinjau").innerHTML = "";
+  $("simulasi-impor-pegawai").innerHTML = "";
+  $("tombol-jalankan-impor").classList.add("tersembunyi");
+  $("impor-file").value = "";
+  imporSiap = [];
+  tampil("view-impor-pegawai");
+});
+$("impor-kembali").addEventListener("click", function(){
+  detailTerpilih = null; renderAdmin(); tampilTabAdmin("daftar"); tampil("view-admin");
+});
+$("tombol-batal-impor").addEventListener("click", function(){
+  detailTerpilih = null; renderAdmin(); tampilTabAdmin("daftar"); tampil("view-admin");
+});
+$("impor-file").addEventListener("change", function(){
+  var f = this.files && this.files[0];
+  if(!f) return;
+  var baca = new FileReader();
+  baca.onload = function(){ tampilPratinjauImpor(validasiImpor(String(baca.result || ""))); };
+  baca.readAsText(f);
+});
+$("tombol-jalankan-impor").addEventListener("click", function(){ jalankanImpor(); });
 $("tombol-tambah-pegawai").addEventListener("click", function(){
   if(!sesi || (sesi.peran !== "super" && sesi.peran !== "yayasan")) return;
   bersihPesan("pesan-tambah-pegawai");
