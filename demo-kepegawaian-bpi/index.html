@@ -139,6 +139,14 @@
   .pill:focus{outline:3px solid #a7d7c5;outline-offset:1px}
   .tab-baris{display:grid;grid-template-columns:1fr 1fr;background:#e3f0ea;border:1px solid #cfe0d8;border-radius:16px;padding:8px;gap:8px;margin-bottom:16px}
   .tab-baris.tiga{grid-template-columns:repeat(3,1fr)}
+  .tabel-gulung{overflow-x:auto;margin-top:12px}
+  .tabel-rekap{min-width:620px}
+  .tabel-rekap th{font-size:14px;line-height:20px;color:#5b7268}
+  .tabel-rekap td,.tabel-rekap th{white-space:nowrap}
+  .tabel-rekap td:first-child{white-space:normal;font-weight:700;color:#12312a}
+  .tabel-rekap td.skor{font-weight:800;color:#12312a}
+  .rumus{background:#e3f0ea;border:1px solid #cfe0d8;border-radius:16px;padding:12px 16px;font-size:14px;line-height:20px;margin:12px 0 0}
+  .rumus strong{display:block;margin-bottom:4px}
   .tab-btn{appearance:none;border:none;background:transparent;color:#12312a;border-radius:12px;padding:12px 16px;min-height:44px;font-size:16px;line-height:24px;font-weight:700;cursor:pointer;font-family:inherit}
   .tab-btn.aktif{background:var(--teal);color:#fff}
   .tab-btn:focus{outline:3px solid #a7d7c5;outline-offset:1px}
@@ -490,9 +498,10 @@
   </div>
   <div class="isi">
       <div id="pesan-admin" class="pesan" role="alert"></div>
-      <div class="tab-baris" role="tablist" aria-label="Menu admin">
+      <div class="tab-baris tiga" role="tablist" aria-label="Menu admin">
         <button type="button" class="tab-btn aktif" id="tab-btn-daftar" data-tab-admin="daftar" role="tab" aria-selected="true" aria-controls="tab-daftar">Daftar Pegawai</button>
         <button type="button" class="tab-btn" id="tab-btn-rekap" data-tab-admin="rekap" role="tab" aria-selected="false" aria-controls="tab-rekap">Rekap Mutabaah</button>
+        <button type="button" class="tab-btn" id="tab-btn-bulanan" data-tab-admin="bulanan" role="tab" aria-selected="false" aria-controls="tab-bulanan">Rekap Bulanan</button>
       </div>
       <div id="tab-daftar" role="tabpanel" aria-labelledby="tab-btn-daftar">
         <button type="button" class="btn" id="tombol-tambah-pegawai" style="margin:0 0 16px">+ Tambah Pegawai</button>
@@ -510,6 +519,15 @@
         <select id="a-pekan"></select>
         <div id="isi-rekap"></div>
       </div>
+      <div id="tab-bulanan" class="tersembunyi" role="tabpanel" aria-labelledby="tab-btn-bulanan">
+        <div class="cari-filter">
+          <div><label for="b-mulai" style="margin-top:0">Bulan mulai</label>
+          <select id="b-mulai"></select></div>
+          <div><label for="b-selesai" style="margin-top:0">Bulan selesai</label>
+          <select id="b-selesai"></select></div>
+        </div>
+        <div id="isi-rekap-bulanan"></div>
+      </div>
   </div>
     <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.0</div></footer>
 </section>
@@ -518,8 +536,8 @@
 
 <script>
 "use strict";
-var KUNCI = "yar_demo_v10";
-var KUNCI_SESI = "yar_demo_v10_sesi";
+var KUNCI = "yar_demo_v11";
+var KUNCI_SESI = "yar_demo_v11_sesi";
 var EMAIL_SEED = ["admin@demo.yar","pegawai@demo.yar","siti.maryam@demo.yar","m.rizki@demo.yar","fatimah.zahra@demo.yar","abdullah.hasan@demo.yar","nur.aisyah@demo.yar","yusuf.ibrahim@demo.yar","khadijah.nur@demo.yar"];
 var LEMBAGA = ["SDIT AR RAHMAH","SMPIT AR RAHMAH","PP AR RAHMAH","SMABA AR RAHMAH","Kesekretariatan Ar Rahmah","Kopmen BMT"];
 var AMANAH = ["Kepala Sekolah","Wakil Kepala Sekolah","Guru Kelas","Guru Mapel","Guru BTA","Guru Tahfidz","Guru Diniyah","Pengasuh","Musyrif","Musyrifah","Kepala Asrama","Staf Tata Usaha","Staf Kebersihan","Staf Keamanan","Staf Dapur","Staf Sarana Prasarana","Pegawai Yayasan","Lainnya"];
@@ -904,14 +922,17 @@ function pegawaiSaja(){
     .sort(function(a,b){ return a.nama.localeCompare(b.nama); });
 }
 function tampilTabAdmin(nama){
-  var daftar = nama !== "rekap";
-  $("tab-daftar").classList.toggle("tersembunyi", !daftar);
-  $("tab-rekap").classList.toggle("tersembunyi", daftar);
-  $("tab-btn-daftar").classList.toggle("aktif", daftar);
-  $("tab-btn-rekap").classList.toggle("aktif", !daftar);
-  $("tab-btn-daftar").setAttribute("aria-selected", daftar ? "true" : "false");
-  $("tab-btn-rekap").setAttribute("aria-selected", daftar ? "false" : "true");
-  if(!daftar) renderRekap();
+  ["daftar","rekap","bulanan"].forEach(function(t){
+    var panel = $("tab-"+t);
+    if(panel) panel.classList.toggle("tersembunyi", t !== nama);
+    var btn = $("tab-btn-"+t);
+    if(btn){
+      btn.classList.toggle("aktif", t === nama);
+      btn.setAttribute("aria-selected", t === nama ? "true" : "false");
+    }
+  });
+  if(nama === "rekap") renderRekap();
+  if(nama === "bulanan") renderBulanan();
 }
 function renderAdmin(){
   var cari = $("a-cari").value.trim().toLowerCase();
@@ -960,6 +981,7 @@ function renderDetail(){
   if(tabBaris) tabBaris.classList.add("tersembunyi");
   $("tab-daftar").classList.add("tersembunyi");
   $("tab-rekap").classList.add("tersembunyi");
+  $("tab-bulanan").classList.add("tersembunyi");
   if(kembali){ kembali.innerHTML = "&larr; Kembali ke Daftar Pegawai"; kembali.removeAttribute("data-ke"); kembali.setAttribute("data-kembali-daftar",""); }
   wadah.classList.remove("tersembunyi");
   var sub = [p.lembaga, p.amanah].filter(Boolean).join(" \u2022 ");
@@ -1050,6 +1072,137 @@ function renderRekap(){
   });
   $("isi-rekap").innerHTML = html;
 }
+/* ---------- Rekap Bulanan ---------- */
+var NAMA_BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+function bulanDariPekan(pekan){
+  var m = String(pekan).match(/(\d{1,2}) (Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember) (\d{4})/);
+  if(!m) return null;
+  return {tahun:Number(m[3]), bulan:NAMA_BULAN.indexOf(m[2]), label:m[2] + " " + m[3]};
+}
+function daftarBulan(){
+  var lihat = {}, daftar = [];
+  PEKAN.forEach(function(pk){
+    var b = bulanDariPekan(pk);
+    if(b && !lihat[b.label]){ lihat[b.label] = true; daftar.push(b); }
+  });
+  daftar.sort(function(a,b){ return (a.tahun - b.tahun) || (a.bulan - b.bulan); });
+  return daftar;
+}
+function bulanDariLabel(label){
+  var daftar = daftarBulan();
+  for(var i=0;i<daftar.length;i++) if(daftar[i].label === label) return daftar[i];
+  return null;
+}
+function batasi100(n){ return Math.min(100, Math.max(0, n)); }
+/* Skor dihitung per pekan, lalu dirata-rata dalam periode yang dipilih.
+   Primer = rata-rata 5 butir (0-100): Sholat 5 waktu = jumlah/35x100;
+   Tilawah = juz/7x100; Dhuha = jumlah/4x100; Tahajud = jumlah/3x100;
+   Kajian UPA: Hadir=100, Penugasan=50, Tidak Hadir=0.
+   Sekunder = rata-rata 8 butir (0-100): Dzikir = jumlah/14x100;
+   Al-Kahfi: Ya=100, Tidak=0; Puasa sunnah = jumlah/2x100;
+   Infaq: Ya=100, Tidak=0; Baca buku: Ya=100, Tidak=0;
+   Olahraga: Ya=100, Tidak=0;
+   Menjaga wudhu: Selalu=100, Sering=75, Kadang=50, Tidak=0;
+   Mengisi kajian/menjadi murabbi: Ya=100, Tidak=0.
+   Setiap butir dibatasi maks 100. Skor = (Primer + Sekunder) / 2. */
+function skorPekan(m){
+  var primer = batasi100((Number(m.subuh)||0)/35*100)
+    + batasi100((Number(m.tilawah)||0)/7*100)
+    + batasi100((Number(m.dhuha)||0)/4*100)
+    + batasi100((Number(m.tahajud)||0)/3*100)
+    + (m.kajian === "Hadir" ? 100 : (m.kajian === "Penugasan" ? 50 : 0));
+  primer = primer / 5;
+  var sekunder = batasi100((Number(m.dzikir)||0)/14*100)
+    + (m.kahfi === "Ya" ? 100 : 0)
+    + batasi100((Number(m.puasa)||0)/2*100)
+    + (m.infaq === "Ya" ? 100 : 0)
+    + (m.baca === "Ya" ? 100 : 0)
+    + (m.olahraga === "Ya" ? 100 : 0)
+    + (m.wudhu === "Selalu" ? 100 : (m.wudhu === "Sering" ? 75 : (m.wudhu === "Kadang" ? 50 : 0)))
+    + (m.mengisi === "Ya" ? 100 : 0);
+  sekunder = sekunder / 8;
+  return {primer:primer, sekunder:sekunder, total:(primer + sekunder) / 2};
+}
+function formatSkor(n){
+  return (Math.round(n * 10) / 10).toString().replace(".", ",");
+}
+function periodeBulanan(){
+  var bulan = daftarBulan();
+  if(!bulan.length) return null;
+  var mulai = bulanDariLabel($("b-mulai").value) || bulan[0];
+  var selesai = bulanDariLabel($("b-selesai").value) || bulan[bulan.length - 1];
+  if(mulai.tahun * 12 + mulai.bulan > selesai.tahun * 12 + selesai.bulan){
+    var tmp = mulai; mulai = selesai; selesai = tmp;
+  }
+  return {mulai:mulai, selesai:selesai,
+    label: mulai.label === selesai.label ? mulai.label : mulai.label + " \u2013 " + selesai.label};
+}
+function skorBulananPegawai(p, periode){
+  var totalPrimer = 0, totalSekunder = 0, jumlah = 0;
+  DB.mutabaah.forEach(function(m){
+    if(m.pegawaiId !== p.id) return;
+    var b = bulanDariPekan(m.pekan);
+    if(!b) return;
+    var nilai = b.tahun * 12 + b.bulan;
+    if(nilai < periode.mulai.tahun * 12 + periode.mulai.bulan) return;
+    if(nilai > periode.selesai.tahun * 12 + periode.selesai.bulan) return;
+    var s = skorPekan(m);
+    totalPrimer += s.primer; totalSekunder += s.sekunder; jumlah++;
+  });
+  if(!jumlah) return null;
+  var primer = totalPrimer / jumlah, sekunder = totalSekunder / jumlah;
+  return {primer:primer, sekunder:sekunder, total:(primer + sekunder) / 2, pekan:jumlah};
+}
+function renderBulanan(){
+  var periode = periodeBulanan();
+  if(!periode){
+    $("isi-rekap-bulanan").innerHTML = '<p class="muted">Belum ada pekan rekap.</p>';
+    return;
+  }
+  var html = '<div class="rumus"><strong>Rumus skor</strong>' +
+    'Skor dihitung per pekan, lalu dirata-rata dalam periode yang dipilih.<br>' +
+    '<strong>Primer</strong> = rata-rata 5 butir (0\u2013100): Sholat 5 waktu = jumlah/35\u00d7100; Tilawah = juz/7\u00d7100; Dhuha = jumlah/4\u00d7100; Tahajud = jumlah/3\u00d7100; Kajian UPA: Hadir=100, Penugasan=50, Tidak Hadir=0.<br>' +
+    '<strong>Sekunder</strong> = rata-rata 8 butir (0\u2013100): Dzikir = jumlah/14\u00d7100; Al-Kahfi: Ya=100, Tidak=0; Puasa sunnah = jumlah/2\u00d7100; Infaq: Ya=100, Tidak=0; Baca buku: Ya=100, Tidak=0; Olahraga: Ya=100, Tidak=0; Menjaga wudhu: Selalu=100, Sering=75, Kadang=50, Tidak=0; Mengisi kajian/menjadi murabbi: Ya=100, Tidak=0.<br>' +
+    'Setiap butir dibatasi maksimal 100. <strong>Skor = (Skor Primer + Skor Sekunder) \u00f7 2.</strong> Pegawai yang belum mengisi di suatu pekan tidak dihitung pada pekan itu; bila tidak ada isian sama sekali dalam periode, skor tampil \u201c\u2014\u201d.</div>';
+  html += '<h3 class="judul-rekap">Rekap Bulanan \u2014 ' + esc(periode.label) + '</h3>';
+  html += '<div class="tabel-gulung"><table class="tabel-rekap"><thead><tr>' +
+    '<th>Nama</th><th>Lembaga</th><th>Amanah</th>' +
+    '<th>Skor rata-rata aktivitas primer</th><th>Skor rata-rata aktivitas sekunder</th><th>Skor</th>' +
+    '</tr></thead><tbody>';
+  pegawaiSaja().forEach(function(p){
+    var s = skorBulananPegawai(p, periode);
+    html += '<tr><td>' + esc(p.nama || p.email) + '</td><td>' + esc(p.lembaga || "\u2014") + '</td><td>' + esc(p.amanah || "\u2014") + '</td><td>' +
+      (s ? formatSkor(s.primer) : "\u2014") + '</td><td>' +
+      (s ? formatSkor(s.sekunder) : "\u2014") + '</td><td class="skor">' +
+      (s ? formatSkor(s.total) : "\u2014") + '</td></tr>';
+  });
+  html += '</tbody></table></div>';
+  html += '<button type="button" class="btn-csv" id="a-unduh-csv-bulanan" style="margin-top:16px"><span class="kecil-csv">Unduh rekap bulanan ini</span><span class="besar-csv">Unduh CSV</span></button>';
+  $("isi-rekap-bulanan").innerHTML = html;
+}
+function unduhCSVBulanan(){
+  var periode = periodeBulanan();
+  if(!periode) return;
+  var kepala = ["Nama","Lembaga","Amanah","Skor Rata-rata Aktivitas Primer","Skor Rata-rata Aktivitas Sekunder","Skor"];
+  var baris = [kepala.map(selCSV).join(";")];
+  pegawaiSaja().forEach(function(p){
+    var s = skorBulananPegawai(p, periode);
+    baris.push([p.nama, p.lembaga, p.amanah,
+      s ? formatSkor(s.primer) : "\u2014",
+      s ? formatSkor(s.sekunder) : "\u2014",
+      s ? formatSkor(s.total) : "\u2014"].map(selCSV).join(";"));
+  });
+  var blob = new Blob(["\ufeff" + baris.join("\r\n")], {type:"text/csv;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  var namaMulai = periode.mulai.tahun + "-" + ("0" + (periode.mulai.bulan + 1)).slice(-2);
+  var namaSelesai = periode.selesai.tahun + "-" + ("0" + (periode.selesai.bulan + 1)).slice(-2);
+  a.download = "rekap-mutabaah-bulanan-" + namaMulai + (namaMulai === namaSelesai ? "" : "-sd-" + namaSelesai) + ".csv";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+}
+
 function selCSV(v){
   var s = String(v == null ? "" : v);
   return '"' + s.replace(/"/g, '""') + '"';
@@ -1222,7 +1375,10 @@ $("m-pekan").addEventListener("change", function(){ bersihPesan("pesan-mutabaah"
 $("a-cari").addEventListener("input", renderAdmin);
 $("a-filter-lembaga").addEventListener("change", renderAdmin);
 $("a-pekan").addEventListener("change", renderRekap);
+$("b-mulai").addEventListener("change", renderBulanan);
+$("b-selesai").addEventListener("change", renderBulanan);
 document.addEventListener("click", function(e){ if(e.target.closest && e.target.closest("#a-unduh-csv")) unduhCSV(); });
+document.addEventListener("click", function(e){ if(e.target.closest && e.target.closest("#a-unduh-csv-bulanan")) unduhCSVBulanan(); });
 
 $("form-login").addEventListener("submit", function(e){
   e.preventDefault();
@@ -1441,6 +1597,19 @@ document.getElementById("profil-ganti-pw").addEventListener("click",function(){ 
 document.getElementById("batal-ganti-pw").addEventListener("click",function(){ if(this.getAttribute("data-paksa")) keluar(); else tampil("view-profil"); });
 isiPilihan("m-pekan", PEKAN, PEKAN[1]);
 isiPilihan("a-pekan", PEKAN, PEKAN[1]);
+(function(){
+  var bulan = daftarBulan();
+  ["b-mulai","b-selesai"].forEach(function(id){
+    var el = $(id);
+    bulan.forEach(function(b){
+      var o = document.createElement("option"); o.value = b.label; o.textContent = b.label; el.appendChild(o);
+    });
+  });
+  if(bulan.length){
+    $("b-mulai").value = bulan[0].label;
+    $("b-selesai").value = bulan[bulan.length - 1].label;
+  }
+})();
 (function(){
   var el = $("a-filter-lembaga");
   var o = document.createElement("option"); o.value = "SEMUA"; o.textContent = "Semua lembaga"; el.appendChild(o);
