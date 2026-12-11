@@ -360,6 +360,14 @@
           <div><label for="p-pendidikan">Pendidikan terakhir</label><input id="p-pendidikan" type="text" placeholder="Contoh: S1 Pendidikan Matematika"></div>
           <div><label for="p-status">Status pegawai</label><select id="p-status"></select></div>
         </div>
+        <h3 style="margin:20px 0 4px;font-size:16px;line-height:24px">Informasi Rekening Pegawai</h3>
+        <p style="font-size:14px;line-height:20px;color:#5b7268;margin:0 0 4px">untuk keperluan BSU bila ada.</p>
+        <label for="p-bank">Nama Bank</label>
+        <input id="p-bank" type="text" placeholder="Contoh: BRI">
+        <div class="cari-filter" style="margin:0">
+          <div><label for="p-rekening">Nomor Rekening</label><input id="p-rekening" type="text" inputmode="numeric" placeholder="Nomor rekening Anda"></div>
+          <div><label for="p-rekening-nama">Nama Pemilik Rekening (atas nama)</label><input id="p-rekening-nama" type="text" placeholder="Sesuai nama pada rekening"></div>
+        </div>
         <div id="pesan-profil" class="pesan" role="alert"></div>
         <button type="submit" class="btn">Simpan Profil</button>
       </form>
@@ -497,12 +505,12 @@
 
 <script>
 "use strict";
-var KUNCI = "yar_demo_v4";
-var KUNCI_SESI = "yar_demo_v4_sesi";
+var KUNCI = "yar_demo_v5";
+var KUNCI_SESI = "yar_demo_v5_sesi";
 var EMAIL_SEED = ["admin@demo.yar","pegawai@demo.yar","siti.maryam@demo.yar","m.rizki@demo.yar","fatimah.zahra@demo.yar","abdullah.hasan@demo.yar","nur.aisyah@demo.yar","yusuf.ibrahim@demo.yar","khadijah.nur@demo.yar"];
 var LEMBAGA = ["SDIT AR RAHMAH","SMPIT AR RAHMAH","PP AR RAHMAH","SMABA AR RAHMAH","PEGAWAI TOKIT","BMT","YAR"];
 var AMANAH = ["Kepala Sekolah","Wakil Kepala Sekolah","Guru Kelas","Guru Mapel","Guru BTA","Guru Tahfidz","Guru Diniyah","Pengasuh","Musyrif","Musyrifah","Kepala Asrama","Staf Tata Usaha","Staf Kebersihan","Staf Keamanan","Staf Dapur","Staf Sarana Prasarana","Pegawai Yayasan","Lainnya"];
-var STATUS_PEGAWAI = ["Pegawai Tetap","Pegawai Kontrak","Pegawai Honorer","Magang","Lainnya"];
+var STATUS_PEGAWAI = ["Pegawai Tetap","Pegawai Kontrak","Pegawai Honorer","Pegawai Khusus","Magang","Lainnya"];
 var JENIS_KELAMIN = ["","Laki-laki","Perempuan"];
 var NAMA_MURABBI = ["","TINUK PRASETYORINI","SUJILAH","EVA SUPRIATININGSIH","SUMIATI","ERLIN SULANDARI","WASTINI","LILIK NUR HAMIDAH","NUR HIDAYATI","ANA WAHYUNINGTYASTUTI","RUSMIYATI","NANING DWI LESTARI","SUYITNO","SOPINGI","BAMBANG ASMOROSANTO","DITA SUKMA PERDANA","SUGENG RIONO","NUR HIDAYAT","SUGENG ARIANTO","SLAMET SEFTEDI","BUDI BADRUL ZAMAN","SUBIYANTO MUNIR","MUKHLAS SOFAN HAJI","Lainnya"];
 var PEKAN = ["Pekan ke-1: 5 Desember 2026","Pekan ke-2: 12 Desember 2026","Pekan ke-3: 19 Desember 2026","Pekan ke-4: 26 Desember 2026"];
@@ -511,7 +519,17 @@ var BERKAS = [
   {kunci:"kk", nama:"KK"},
   {kunci:"ijazah", nama:"Ijazah Terakhir"},
   {kunci:"sk", nama:"SK Pengangkatan"},
-  {kunci:"sertifikat", nama:"Sertifikat Pendidik/Pelatihan"}
+  {kunci:"sertifikat", nama:"Sertifikat Pendidik/Pelatihan"},
+  {kunci:"ijazah_sd", nama:"Ijazah SD (untuk keperluan dapodik)"},
+  {kunci:"ijazah_smp", nama:"Ijazah SMP (untuk keperluan dapodik)"},
+  {kunci:"ijazah_slta", nama:"Ijazah SLTA (untuk keperluan dapodik)"},
+  {kunci:"ijazah_s1", nama:"Ijazah S1 (untuk keperluan dapodik)"},
+  {kunci:"ijazah_s2", nama:"Ijazah S2 (untuk keperluan dapodik)"},
+  {kunci:"sk_penugasan", nama:"SK Penugasan/SK Mengajar"},
+  {kunci:"penghargaan", nama:"Penghargaan Pegawai"},
+  {kunci:"bpjs_kesehatan", nama:"BPJS Kesehatan"},
+  {kunci:"bpjs_ketenagakerjaan", nama:"BPJS Ketenagakerjaan"},
+  {kunci:"voucher", nama:"Kartu Voucher Pegawai"}
 ];
 var PILIHAN_SERing = ["Sering","Kadang-Kadang","Tidak Pernah"];
 var PILIHAN_YA_TIDAK = ["Ya","Tidak"];
@@ -709,16 +727,44 @@ function renderProfil(){
   $("p-ttl").value = p.ttl||""; $("p-mulai").value = p.mulai||""; $("p-status").value = p.status||""; $("p-gender").value = p.gender||"";
   $("p-alamat").value = p.alamat; $("p-nohp").value = p.nohp;
   $("p-pendidikan").value = p.pendidikan;
+  var rek = p.rekening || {};
+  $("p-bank").value = rek.bank || ""; $("p-rekening").value = rek.no || ""; $("p-rekening-nama").value = rek.nama || "";
   renderBerkas(p);
+}
+function tampilkanBerkas(p, kunci){
+  var b = null;
+  BERKAS.forEach(function(x){ if(x.kunci === kunci) b = x; });
+  if(!b) return;
+  var namaFile = (p.berkasNama && p.berkasNama[kunci]) || (b.nama.replace(/\//g,"-").replace(/\s+/g,"_") + "_contoh.pdf");
+  var data = p.berkasData && p.berkasData[kunci];
+  var lama = document.getElementById("penampil-berkas");
+  if(lama) lama.remove();
+  var isi = "";
+  if(data && data.data){
+    if((data.tipe || "").indexOf("image/") === 0) isi = '<img src="' + data.data + '" alt="' + esc(namaFile) + '" style="max-width:100%;max-height:65vh;display:block;margin:0 auto">';
+    else if((data.tipe || "") === "application/pdf") isi = '<iframe src="' + data.data + '" style="width:100%;height:65vh;border:0" title="' + esc(namaFile) + '"></iframe>';
+    else isi = '<p style="font-size:14px;line-height:20px;color:#5b7268">Pratinjau tidak tersedia untuk jenis berkas ini.</p><p><a href="' + data.data + '" download="' + esc(namaFile) + '" style="color:#065f46;font-weight:700">Unduh ' + esc(namaFile) + '</a></p>';
+  } else {
+    isi = '<p style="font-size:14px;line-height:20px;color:#5b7268">Ini berkas contoh (' + esc(namaFile) + '). Tidak ada berkas asli yang tersimpan di demo ini — unggah berkas baru di Profil Pegawai untuk melihat isinya.</p>';
+  }
+  var overlay = document.createElement("div");
+  overlay.id = "penampil-berkas";
+  overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px";
+  overlay.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:20px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><strong style="font-size:16px;line-height:24px">' + esc(b.nama) + '</strong><button type="button" id="tutup-penampil-berkas" aria-label="Tutup" style="background:#e3f0ea;border:0;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;color:#065f46">\u00d7</button></div><p style="font-size:14px;color:#5b7268;margin:8px 0 16px;word-break:break-all">' + esc(namaFile) + '</p>' + isi + '</div>';
+  overlay.addEventListener("click", function(e){ if(e.target === overlay || (e.target && e.target.id === "tutup-penampil-berkas")) overlay.remove(); });
+  document.body.appendChild(overlay);
 }
 function renderBerkas(p){
   var html = "";
   BERKAS.forEach(function(b){
     var sudah = !!(p.berkas && p.berkas[b.kunci]);
-    html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:#e3f0ea;border:1px solid #cfe0d8;border-radius:16px;padding:16px;margin-bottom:12px"><div><strong>' + esc(b.nama) + '</strong><br>' +
-      '<span style="font-size:14px;color:#5b7268;word-break:break-all">' + (sudah ? esc((p.berkasNama && p.berkasNama[b.kunci]) || (b.nama.replace(/\//g,"-").replace(/\s+/g,"_") + "_contoh.pdf")) : "Belum ada berkas") + '</span><br>' +
-      '<span style="display:inline-block;margin-top:8px;padding:2px 12px;border-radius:999px;font-size:12px;line-height:16px;font-weight:700;background:' + (sudah ? "#dcfce7;color:#166534" : "#fef3c7;color:#b45309") + '">' + (sudah ? "✓ Sudah Diunggah" : "Belum Diunggah") + '</span></div>' +
-      '<button type="button" data-unggah-berkas="' + b.kunci + '" style="background:#fff;border:1px solid #cfe0d8;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700;color:#065f46;cursor:pointer;font-family:inherit">' + (sudah ? "Ganti" : "Unggah") + '</button></div>';
+    html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:#e3f0ea;border:1px solid #cfe0d8;border-radius:16px;padding:16px;margin-bottom:12px"><div style="flex:1 1 auto;min-width:0"><strong>' + esc(b.nama) + '</strong><br>' +
+      '<span style="font-size:14px;color:#5b7268;word-break:break-all">' + (sudah ? esc((p.berkasNama && p.berkasNama[b.kunci]) || (b.nama.replace(/\//g,"-").replace(/\s+/g,"_") + "_contoh.pdf")) : "Belum ada berkas") + '</span></div>' +
+      '<div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px"><span style="display:inline-block;padding:2px 12px;border-radius:999px;font-size:12px;line-height:16px;font-weight:700;white-space:nowrap;background:' + (sudah ? "#dcfce7;color:#166534" : "#fef3c7;color:#b45309") + '">' + (sudah ? "✓ Sudah Diunggah" : "Belum Diunggah") + '</span>' +
+      (sudah
+        ? '<span style="display:flex;gap:8px"><button type="button" data-lihat-berkas="' + b.kunci + '" aria-label="Lihat berkas ' + esc(b.nama) + '" title="Lihat berkas ' + esc(b.nama) + '" style="background:#fff;border:1px solid #cfe0d8;border-radius:12px;padding:10px 12px;cursor:pointer;line-height:0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#065f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>' +
+          '<button type="button" data-unggah-berkas="' + b.kunci + '" aria-label="Ganti berkas ' + esc(b.nama) + '" title="Ganti berkas ' + esc(b.nama) + '" style="background:#fff;border:1px solid #cfe0d8;border-radius:12px;padding:10px 12px;cursor:pointer;line-height:0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#065f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></button></span>'
+        : '<button type="button" data-unggah-berkas="' + b.kunci + '" style="background:#fff;border:1px solid #cfe0d8;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700;color:#065f46;cursor:pointer;font-family:inherit">Unggah</button>') + '</div></div>';
   });
   $("daftar-berkas").innerHTML = html;
 }
@@ -873,7 +919,7 @@ function renderAdmin(){
         '<span class="avatar-kecil">' + htmlFoto(p) + '</span>' +
         '<span class="blok-teks"><span class="nm">' + esc(p.nama || p.email) + '</span>' +
         '<span class="sub">' + esc(sub) + '</span>' +
-        '<span class="sub2">Berkas ' + berkasTerunggah + '/5 terunggah \u2022 Mutabaah ' + jumlah + ' pekan</span></span>' +
+        '<span class="sub2">Berkas ' + berkasTerunggah + '/' + BERKAS.length + ' terunggah \u2022 Mutabaah ' + jumlah + ' pekan</span></span>' +
         '<span class="chevron" aria-hidden="true">\u203a</span></button>';
     });
     $("daftar-pegawai").innerHTML = html;
@@ -912,7 +958,8 @@ function renderDetail(){
     '<div style="font-size:14px;line-height:20px;color:#5b7268">' + esc(sub) + '</div></div></div>';
   var field = [["Email",p.email],["Lembaga / unit",p.lembaga],["Amanah saat ini",p.amanah],["Jenis Kelamin",p.gender],
     ["Nomor HP / WA",p.nohp],["Alamat",p.alamat],["Tanggal lahir",formatTanggalID(p.ttl)],
-    ["Pendidikan terakhir",p.pendidikan],["Tanggal mulai bekerja",formatTanggalID(p.mulai)],["Status pegawai",p.status]];
+    ["Pendidikan terakhir",p.pendidikan],["Tanggal mulai bekerja",formatTanggalID(p.mulai)],["Status pegawai",p.status],
+    ["Nama Bank",(p.rekening||{}).bank],["Nomor Rekening",(p.rekening||{}).no],["Nama Pemilik Rekening (atas nama)",(p.rekening||{}).nama]];
   html += '<div style="margin-top:16px">';
   field.forEach(function(f){ html += barisRincian(f[0], f[1] || "\u2014"); });
   html += '</div></div>';
@@ -920,9 +967,10 @@ function renderDetail(){
   BERKAS.forEach(function(b){
     var sudah = !!(p.berkas && p.berkas[b.kunci]);
     var namaFile = sudah ? ((p.berkasNama && p.berkasNama[b.kunci]) || (b.nama.replace(/\//g,"-").replace(/\s+/g,"_") + "_contoh.pdf")) : "Belum ada berkas";
-    html += '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:#e3f0ea;border:1px solid #cfe0d8;border-radius:16px;padding:12px 16px;margin-bottom:8px"><div style="min-width:0"><strong>' + esc(b.nama) + '</strong><br>' +
+    html += '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#e3f0ea;border:1px solid #cfe0d8;border-radius:16px;padding:12px 16px;margin-bottom:8px"><div style="flex:1 1 auto;min-width:0"><strong>' + esc(b.nama) + '</strong><br>' +
       '<span style="font-size:14px;color:#5b7268;word-break:break-all">' + esc(namaFile) + '</span></div>' +
-      '<span class="lencana-isi ' + (sudah ? "lencana-sudah" : "lencana-belum") + '">' + (sudah ? "\u2713 Sudah Diunggah" : "Belum Diunggah") + '</span></div>';
+      '<div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px"><span class="lencana-isi ' + (sudah ? "lencana-sudah" : "lencana-belum") + '">' + (sudah ? "\u2713 Sudah Diunggah" : "Belum Diunggah") + '</span>' +
+      (sudah ? '<button type="button" data-lihat-berkas="' + b.kunci + '" data-pegawai="' + esc(p.id) + '" aria-label="Lihat berkas ' + esc(b.nama) + '" title="Lihat berkas ' + esc(b.nama) + '" style="background:#fff;border:1px solid #cfe0d8;border-radius:12px;padding:10px 12px;cursor:pointer;line-height:0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#065f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>' : '') + '</div></div>';
   });
   html += '</div></div>';
   html += '<div class="kartu-plain"><h3>Riwayat Mutabaah</h3>';
@@ -1082,6 +1130,13 @@ document.addEventListener("click", function(e){
     }
     return;
   }
+  var lihat = t.closest ? t.closest("[data-lihat-berkas]") : null;
+  if(lihat){
+    var idPegawaiLihat = lihat.getAttribute("data-pegawai");
+    var pLihat = idPegawaiLihat ? cariPegawai(idPegawaiLihat) : pegawaiSaya();
+    if(pLihat) tampilkanBerkas(pLihat, lihat.getAttribute("data-lihat-berkas"));
+    return;
+  }
   var unggah = t.closest ? t.closest("[data-unggah-berkas]") : null;
   if(unggah){
     var kunciBerkas = unggah.getAttribute("data-unggah-berkas");
@@ -1090,15 +1145,23 @@ document.addEventListener("click", function(e){
     pemilih.addEventListener("change", function(){
       var berkasDipilih = pemilih.files && pemilih.files[0];
       if(!berkasDipilih) return;
+      if(berkasDipilih.size > 2 * 1024 * 1024){ pesan("pesan-profil", "Ukuran berkas maksimal 2 MB untuk demo.", false); return; }
       var p = pegawaiSaya(); if(!p) return;
-      if(!p.berkas) p.berkas = berkasAwal([]);
-      if(!p.berkasNama) p.berkasNama = {};
-      p.berkas[kunciBerkas] = true;
-      p.berkasNama[kunciBerkas] = berkasDipilih.name;
-      simpanDB(); renderBerkas(p);
-      var namaBerkas = kunciBerkas;
-      BERKAS.forEach(function(b){ if(b.kunci===kunciBerkas) namaBerkas = b.nama; });
-      pesan("pesan-profil", "Berkas " + namaBerkas + " berhasil diunggah.", true);
+      var pembacaBerkas = new FileReader();
+      pembacaBerkas.onload = function(){
+        if(!p.berkas) p.berkas = berkasAwal([]);
+        if(!p.berkasNama) p.berkasNama = {};
+        if(!p.berkasData) p.berkasData = {};
+        p.berkas[kunciBerkas] = true;
+        p.berkasNama[kunciBerkas] = berkasDipilih.name;
+        p.berkasData[kunciBerkas] = {nama: berkasDipilih.name, tipe: berkasDipilih.type || "", data: pembacaBerkas.result};
+        simpanDB(); renderBerkas(p);
+        var namaBerkas = kunciBerkas;
+        BERKAS.forEach(function(b){ if(b.kunci===kunciBerkas) namaBerkas = b.nama; });
+        pesan("pesan-profil", "Berkas " + namaBerkas + " berhasil diunggah.", true);
+      };
+      pembacaBerkas.onerror = function(){ pesan("pesan-profil", "Berkas tidak dapat dibaca. Coba berkas lain.", false); };
+      pembacaBerkas.readAsDataURL(berkasDipilih);
     });
     pemilih.click();
     return;
@@ -1173,7 +1236,7 @@ $("form-buat-akun").addEventListener("submit", function(e){
   var pw = passwordSementara();
   var idBaru = "p" + Date.now();
   DB.pegawai.push({id:idBaru, nama:"", email:email, lembaga:"", amanah:"", gender:"",
-    ttl:"", mulai:"", status:"", alamat:"", nohp:"", pendidikan:"", foto:"", berkas:berkasAwal([])});
+    ttl:"", mulai:"", status:"", alamat:"", nohp:"", pendidikan:"", foto:"", rekening:{bank:"",no:"",nama:""}, berkas:berkasAwal([])});
   DB.users.push({email:email, password:pw, peran:"pegawai", pegawaiId:idBaru, wajibGanti:true});
   simpanDB();
   bersihPesan("pesan-buat-akun");
@@ -1223,6 +1286,7 @@ $("form-profil").addEventListener("submit", function(e){
   p.ttl = $("p-ttl").value; p.mulai = $("p-mulai").value; p.status = $("p-status").value;
   p.alamat = $("p-alamat").value.trim(); p.nohp = $("p-nohp").value.trim();
   p.pendidikan = $("p-pendidikan").value.trim();
+  p.rekening = {bank:$("p-bank").value.trim(), no:$("p-rekening").value.trim(), nama:$("p-rekening-nama").value.trim()};
   simpanDB();
   pesan("pesan-profil","Profil berhasil disimpan.",true);
 });
