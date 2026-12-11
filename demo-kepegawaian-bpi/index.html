@@ -392,16 +392,16 @@
       <div class="kartu-plain">
         <h3>Aktivitas Primer</h3><p class="muted" style="font-size:14px;line-height:20px;margin:0">Isi jumlahnya dalam sepekan ini.</p>
         <label for="m-subuh" id="label-m-subuh">1. Sholat 5 waktu berjamaah di masjid (laki-laki) atau sholat tepat waktu (perempuan) berapa kali?</label>
-        <input id="m-subuh" type="number" min="0" max="35" step="1">
+        <input id="m-subuh" type="number" min="0" step="1">
         <p class="hint">Maksimal 35 kali dalam sepekan.</p>
         <label for="m-tilawah">2. Tilawah Al-Qur'an berapa juz?</label>
-        <input id="m-tilawah" type="number" min="0" max="30" step="0.5">
+        <input id="m-tilawah" type="number" min="0" step="0.5">
         <p class="hint">Target one day one juz. Boleh desimal, contoh 2.5 juz.</p>
         <label for="m-dhuha">3. Sholat dhuha berapa kali?</label>
-        <input id="m-dhuha" type="number" min="0" max="7" step="1">
+        <input id="m-dhuha" type="number" min="0" step="1">
         <p class="hint">Minimal 4 kali sepekan.</p>
         <label for="m-tahajud">4. Sholat malam (tahajud) berapa kali?</label>
-        <input id="m-tahajud" type="number" min="0" max="7" step="1">
+        <input id="m-tahajud" type="number" min="0" step="1">
         <p class="hint">Minimal 3 kali sepekan.</p>
         <span class="label-form" id="label-m-kajian">5. Hadir Kajian (UPA) pekanan?</span>
         <input type="hidden" id="m-kajian" value="Hadir">
@@ -415,13 +415,13 @@
       <div class="kartu-plain">
         <h3>Aktivitas Sekunder</h3>
         <label for="m-dzikir">1. Dzikir pagi dan petang berapa kali?</label>
-        <input id="m-dzikir" type="number" min="0" max="14" step="1">
+        <input id="m-dzikir" type="number" min="0" step="1">
         <p class="hint">Maksimal 14 kali sepekan.</p>
         <span class="label-form" id="label-m-kahfi">2. Membaca surat Al-Kahfi hari Jumat</span>
         <input type="hidden" id="m-kahfi" value="">
         <div class="pill-grup" data-pill-grup="m-kahfi" role="group" aria-labelledby="label-m-kahfi"></div>
         <label for="m-puasa">3. Puasa sunnah berapa kali?</label>
-        <input id="m-puasa" type="number" min="0" max="7" step="1">
+        <input id="m-puasa" type="number" min="0" step="1">
         <span class="label-form" id="label-m-infaq">4. Infaq / shodaqoh</span>
         <input type="hidden" id="m-infaq" value="">
         <div class="pill-grup" data-pill-grup="m-infaq" role="group" aria-labelledby="label-m-infaq"></div>
@@ -822,10 +822,13 @@ function renderRiwayat(){
   }
   $("riwayat-mutabaah").innerHTML = milik.map(function(m){ return htmlKartuMutabaah(m, true); }).join("");
 }
-function angkaDalamRentang(id, min, max, nama){
+/* Keterangan minimal/maksimal hanya petunjuk, bukan batas wajib: angka di
+   atas "maksimal" atau di bawah "minimal" tetap diterima dan terekam.
+   Hanya angka negatif yang ditolak. */
+function angkaTidakNegatif(id, nama){
   var v = Number($(id).value);
-  if($(id).value === "" || isNaN(v) || v < min || v > max){
-    pesan("pesan-mutabaah", nama + ": isi angka antara " + min + " sampai " + max + ".", false);
+  if($(id).value === "" || isNaN(v) || v < 0){
+    pesan("pesan-mutabaah", nama + ": isi angka 0 atau lebih.", false);
     $(id).focus(); return null;
   }
   return v;
@@ -1255,12 +1258,12 @@ $("profil-foto-input").addEventListener("change", function(e){
 $("form-mutabaah").addEventListener("submit", function(e){
   e.preventDefault();
   if(!sesi) return;
-  var subuh = angkaDalamRentang("m-subuh",0,35,"Sholat 5 waktu"); if(subuh===null) return;
-  var tilawah = angkaDalamRentang("m-tilawah",0,30,"Tilawah"); if(tilawah===null) return;
-  var dhuha = angkaDalamRentang("m-dhuha",0,7,"Sholat dhuha"); if(dhuha===null) return;
-  var tahajud = angkaDalamRentang("m-tahajud",0,7,"Sholat malam (tahajud)"); if(tahajud===null) return;
-  var dzikir = angkaDalamRentang("m-dzikir",0,14,"Dzikir pagi dan petang"); if(dzikir===null) return;
-  var puasa = angkaDalamRentang("m-puasa",0,7,"Puasa sunnah"); if(puasa===null) return;
+  var subuh = angkaTidakNegatif("m-subuh","Sholat 5 waktu"); if(subuh===null) return;
+  var tilawah = angkaTidakNegatif("m-tilawah","Tilawah"); if(tilawah===null) return;
+  var dhuha = angkaTidakNegatif("m-dhuha","Sholat dhuha"); if(dhuha===null) return;
+  var tahajud = angkaTidakNegatif("m-tahajud","Sholat malam (tahajud)"); if(tahajud===null) return;
+  var dzikir = angkaTidakNegatif("m-dzikir","Dzikir pagi dan petang"); if(dzikir===null) return;
+  var puasa = angkaTidakNegatif("m-puasa","Puasa sunnah"); if(puasa===null) return;
   var namaMurabbi = $("m-nama-murabbi").value;
   var namaMurabbiLain = $("m-nama-murabbi-lain").value.trim();
   if(namaMurabbi === "Lainnya" && !namaMurabbiLain){
