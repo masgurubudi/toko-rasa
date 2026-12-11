@@ -138,6 +138,7 @@
   .pill.terpilih{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
   .pill:focus{outline:3px solid #a7d7c5;outline-offset:1px}
   .tab-baris{display:grid;grid-template-columns:1fr 1fr;background:#e3f0ea;border:1px solid #cfe0d8;border-radius:16px;padding:8px;gap:8px;margin-bottom:16px}
+  .tab-baris.tiga{grid-template-columns:repeat(3,1fr)}
   .tab-btn{appearance:none;border:none;background:transparent;color:#12312a;border-radius:12px;padding:12px 16px;min-height:44px;font-size:16px;line-height:24px;font-weight:700;cursor:pointer;font-family:inherit}
   .tab-btn.aktif{background:var(--teal);color:#fff}
   .tab-btn:focus{outline:3px solid #a7d7c5;outline-offset:1px}
@@ -517,8 +518,8 @@
 
 <script>
 "use strict";
-var KUNCI = "yar_demo_v9";
-var KUNCI_SESI = "yar_demo_v9_sesi";
+var KUNCI = "yar_demo_v10";
+var KUNCI_SESI = "yar_demo_v10_sesi";
 var EMAIL_SEED = ["admin@demo.yar","pegawai@demo.yar","siti.maryam@demo.yar","m.rizki@demo.yar","fatimah.zahra@demo.yar","abdullah.hasan@demo.yar","nur.aisyah@demo.yar","yusuf.ibrahim@demo.yar","khadijah.nur@demo.yar"];
 var LEMBAGA = ["SDIT AR RAHMAH","SMPIT AR RAHMAH","PP AR RAHMAH","SMABA AR RAHMAH","Kesekretariatan Ar Rahmah","Kopmen BMT"];
 var AMANAH = ["Kepala Sekolah","Wakil Kepala Sekolah","Guru Kelas","Guru Mapel","Guru BTA","Guru Tahfidz","Guru Diniyah","Pengasuh","Musyrif","Musyrifah","Kepala Asrama","Staf Tata Usaha","Staf Kebersihan","Staf Keamanan","Staf Dapur","Staf Sarana Prasarana","Pegawai Yayasan","Lainnya"];
@@ -651,6 +652,7 @@ function dataAwal(){
 var DB = null;
 var sesi = null; /* {email, peran, pegawaiId} */
 var detailTerpilih = null;
+var tabDetailAktif = "profil";
 
 function simpanDB(){ try{ localStorage.setItem(KUNCI, JSON.stringify(DB)); }catch(e){} }
 function muatDB(){
@@ -971,10 +973,15 @@ function renderDetail(){
     ["Nomor HP / WA",p.nohp],["Alamat",p.alamat],["Tanggal lahir",formatTanggalID(p.ttl)],
     ["Pendidikan terakhir",p.pendidikan],["Tanggal mulai bekerja",formatTanggalID(p.mulai)],["Status pegawai",p.status],
     ["Nama Bank",(p.rekening||{}).bank],["Nomor Rekening",(p.rekening||{}).no],["Nama Pemilik Rekening (atas nama)",(p.rekening||{}).nama]];
-  html += '<div style="margin-top:16px">';
+  var tabAktif = tabDetailAktif;
+  html += '</div><div class="tab-baris tiga" role="tablist" aria-label="Detail pegawai" style="margin-top:16px">' +
+    '<button type="button" class="tab-btn' + (tabAktif === "profil" ? " aktif" : "") + '" data-tab-detail="profil" role="tab" aria-selected="' + (tabAktif === "profil") + '">Profile</button>' +
+    '<button type="button" class="tab-btn' + (tabAktif === "unggahan" ? " aktif" : "") + '" data-tab-detail="unggahan" role="tab" aria-selected="' + (tabAktif === "unggahan") + '">Unggahan</button>' +
+    '<button type="button" class="tab-btn' + (tabAktif === "mutabaah" ? " aktif" : "") + '" data-tab-detail="mutabaah" role="tab" aria-selected="' + (tabAktif === "mutabaah") + '">Mutabaah</button></div>';
+  html += '<div id="panel-detail-profil"' + (tabAktif === "profil" ? "" : ' class="tersembunyi"') + '><div class="kartu-plain"><div style="margin-top:0">';
   field.forEach(function(f){ html += barisRincian(f[0], f[1] || "\u2014"); });
-  html += '</div></div>';
-  html += '<div class="kartu-plain"><h3>Status Berkas</h3><div style="margin-top:12px">';
+  html += '</div></div></div>';
+  html += '<div id="panel-detail-unggahan"' + (tabAktif === "unggahan" ? "" : ' class="tersembunyi"') + '><div class="kartu-plain"><h3>Status Berkas</h3><div style="margin-top:12px">';
   BERKAS.forEach(function(b){
     var sudah = !!(p.berkas && p.berkas[b.kunci]);
     var namaFile = sudah ? ((p.berkasNama && p.berkasNama[b.kunci]) || (b.nama.replace(/\//g,"-").replace(/\s+/g,"_") + "_contoh.pdf")) : "Belum ada berkas";
@@ -983,13 +990,13 @@ function renderDetail(){
       '<div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px"><span class="lencana-isi ' + (sudah ? "lencana-sudah" : "lencana-belum") + '">' + (sudah ? "\u2713 Sudah Diunggah" : "Belum Diunggah") + '</span>' +
       (sudah ? '<button type="button" data-lihat-berkas="' + b.kunci + '" data-pegawai="' + esc(p.id) + '" aria-label="Lihat berkas ' + esc(b.nama) + '" title="Lihat berkas ' + esc(b.nama) + '" style="background:#fff;border:1px solid #cfe0d8;border-radius:12px;padding:10px 12px;cursor:pointer;line-height:0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#065f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>' : '') + '</div></div>';
   });
-  html += '</div></div>';
-  html += '<div class="kartu-plain"><h3>Riwayat Mutabaah</h3>';
+  html += '</div></div></div>';
+  html += '<div id="panel-detail-mutabaah"' + (tabAktif === "mutabaah" ? "" : ' class="tersembunyi"') + '><div class="kartu-plain"><h3>Riwayat Mutabaah</h3>';
   var milik = DB.mutabaah.filter(function(m){ return m.pegawaiId === p.id; });
   milik.sort(function(a,b){ return PEKAN.indexOf(b.pekan) - PEKAN.indexOf(a.pekan); });
   if(!milik.length) html += '<p style="margin:8px 0 0;font-size:14px;line-height:20px;color:#5b7268">Pegawai ini belum pernah mengirim laporan mutabaah.</p>';
   else html += '<div style="margin-top:12px">' + milik.map(function(m){ return htmlKartuMutabaah(m, false); }).join("") + '</div>';
-  html += '</div>';
+  html += '</div></div>';
   wadah.innerHTML = html;
 }
 function laporanPekan(pekan){
@@ -1119,6 +1126,8 @@ document.addEventListener("click", function(e){
   if(pill){ aturPill(pill.getAttribute("data-pill-target"), pill.getAttribute("data-pill-value")); return; }
   var tab = t.closest ? t.closest("[data-tab-admin]") : null;
   if(tab){ tampilTabAdmin(tab.getAttribute("data-tab-admin")); return; }
+  var tabD = t.closest ? t.closest("[data-tab-detail]") : null;
+  if(tabD){ tabDetailAktif = tabD.getAttribute("data-tab-detail"); renderDetail(); return; }
   var ke = t.closest ? t.closest("[data-ke]") : null;
   if(ke){ tampil(ke.getAttribute("data-ke")); return; }
   var isiAkun = t.closest ? t.closest("[data-isi-akun]") : null;
@@ -1192,6 +1201,7 @@ document.addEventListener("click", function(e){
   var detail = t.closest ? t.closest("[data-detail]") : null;
   if(detail && sesi && sesi.peran === "admin"){
     detailTerpilih = detail.getAttribute("data-detail");
+    tabDetailAktif = "profil";
     renderDetail();
     var wadah = $("detail-pegawai");
     if(wadah.scrollIntoView) wadah.scrollIntoView({behavior:"smooth"});
