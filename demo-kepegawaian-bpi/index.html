@@ -1041,14 +1041,14 @@ function selCSV(v){
 function unduhCSV(){
   var pekan = $("a-pekan").value;
   var kepala = ["Nama","Lembaga","Amanah","Status Mengisi","Sholat 5 Waktu","Tilawah (juz)","Dhuha","Tahajud","Kajian (UPA) Pekanan","Alasan Tidak Hadir","Dzikir Pagi-Petang","Al-Kahfi","Puasa Sunnah","Infaq","Baca Buku/Dengar Kajian","Olahraga","Menjaga Wudhu","Mengisi Kajian/Murabbi","Nama Murabbi"];
-  var baris = [kepala.map(selCSV).join(",")];
+  var baris = [kepala.map(selCSV).join(";")];
   pegawaiSaja().forEach(function(p){
     var m = null;
     DB.mutabaah.forEach(function(x){ if(x.pegawaiId === p.id && x.pekan === pekan) m = x; });
     if(m){
-      baris.push([p.nama,p.lembaga,p.amanah,"Sudah Mengisi",m.subuh,m.tilawah,m.dhuha,m.tahajud,m.kajian,m.alasan||"",m.dzikir,m.kahfi,m.puasa,m.infaq,m.baca,m.olahraga,m.wudhu,m.mengisi,(m.namaMurabbi==="Lainnya" ? (m.namaMurabbiLain||"Lainnya") : (m.namaMurabbi||""))].map(selCSV).join(","));
+      baris.push([p.nama,p.lembaga,p.amanah,"Sudah Mengisi",m.subuh,String(m.tilawah).replace(".",","),m.dhuha,m.tahajud,m.kajian,m.alasan||"",m.dzikir,m.kahfi,m.puasa,m.infaq,m.baca,m.olahraga,m.wudhu,m.mengisi,(m.namaMurabbi==="Lainnya" ? (m.namaMurabbiLain||"Lainnya") : (m.namaMurabbi||""))].map(selCSV).join(";"));
     }else{
-      baris.push([p.nama,p.lembaga,p.amanah,"Belum Mengisi","","","","","","","","","","","","","","",""].map(selCSV).join(","));
+      baris.push([p.nama,p.lembaga,p.amanah,"Belum Mengisi","","","","","","","","","","","","","","",""].map(selCSV).join(";"));
     }
   });
   var blob = new Blob(["\ufeff" + baris.join("\r\n")], {type:"text/csv;charset=utf-8"});
