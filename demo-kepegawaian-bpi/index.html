@@ -345,8 +345,11 @@
           <div><label for="p-lembaga">Lembaga / unit</label><select id="p-lembaga"></select></div>
           <div><label for="p-amanah">Amanah saat ini</label><select id="p-amanah"></select></div>
         </div>
-        <label for="p-nohp">Nomor HP / WA</label>
-        <input id="p-nohp" type="tel" placeholder="08xx-xxxx-xxxx">
+        <div class="cari-filter" style="margin:0">
+          <div><label for="p-gender">Jenis Kelamin</label><select id="p-gender"></select></div>
+          <div><label for="p-nohp">Nomor HP / WA</label>
+          <input id="p-nohp" type="tel" placeholder="08xx-xxxx-xxxx"></div>
+        </div>
         <label for="p-alamat">Alamat</label>
         <textarea id="p-alamat" rows="2"></textarea>
         <div class="cari-filter" style="margin:0">
@@ -388,17 +391,19 @@
     <form id="form-mutabaah">
       <div class="kartu-plain">
         <h3>Aktivitas Primer</h3><p class="muted" style="font-size:14px;line-height:20px;margin:0">Isi jumlahnya dalam sepekan ini.</p>
-        <label for="m-subuh">1. Sholat subuh berjamaah di masjid berapa kali?</label>
-        <input id="m-subuh" type="number" min="0" max="7" step="1">
-        <p class="hint">Maksimal 7 kali dalam sepekan.</p>
+        <label for="m-subuh" id="label-m-subuh">1. Sholat 5 waktu berjamaah di masjid (laki-laki) atau sholat tepat waktu (perempuan) berapa kali?</label>
+        <input id="m-subuh" type="number" min="0" max="35" step="1">
+        <p class="hint">Maksimal 35 kali dalam sepekan.</p>
         <label for="m-tilawah">2. Tilawah Al-Qur'an berapa juz?</label>
         <input id="m-tilawah" type="number" min="0" max="30" step="0.5">
-        <p class="hint">Boleh desimal, contoh 2.5 juz.</p>
+        <p class="hint">Target one day one juz. Boleh desimal, contoh 2.5 juz.</p>
         <label for="m-dhuha">3. Sholat dhuha berapa kali?</label>
         <input id="m-dhuha" type="number" min="0" max="7" step="1">
-        <label for="m-tahajud">4. Sholat tahajud berapa kali?</label>
+        <p class="hint">Minimal 4 kali sepekan.</p>
+        <label for="m-tahajud">4. Sholat malam (tahajud) berapa kali?</label>
         <input id="m-tahajud" type="number" min="0" max="7" step="1">
-        <span class="label-form" id="label-m-kajian">5. Hadir kajian pekanan?</span>
+        <p class="hint">Minimal 3 kali sepekan.</p>
+        <span class="label-form" id="label-m-kajian">5. Hadir Kajian (UPA) pekanan?</span>
         <input type="hidden" id="m-kajian" value="Hadir">
         <div class="pill-grup" data-pill-grup="m-kajian" role="group" aria-labelledby="label-m-kajian"></div>
         <div id="wrap-alasan" class="tersembunyi">
@@ -409,35 +414,35 @@
       </div>
       <div class="kartu-plain">
         <h3>Aktivitas Sekunder</h3>
-        <label for="m-berjamaah">1. Sholat berjamaah di masjid selain subuh berapa kali?</label>
-        <input id="m-berjamaah" type="number" min="0" max="35" step="1">
-        <p class="hint">Jumlah seluruhnya dalam sepekan, maksimal 35 kali.</p>
-        <span class="label-form" id="label-m-dzikir">2. Dzikir pagi dan petang berapa kali?</span>
-        <input type="hidden" id="m-dzikir" value="">
-        <div class="pill-grup" data-pill-grup="m-dzikir" role="group" aria-labelledby="label-m-dzikir"></div>
-        <span class="label-form" id="label-m-kahfi">3. Membaca surat Al-Kahfi hari Jumat</span>
+        <label for="m-dzikir">1. Dzikir pagi dan petang berapa kali?</label>
+        <input id="m-dzikir" type="number" min="0" max="14" step="1">
+        <p class="hint">Maksimal 14 kali sepekan.</p>
+        <span class="label-form" id="label-m-kahfi">2. Membaca surat Al-Kahfi hari Jumat</span>
         <input type="hidden" id="m-kahfi" value="">
         <div class="pill-grup" data-pill-grup="m-kahfi" role="group" aria-labelledby="label-m-kahfi"></div>
-        <span class="label-form" id="label-m-puasa">4. Puasa sunnah</span>
-        <input type="hidden" id="m-puasa" value="">
-        <div class="pill-grup" data-pill-grup="m-puasa" role="group" aria-labelledby="label-m-puasa"></div>
-        <span class="label-form" id="label-m-rawatib">5. Sholat rawatib</span>
-        <input type="hidden" id="m-rawatib" value="">
-        <div class="pill-grup" data-pill-grup="m-rawatib" role="group" aria-labelledby="label-m-rawatib"></div>
-        <span class="label-form" id="label-m-infaq">6. Infaq / shodaqoh</span>
+        <label for="m-puasa">3. Puasa sunnah berapa kali?</label>
+        <input id="m-puasa" type="number" min="0" max="7" step="1">
+        <span class="label-form" id="label-m-infaq">4. Infaq / shodaqoh</span>
         <input type="hidden" id="m-infaq" value="">
         <div class="pill-grup" data-pill-grup="m-infaq" role="group" aria-labelledby="label-m-infaq"></div>
-        <span class="label-form" id="label-m-baca">7. Membaca buku / mendengarkan kajian islami</span>
+        <span class="label-form" id="label-m-baca">5. Membaca buku / mendengarkan kajian islami</span>
         <input type="hidden" id="m-baca" value="">
         <div class="pill-grup" data-pill-grup="m-baca" role="group" aria-labelledby="label-m-baca"></div>
-        <span class="label-form" id="label-m-olahraga">8. Olahraga</span>
+        <span class="label-form" id="label-m-olahraga">6. Olahraga</span>
         <input type="hidden" id="m-olahraga" value="">
         <div class="pill-grup" data-pill-grup="m-olahraga" role="group" aria-labelledby="label-m-olahraga"></div>
-        <span class="label-form" id="label-m-mutarobbi">9. Sudah mutabaah dengan mutarobbi/naqib?</span>
-        <input type="hidden" id="m-mutarobbi" value="">
-        <div class="pill-grup" data-pill-grup="m-mutarobbi" role="group" aria-labelledby="label-m-mutarobbi"></div>
-        <label for="m-nama-mutarobbi">10. Nama mutarobbi/naqib</label>
-        <input id="m-nama-mutarobbi" type="text" placeholder="Nama pembina Anda">
+        <span class="label-form" id="label-m-wudhu">7. Membiasakan menjaga wudhu di tempat kerja?</span>
+        <input type="hidden" id="m-wudhu" value="">
+        <div class="pill-grup" data-pill-grup="m-wudhu" role="group" aria-labelledby="label-m-wudhu"></div>
+        <span class="label-form" id="label-m-mengisi">8. Mengisi kajian atau menjadi murabbi/yah?</span>
+        <input type="hidden" id="m-mengisi" value="">
+        <div class="pill-grup" data-pill-grup="m-mengisi" role="group" aria-labelledby="label-m-mengisi"></div>
+        <label for="m-nama-murabbi">9. Nama murabbi/naqib</label>
+        <select id="m-nama-murabbi"></select>
+        <div id="wrap-nama-murabbi-lain" class="tersembunyi">
+          <label for="m-nama-murabbi-lain">Nama murabbi/naqib lainnya</label>
+          <input id="m-nama-murabbi-lain" type="text" placeholder="Tulis nama murabbi/naqib Anda">
+        </div>
 
       </div>
       <div class="kartu-plain">
@@ -492,12 +497,14 @@
 
 <script>
 "use strict";
-var KUNCI = "yar_demo_v3";
-var KUNCI_SESI = "yar_demo_v3_sesi";
+var KUNCI = "yar_demo_v4";
+var KUNCI_SESI = "yar_demo_v4_sesi";
 var EMAIL_SEED = ["admin@demo.yar","pegawai@demo.yar","siti.maryam@demo.yar","m.rizki@demo.yar","fatimah.zahra@demo.yar","abdullah.hasan@demo.yar","nur.aisyah@demo.yar","yusuf.ibrahim@demo.yar","khadijah.nur@demo.yar"];
 var LEMBAGA = ["SDIT AR RAHMAH","SMPIT AR RAHMAH","PP AR RAHMAH","SMABA AR RAHMAH","PEGAWAI TOKIT","BMT","YAR"];
 var AMANAH = ["Kepala Sekolah","Wakil Kepala Sekolah","Guru Kelas","Guru Mapel","Guru BTA","Guru Tahfidz","Guru Diniyah","Pengasuh","Musyrif","Musyrifah","Kepala Asrama","Staf Tata Usaha","Staf Kebersihan","Staf Keamanan","Staf Dapur","Staf Sarana Prasarana","Pegawai Yayasan","Lainnya"];
 var STATUS_PEGAWAI = ["Pegawai Tetap","Pegawai Kontrak","Pegawai Honorer","Magang","Lainnya"];
+var JENIS_KELAMIN = ["","Laki-laki","Perempuan"];
+var NAMA_MURABBI = ["","TINUK PRASETYORINI","SUJILAH","EVA SUPRIATININGSIH","SUMIATI","ERLIN SULANDARI","WASTINI","LILIK NUR HAMIDAH","NUR HIDAYATI","ANA WAHYUNINGTYASTUTI","RUSMIYATI","NANING DWI LESTARI","SUYITNO","SOPINGI","BAMBANG ASMOROSANTO","DITA SUKMA PERDANA","SUGENG RIONO","NUR HIDAYAT","SUGENG ARIANTO","SLAMET SEFTEDI","BUDI BADRUL ZAMAN","SUBIYANTO MUNIR","MUKHLAS SOFAN HAJI","Lainnya"];
 var PEKAN = ["Pekan ke-1: 5 Desember 2026","Pekan ke-2: 12 Desember 2026","Pekan ke-3: 19 Desember 2026","Pekan ke-4: 26 Desember 2026"];
 var BERKAS = [
   {kunci:"ktp", nama:"KTP"},
@@ -509,15 +516,13 @@ var BERKAS = [
 var PILIHAN_SERing = ["Sering","Kadang-Kadang","Tidak Pernah"];
 var PILIHAN_YA_TIDAK = ["Ya","Tidak"];
 var PILIHAN_PILL = {
-  "m-kajian": ["Hadir","Tidak Hadir"],
-  "m-dzikir": ["0","1","2","3","4","5","Lainnya"],
-  "m-kahfi": PILIHAN_SERing,
-  "m-puasa": ["Sering","Kadang-Kadang"],
-  "m-rawatib": PILIHAN_YA_TIDAK,
+  "m-kajian": ["Hadir","Penugasan","Tidak Hadir"],
+  "m-kahfi": PILIHAN_YA_TIDAK,
   "m-infaq": PILIHAN_YA_TIDAK,
   "m-baca": PILIHAN_YA_TIDAK,
   "m-olahraga": PILIHAN_YA_TIDAK,
-  "m-mutarobbi": PILIHAN_YA_TIDAK
+  "m-wudhu": ["Selalu","Sering","Kadang","Tidak"],
+  "m-mengisi": PILIHAN_YA_TIDAK
 };
 function renderPill(){
   var grup = document.querySelectorAll("[data-pill-grup]");
@@ -569,46 +574,47 @@ function berkasAwal(terunggah){
   BERKAS.forEach(function(x){ b[x.kunci] = terunggah.indexOf(x.kunci) >= 0; });
   return b;
 }
-function mutContoh(pegawaiId, pekan, subuh, tilawah, dhuha, tahajud, kajian, alasan, berjamaah, dzikir, kahfi, puasa, rawatib, infaq, baca, olahraga, mutarobbi, namaMut){
+function mutContoh(pegawaiId, pekan, subuh, tilawah, dhuha, tahajud, kajian, alasan, dzikir, kahfi, puasa, infaq, baca, olahraga, wudhu, mengisi, namaMurabbi, namaLain){
   return {
     id: "mut-" + pegawaiId + "-" + pekan, pegawaiId: pegawaiId, pekan: PEKAN[pekan],
     subuh: subuh, tilawah: tilawah, dhuha: dhuha, tahajud: tahajud, kajian: kajian,
     alasan: alasan || "",
-    berjamaah: berjamaah, dzikir: dzikir, kahfi: kahfi, puasa: puasa, rawatib: rawatib,
-    infaq: infaq, baca: baca, olahraga: olahraga, mutarobbi: mutarobbi, namaMutarobbi: namaMut,
+    dzikir: dzikir, kahfi: kahfi, puasa: puasa,
+    infaq: infaq, baca: baca, olahraga: olahraga, wudhu: wudhu, mengisi: mengisi,
+    namaMurabbi: namaMurabbi, namaMurabbiLain: namaLain || "",
     jujur: true, diperbarui: "Data contoh"
   };
 }
 function dataAwal(){
   var pegawai = [
-    {id:"p1", nama:"Ahmad Fauzi, S.Pd.", email:"pegawai@demo.yar", lembaga:"SMPIT AR RAHMAH", amanah:"Guru Mapel", ttl:"1990-05-17", mulai:"2018-07-16", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 1, Pacitan", nohp:"0812-3456-7801", pendidikan:"S1 Pendidikan Matematika", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk","sertifikat"])},
-    {id:"p2", nama:"Siti Maryam, S.Pd.I.", email:"siti.maryam@demo.yar", lembaga:"SDIT AR RAHMAH", amanah:"Guru Kelas", ttl:"1993-09-03", mulai:"2019-07-15", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 2, Pacitan", nohp:"0812-3456-7802", pendidikan:"S1 PGMI", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk"])},
-    {id:"p3", nama:"Muhammad Rizki, S.Pd.", email:"m.rizki@demo.yar", lembaga:"PP AR RAHMAH", amanah:"Musyrif", ttl:"1996-01-25", mulai:"2021-07-12", status:"Pegawai Kontrak", alamat:"Asrama Pondok, Pacitan", nohp:"0812-3456-7803", pendidikan:"S1 Pendidikan Agama Islam", foto:"", berkas:berkasAwal(["ktp","kk","ijazah"])},
-    {id:"p4", nama:"Fatimah Zahra, S.Pd.", email:"fatimah.zahra@demo.yar", lembaga:"SMABA AR RAHMAH", amanah:"Guru Tahfidz", ttl:"1995-11-30", mulai:"2020-07-13", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 4, Pacitan", nohp:"0812-3456-7804", pendidikan:"S1 Ilmu Al-Qur'an dan Tafsir", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk","sertifikat"])},
-    {id:"p5", nama:"Abdullah Hasan", email:"abdullah.hasan@demo.yar", lembaga:"BMT", amanah:"Pegawai Yayasan", ttl:"1988-07-19", mulai:"2016-01-04", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 5, Pacitan", nohp:"0812-3456-7805", pendidikan:"S1 Ekonomi Syariah", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk"])},
-    {id:"p6", nama:"Nur Aisyah, A.Md.", email:"nur.aisyah@demo.yar", lembaga:"PEGAWAI TOKIT", amanah:"Staf Tata Usaha", ttl:"1998-04-08", mulai:"2022-08-01", status:"Pegawai Kontrak", alamat:"Jl. Contoh No. 6, Pacitan", nohp:"0812-3456-7806", pendidikan:"D3 Administrasi", foto:"", berkas:berkasAwal(["ktp","kk"])},
-    {id:"p7", nama:"Yusuf Ibrahim, M.Pd.", email:"yusuf.ibrahim@demo.yar", lembaga:"SMPIT AR RAHMAH", amanah:"Wakil Kepala Sekolah", ttl:"1986-12-21", mulai:"2014-07-14", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 7, Pacitan", nohp:"0812-3456-7807", pendidikan:"S2 Manajemen Pendidikan", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk","sertifikat"])},
-    {id:"p8", nama:"Khadijah Nur, S.Pd.", email:"khadijah.nur@demo.yar", lembaga:"SDIT AR RAHMAH", amanah:"Guru BTA", ttl:"1994-02-14", mulai:"2019-01-07", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 8, Pacitan", nohp:"0812-3456-7808", pendidikan:"S1 Pendidikan Bahasa Arab", foto:"", berkas:berkasAwal(["ktp","kk","ijazah"])},
-    {id:"p9", nama:"Admin Yayasan (Contoh)", email:"admin@demo.yar", lembaga:"BMT", amanah:"Pegawai Yayasan", ttl:"1985-03-12", mulai:"2015-07-01", status:"Pegawai Tetap", alamat:"Pacitan, Jawa Timur", nohp:"0812-0000-0001", pendidikan:"S1", foto:"", berkas:berkasAwal([])}
+    {id:"p1", nama:"Ahmad Fauzi, S.Pd.", email:"pegawai@demo.yar", lembaga:"SMPIT AR RAHMAH", amanah:"Guru Mapel", gender:"Laki-laki", ttl:"1990-05-17", mulai:"2018-07-16", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 1, Pacitan", nohp:"0812-3456-7801", pendidikan:"S1 Pendidikan Matematika", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk","sertifikat"])},
+    {id:"p2", nama:"Siti Maryam, S.Pd.I.", email:"siti.maryam@demo.yar", lembaga:"SDIT AR RAHMAH", amanah:"Guru Kelas", gender:"Perempuan", ttl:"1993-09-03", mulai:"2019-07-15", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 2, Pacitan", nohp:"0812-3456-7802", pendidikan:"S1 PGMI", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk"])},
+    {id:"p3", nama:"Muhammad Rizki, S.Pd.", email:"m.rizki@demo.yar", lembaga:"PP AR RAHMAH", amanah:"Musyrif", gender:"", ttl:"1996-01-25", mulai:"2021-07-12", status:"Pegawai Kontrak", alamat:"Asrama Pondok, Pacitan", nohp:"0812-3456-7803", pendidikan:"S1 Pendidikan Agama Islam", foto:"", berkas:berkasAwal(["ktp","kk","ijazah"])},
+    {id:"p4", nama:"Fatimah Zahra, S.Pd.", email:"fatimah.zahra@demo.yar", lembaga:"SMABA AR RAHMAH", amanah:"Guru Tahfidz", gender:"", ttl:"1995-11-30", mulai:"2020-07-13", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 4, Pacitan", nohp:"0812-3456-7804", pendidikan:"S1 Ilmu Al-Qur'an dan Tafsir", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk","sertifikat"])},
+    {id:"p5", nama:"Abdullah Hasan", email:"abdullah.hasan@demo.yar", lembaga:"BMT", amanah:"Pegawai Yayasan", gender:"", ttl:"1988-07-19", mulai:"2016-01-04", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 5, Pacitan", nohp:"0812-3456-7805", pendidikan:"S1 Ekonomi Syariah", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk"])},
+    {id:"p6", nama:"Nur Aisyah, A.Md.", email:"nur.aisyah@demo.yar", lembaga:"PEGAWAI TOKIT", amanah:"Staf Tata Usaha", gender:"", ttl:"1998-04-08", mulai:"2022-08-01", status:"Pegawai Kontrak", alamat:"Jl. Contoh No. 6, Pacitan", nohp:"0812-3456-7806", pendidikan:"D3 Administrasi", foto:"", berkas:berkasAwal(["ktp","kk"])},
+    {id:"p7", nama:"Yusuf Ibrahim, M.Pd.", email:"yusuf.ibrahim@demo.yar", lembaga:"SMPIT AR RAHMAH", amanah:"Wakil Kepala Sekolah", gender:"", ttl:"1986-12-21", mulai:"2014-07-14", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 7, Pacitan", nohp:"0812-3456-7807", pendidikan:"S2 Manajemen Pendidikan", foto:"", berkas:berkasAwal(["ktp","kk","ijazah","sk","sertifikat"])},
+    {id:"p8", nama:"Khadijah Nur, S.Pd.", email:"khadijah.nur@demo.yar", lembaga:"SDIT AR RAHMAH", amanah:"Guru BTA", gender:"", ttl:"1994-02-14", mulai:"2019-01-07", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 8, Pacitan", nohp:"0812-3456-7808", pendidikan:"S1 Pendidikan Bahasa Arab", foto:"", berkas:berkasAwal(["ktp","kk","ijazah"])},
+    {id:"p9", nama:"Admin Yayasan (Contoh)", email:"admin@demo.yar", lembaga:"BMT", amanah:"Pegawai Yayasan", gender:"", ttl:"1985-03-12", mulai:"2015-07-01", status:"Pegawai Tetap", alamat:"Pacitan, Jawa Timur", nohp:"0812-0000-0001", pendidikan:"S1", foto:"", berkas:berkasAwal([])}
   ];
   var users = pegawai.map(function(p){
     return {email:p.email, password:p.id === "p9" ? "admin123" : "demo123",
       peran:p.id === "p9" ? "admin" : "pegawai", pegawaiId:p.id, wajibGanti:false};
   });
   var mutabaah = [
-    mutContoh("p1",0,6,3.5,5,3,"Hadir","",18,"5","Sering","Sering","Ya","Ya","Ya","Ya","Ya","Ust. Contoh Pembina"),
-    mutContoh("p1",1,7,4,6,4,"Hadir","",21,"5","Sering","Kadang-Kadang","Ya","Ya","Tidak","Ya","Ya","Ust. Contoh Pembina"),
-    mutContoh("p2",0,5,2.5,7,2,"Hadir","",12,"4","Sering","Sering","Ya","Ya","Ya","Tidak","Ya","Ustzh. Contoh Pembina"),
-    mutContoh("p2",1,6,3,7,3,"Tidak Hadir","Anak sakit",14,"5","Kadang-Kadang","Sering","Ya","Tidak","Ya","Ya","Tidak","Ustzh. Contoh Pembina"),
-    mutContoh("p3",0,7,5,4,5,"Hadir","",25,"5","Sering","Sering","Ya","Ya","Ya","Ya","Ya","Ust. Contoh Pembina"),
-    mutContoh("p4",0,6,7,6,6,"Hadir","",15,"5","Sering","Sering","Ya","Ya","Ya","Tidak","Ya","Ustzh. Contoh Pembina"),
-    mutContoh("p4",1,6,6.5,5,5,"Hadir","",16,"4","Sering","Kadang-Kadang","Ya","Ya","Tidak","Ya","Ya","Ustzh. Contoh Pembina"),
-    mutContoh("p5",0,4,1.5,3,1,"Tidak Hadir","Dinas luar",10,"3","Kadang-Kadang","Kadang-Kadang","Tidak","Ya","Tidak","Ya","Tidak","Ust. Contoh Pembina"),
-    mutContoh("p5",1,5,2,4,2,"Hadir","",12,"4","Sering","Kadang-Kadang","Ya","Ya","Ya","Tidak","Ya","Ust. Contoh Pembina"),
-    mutContoh("p6",1,3,1,5,1,"Hadir","",8,"3","Tidak Pernah","Kadang-Kadang","Tidak","Tidak","Ya","Ya","Tidak",""),
-    mutContoh("p7",0,7,4.5,7,4,"Hadir","",22,"5","Sering","Sering","Ya","Ya","Ya","Ya","Ya","Ust. Contoh Pembina"),
-    mutContoh("p7",1,7,5,6,5,"Hadir","",24,"5","Sering","Sering","Ya","Ya","Ya","Ya","Ya","Ust. Contoh Pembina"),
-    mutContoh("p8",0,5,3,6,3,"Hadir","",13,"4","Sering","Kadang-Kadang","Ya","Ya","Tidak","Tidak","Ya","Ustzh. Contoh Pembina")
+    mutContoh("p1",0,26,3.5,5,3,"Hadir","",12,"Ya",2,"Ya","Ya","Ya","Sering","Ya","SOPINGI",""),
+    mutContoh("p1",1,28,4,6,4,"Hadir","",14,"Ya",1,"Ya","Tidak","Ya","Selalu","Tidak","SOPINGI",""),
+    mutContoh("p2",0,25,2.5,7,2,"Hadir","",12,"Ya",2,"Ya","Ya","Tidak","Selalu","Tidak","TINUK PRASETYORINI",""),
+    mutContoh("p2",1,26,3,7,3,"Tidak Hadir","Anak sakit",13,"Tidak",1,"Tidak","Ya","Ya","Sering","Tidak","TINUK PRASETYORINI",""),
+    mutContoh("p3",0,32,5,4,5,"Hadir","",14,"Ya",2,"Ya","Ya","Ya","Selalu","Ya","SUYITNO",""),
+    mutContoh("p4",0,29,7,6,6,"Hadir","",14,"Ya",2,"Ya","Ya","Tidak","Selalu","Ya","EVA SUPRIATININGSIH",""),
+    mutContoh("p4",1,28,6.5,5,5,"Hadir","",13,"Ya",1,"Ya","Tidak","Ya","Sering","Ya","EVA SUPRIATININGSIH",""),
+    mutContoh("p5",0,20,1.5,3,1,"Tidak Hadir","Dinas luar",10,"Tidak",0,"Ya","Tidak","Ya","Kadang","Tidak","BUDI BADRUL ZAMAN",""),
+    mutContoh("p5",1,22,2,4,2,"Hadir","",11,"Ya",1,"Ya","Ya","Tidak","Sering","Tidak","BUDI BADRUL ZAMAN",""),
+    mutContoh("p6",1,18,1,5,1,"Hadir","",9,"Tidak",0,"Tidak","Ya","Ya","Kadang","Tidak","SUJILAH",""),
+    mutContoh("p7",0,33,4.5,7,4,"Hadir","",14,"Ya",2,"Ya","Ya","Ya","Selalu","Ya","SOPINGI",""),
+    mutContoh("p7",1,34,5,6,5,"Hadir","",14,"Ya",2,"Ya","Ya","Ya","Selalu","Ya","SOPINGI",""),
+    mutContoh("p8",0,27,3,6,3,"Hadir","",12,"Ya",1,"Ya","Tidak","Tidak","Sering","Tidak","SUMIATI","")
   ];
   return {users:users, pegawai:pegawai, mutabaah:mutabaah};
 }
@@ -700,7 +706,7 @@ function renderProfil(){
   $("tombol-unggah-foto").textContent = p.foto ? "Ganti Foto" : "Unggah Foto";
   $("p-nama").value = p.nama; $("p-email").value = p.email;
   $("p-lembaga").value = p.lembaga; $("p-amanah").value = p.amanah;
-  $("p-ttl").value = p.ttl||""; $("p-mulai").value = p.mulai||""; $("p-status").value = p.status||"";
+  $("p-ttl").value = p.ttl||""; $("p-mulai").value = p.mulai||""; $("p-status").value = p.status||""; $("p-gender").value = p.gender||"";
   $("p-alamat").value = p.alamat; $("p-nohp").value = p.nohp;
   $("p-pendidikan").value = p.pendidikan;
   renderBerkas(p);
@@ -730,8 +736,20 @@ function segarkanOpsiPekan(){
   }).join("");
   $("m-pekan").value = terpilih;
 }
+function labelSholat5Waktu(gender){
+  if(gender === "Laki-laki") return "1. Sholat 5 waktu berjamaah di masjid berapa kali?";
+  if(gender === "Perempuan") return "1. Sholat 5 waktu tepat waktu berapa kali?";
+  return "1. Sholat 5 waktu berjamaah di masjid (laki-laki) atau sholat tepat waktu (perempuan) berapa kali?";
+}
+function aturNamaMurabbiLain(){
+  var lain = $("m-nama-murabbi").value === "Lainnya";
+  $("wrap-nama-murabbi-lain").classList.toggle("tersembunyi", !lain);
+  if(!lain) $("m-nama-murabbi-lain").value = "";
+}
 function isiFormMutabaah(){
   segarkanOpsiPekan();
+  var pSaya = pegawaiSaya();
+  $("label-m-subuh").textContent = labelSholat5Waktu(pSaya ? pSaya.gender : "");
   var pekan = $("m-pekan").value;
   var lap = laporanSaya(pekan);
   var status = $("m-status-pekan");
@@ -748,16 +766,17 @@ function isiFormMutabaah(){
   $("m-tahajud").value = lap ? lap.tahajud : 0;
   $("m-kajian").value = lap ? lap.kajian : "Hadir";
   $("m-alasan").value = lap ? (lap.alasan||"") : "";
-  $("m-berjamaah").value = lap ? lap.berjamaah : 0;
-  $("m-dzikir").value = lap ? lap.dzikir : "0";
-  $("m-kahfi").value = lap ? lap.kahfi : "Tidak Pernah";
-  $("m-puasa").value = lap ? lap.puasa : "Kadang-Kadang";
-  $("m-rawatib").value = lap ? lap.rawatib : "Tidak";
+  $("m-dzikir").value = lap ? lap.dzikir : 0;
+  $("m-kahfi").value = lap ? lap.kahfi : "Tidak";
+  $("m-puasa").value = lap ? lap.puasa : 0;
   $("m-infaq").value = lap ? lap.infaq : "Tidak";
   $("m-baca").value = lap ? lap.baca : "Tidak";
   $("m-olahraga").value = lap ? lap.olahraga : "Tidak";
-  $("m-mutarobbi").value = lap ? lap.mutarobbi : "Tidak";
-  $("m-nama-mutarobbi").value = lap ? (lap.namaMutarobbi||"") : "";
+  $("m-wudhu").value = lap ? lap.wudhu : "Tidak";
+  $("m-mengisi").value = lap ? lap.mengisi : "Tidak";
+  $("m-nama-murabbi").value = lap ? (lap.namaMurabbi||"") : "";
+  $("m-nama-murabbi-lain").value = lap ? (lap.namaMurabbiLain||"") : "";
+  aturNamaMurabbiLain();
   $("m-jujur").checked = false;
   sinkronPill();
   aturAlasan();
@@ -775,21 +794,22 @@ function htmlKartuMutabaah(m, denganEdit){
     '<span class="riwayat-pekan">' + esc(m.pekan) + '</span>' +
     (denganEdit ? '<button type="button" class="btn-edit" data-edit-pekan="' + esc(m.pekan) + '" aria-label="Edit laporan ' + esc(m.pekan) + '">Edit</button>' : '') +
     '</div>';
-  html += barisRincian("Subuh berjamaah", m.subuh + " kali");
+  var pPemilik = cariPegawai(m.pegawaiId);
+  var labelSholat = (pPemilik && pPemilik.gender === "Perempuan") ? "Sholat 5 waktu tepat waktu" : "Sholat 5 waktu berjamaah di masjid";
+  html += barisRincian(labelSholat, m.subuh + " kali");
   html += barisRincian("Tilawah", m.tilawah + " juz");
   html += barisRincian("Sholat dhuha", m.dhuha + " kali");
-  html += barisRincian("Sholat tahajud", m.tahajud + " kali");
-  html += barisRincian("Kajian pekanan", m.kajian + (m.alasan ? " (" + m.alasan + ")" : ""));
-  html += barisRincian("Jamaah selain subuh", m.berjamaah + " kali");
+  html += barisRincian("Sholat malam (tahajud)", m.tahajud + " kali");
+  html += barisRincian("Kajian (UPA) pekanan", m.kajian + (m.alasan ? " (" + m.alasan + ")" : ""));
   html += barisRincian("Dzikir pagi-petang", m.dzikir + " kali");
   html += barisRincian("Al-Kahfi hari Jumat", m.kahfi);
-  html += barisRincian("Puasa sunnah", m.puasa);
-  html += barisRincian("Sholat rawatib", m.rawatib);
+  html += barisRincian("Puasa sunnah", m.puasa + " kali");
   html += barisRincian("Infaq/shodaqoh", m.infaq);
   html += barisRincian("Baca buku / dengar kajian", m.baca);
   html += barisRincian("Olahraga", m.olahraga);
-  html += barisRincian("Mutabaah dengan mutarobbi/naqib", m.mutarobbi);
-  html += barisRincian("Nama mutarobbi/naqib", m.namaMutarobbi || "\u2014");
+  html += barisRincian("Menjaga wudhu di tempat kerja", m.wudhu);
+  html += barisRincian("Mengisi kajian / menjadi murabbi/yah", m.mengisi);
+  html += barisRincian("Nama murabbi/naqib", (m.namaMurabbi === "Lainnya" ? (m.namaMurabbiLain || "Lainnya") : (m.namaMurabbi || "\u2014")));
   html += '</div>';
   return html;
 }
@@ -887,7 +907,7 @@ function renderDetail(){
             : '<span class="inisial" style="width:72px;height:72px;font-size:25.92px;border:2px solid rgba(255,255,255,.7)">' + esc(inisial(p.nama && p.nama.trim() ? p.nama : p.email)) + '</span>') +
     '</span><div style="min-width:0"><div style="font-size:20px;line-height:28px;font-weight:800;color:#12312a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(p.nama && p.nama.trim() ? p.nama : p.email) + '</div>' +
     '<div style="font-size:14px;line-height:20px;color:#5b7268">' + esc(sub) + '</div></div></div>';
-  var field = [["Email",p.email],["Lembaga / unit",p.lembaga],["Amanah saat ini",p.amanah],
+  var field = [["Email",p.email],["Lembaga / unit",p.lembaga],["Amanah saat ini",p.amanah],["Jenis Kelamin",p.gender],
     ["Nomor HP / WA",p.nohp],["Alamat",p.alamat],["Tanggal lahir",formatTanggalID(p.ttl)],
     ["Pendidikan terakhir",p.pendidikan],["Tanggal mulai bekerja",formatTanggalID(p.mulai)],["Status pegawai",p.status]];
   html += '<div style="margin-top:16px">';
@@ -932,10 +952,11 @@ function renderRekap(){
     ["Sudah mengisi", sudah + " dari " + total + " pegawai"],
     ["Belum mengisi", belum + " pegawai"],
     ["Kehadiran kajian pekanan", persen + "% dari yang mengisi"],
-    ["Rata-rata subuh berjamaah", rataRata(lap,"subuh") + " kali"],
+    ["Rata-rata sholat 5 waktu", rataRata(lap,"subuh") + " kali"],
     ["Rata-rata tilawah", rataRata(lap,"tilawah") + " juz"],
     ["Rata-rata dhuha", rataRata(lap,"dhuha") + " kali"],
-    ["Rata-rata tahajud", rataRata(lap,"tahajud") + " kali"]
+    ["Rata-rata tahajud", rataRata(lap,"tahajud") + " kali"],
+    ["Rata-rata dzikir pagi-petang", rataRata(lap,"dzikir") + " kali"]
   ];
   var html = '<div class="grid-stat">';
   statistik.forEach(function(k){
@@ -954,7 +975,7 @@ function renderRekap(){
          : '<span class="lencana-isi lencana-belum">Belum Mengisi</span>') +
       '</div>';
     if(m){
-      html += '<div class="rekap-ringkasan">Subuh ' + esc(m.subuh) + '\u00d7 \u2022 Tilawah ' + esc(String(m.tilawah).replace(".",",")) + ' juz \u2022 Dhuha ' + esc(m.dhuha) + '\u00d7 \u2022 Tahajud ' + esc(m.tahajud) + '\u00d7 \u2022 Kajian: ' + esc(m.kajian) + '</div>';
+      html += '<div class="rekap-ringkasan">Sholat 5 waktu ' + esc(m.subuh) + '\u00d7 \u2022 Tilawah ' + esc(String(m.tilawah).replace(".",",")) + ' juz \u2022 Dhuha ' + esc(m.dhuha) + '\u00d7 \u2022 Tahajud ' + esc(m.tahajud) + '\u00d7 \u2022 Kajian: ' + esc(m.kajian) + '</div>';
     }
     html += '</div>';
   });
@@ -966,15 +987,15 @@ function selCSV(v){
 }
 function unduhCSV(){
   var pekan = $("a-pekan").value;
-  var kepala = ["Nama","Lembaga","Amanah","Status Mengisi","Subuh Berjamaah","Tilawah (juz)","Dhuha","Tahajud","Kajian Pekanan","Alasan Tidak Hadir","Jamaah Selain Subuh","Dzikir Pagi-Petang","Al-Kahfi","Puasa Sunnah","Rawatib","Infaq","Baca Buku/Dengar Kajian","Olahraga","Mutabaah Naqib","Nama Naqib"];
+  var kepala = ["Nama","Lembaga","Amanah","Status Mengisi","Sholat 5 Waktu","Tilawah (juz)","Dhuha","Tahajud","Kajian (UPA) Pekanan","Alasan Tidak Hadir","Dzikir Pagi-Petang","Al-Kahfi","Puasa Sunnah","Infaq","Baca Buku/Dengar Kajian","Olahraga","Menjaga Wudhu","Mengisi Kajian/Murabbi","Nama Murabbi"];
   var baris = [kepala.map(selCSV).join(",")];
   pegawaiSaja().forEach(function(p){
     var m = null;
     DB.mutabaah.forEach(function(x){ if(x.pegawaiId === p.id && x.pekan === pekan) m = x; });
     if(m){
-      baris.push([p.nama,p.lembaga,p.amanah,"Sudah Mengisi",m.subuh,m.tilawah,m.dhuha,m.tahajud,m.kajian,m.alasan||"",m.berjamaah,m.dzikir,m.kahfi,m.puasa,m.rawatib,m.infaq,m.baca,m.olahraga,m.mutarobbi,m.namaMutarobbi||""].map(selCSV).join(","));
+      baris.push([p.nama,p.lembaga,p.amanah,"Sudah Mengisi",m.subuh,m.tilawah,m.dhuha,m.tahajud,m.kajian,m.alasan||"",m.dzikir,m.kahfi,m.puasa,m.infaq,m.baca,m.olahraga,m.wudhu,m.mengisi,(m.namaMurabbi==="Lainnya" ? (m.namaMurabbiLain||"Lainnya") : (m.namaMurabbi||""))].map(selCSV).join(","));
     }else{
-      baris.push([p.nama,p.lembaga,p.amanah,"Belum Mengisi","","","","","","","","","","","","","","","",""].map(selCSV).join(","));
+      baris.push([p.nama,p.lembaga,p.amanah,"Belum Mengisi","","","","","","","","","","","","","","",""].map(selCSV).join(","));
     }
   });
   var blob = new Blob(["\ufeff" + baris.join("\r\n")], {type:"text/csv;charset=utf-8"});
@@ -1148,7 +1169,7 @@ $("form-buat-akun").addEventListener("submit", function(e){
   }
   var pw = passwordSementara();
   var idBaru = "p" + Date.now();
-  DB.pegawai.push({id:idBaru, nama:"", email:email, lembaga:"", amanah:"",
+  DB.pegawai.push({id:idBaru, nama:"", email:email, lembaga:"", amanah:"", gender:"",
     ttl:"", mulai:"", status:"", alamat:"", nohp:"", pendidikan:"", foto:"", berkas:berkasAwal([])});
   DB.users.push({email:email, password:pw, peran:"pegawai", pegawaiId:idBaru, wajibGanti:true});
   simpanDB();
@@ -1195,7 +1216,7 @@ $("form-profil").addEventListener("submit", function(e){
   var p = pegawaiSaya(); if(!p) return;
   var nama = $("p-nama").value.trim();
   if(!nama){ pesan("pesan-profil","Nama lengkap wajib diisi.",false); return; }
-  p.nama = nama; p.lembaga = $("p-lembaga").value; p.amanah = $("p-amanah").value.trim();
+  p.nama = nama; p.lembaga = $("p-lembaga").value; p.amanah = $("p-amanah").value.trim(); p.gender = $("p-gender").value;
   p.ttl = $("p-ttl").value; p.mulai = $("p-mulai").value; p.status = $("p-status").value;
   p.alamat = $("p-alamat").value.trim(); p.nohp = $("p-nohp").value.trim();
   p.pendidikan = $("p-pendidikan").value.trim();
@@ -1234,12 +1255,18 @@ $("profil-foto-input").addEventListener("change", function(e){
 $("form-mutabaah").addEventListener("submit", function(e){
   e.preventDefault();
   if(!sesi) return;
-  var subuh = angkaDalamRentang("m-subuh",0,7,"Sholat subuh berjamaah"); if(subuh===null) return;
+  var subuh = angkaDalamRentang("m-subuh",0,35,"Sholat 5 waktu"); if(subuh===null) return;
   var tilawah = angkaDalamRentang("m-tilawah",0,30,"Tilawah"); if(tilawah===null) return;
   var dhuha = angkaDalamRentang("m-dhuha",0,7,"Sholat dhuha"); if(dhuha===null) return;
-  var tahajud = angkaDalamRentang("m-tahajud",0,7,"Sholat tahajud"); if(tahajud===null) return;
-  var berjamaah = angkaDalamRentang("m-berjamaah",0,35,"Sholat berjamaah selain subuh"); if(berjamaah===null) return;
-  var dzikir = $("m-dzikir").value || "0";
+  var tahajud = angkaDalamRentang("m-tahajud",0,7,"Sholat malam (tahajud)"); if(tahajud===null) return;
+  var dzikir = angkaDalamRentang("m-dzikir",0,14,"Dzikir pagi dan petang"); if(dzikir===null) return;
+  var puasa = angkaDalamRentang("m-puasa",0,7,"Puasa sunnah"); if(puasa===null) return;
+  var namaMurabbi = $("m-nama-murabbi").value;
+  var namaMurabbiLain = $("m-nama-murabbi-lain").value.trim();
+  if(namaMurabbi === "Lainnya" && !namaMurabbiLain){
+    pesan("pesan-mutabaah","Isi nama murabbi/naqib lainnya.",false);
+    $("m-nama-murabbi-lain").focus(); return;
+  }
   var kajian = $("m-kajian").value;
   var alasan = $("m-alasan").value.trim();
   if(kajian === "Tidak Hadir" && !alasan){
@@ -1256,10 +1283,11 @@ $("form-mutabaah").addEventListener("submit", function(e){
     pegawaiId:sesi.pegawaiId, pekan:pekan,
     subuh:subuh, tilawah:tilawah, dhuha:dhuha, tahajud:tahajud,
     kajian:kajian, alasan:kajian==="Hadir" ? "" : alasan,
-    berjamaah:berjamaah, dzikir:dzikir,
-    kahfi:$("m-kahfi").value, puasa:$("m-puasa").value, rawatib:$("m-rawatib").value,
+    dzikir:dzikir,
+    kahfi:$("m-kahfi").value, puasa:puasa,
     infaq:$("m-infaq").value, baca:$("m-baca").value, olahraga:$("m-olahraga").value,
-    mutarobbi:$("m-mutarobbi").value, namaMutarobbi:$("m-nama-mutarobbi").value.trim(),
+    wudhu:$("m-wudhu").value, mengisi:$("m-mengisi").value,
+    namaMurabbi:namaMurabbi, namaMurabbiLain:namaMurabbiLain,
     jujur:true, diperbarui:new Date().toISOString()
   };
   var lama = laporanSaya(pekan);
@@ -1285,6 +1313,11 @@ isiPilihan("p-amanah", [""].concat(AMANAH), "");
 $("p-amanah").options[0].textContent = "\u2014 Pilih amanah \u2014";
 isiPilihan("p-status", [""].concat(STATUS_PEGAWAI), "");
 $("p-status").options[0].textContent = "\u2014 Pilih status \u2014";
+isiPilihan("p-gender", JENIS_KELAMIN, "");
+$("p-gender").options[0].textContent = "\u2014 Pilih \u2014";
+isiPilihan("m-nama-murabbi", NAMA_MURABBI, "");
+$("m-nama-murabbi").options[0].textContent = "\u2014 Pilih nama murabbi/naqib \u2014";
+$("m-nama-murabbi").addEventListener("change", aturNamaMurabbiLain);
 document.getElementById("tombol-unggah-foto").addEventListener("click",function(){ document.getElementById("profil-foto-input").click(); });
 document.getElementById("profil-ganti-pw").addEventListener("click",function(){ tampilGantiPassword(false); });
 document.getElementById("batal-ganti-pw").addEventListener("click",function(){ if(this.getAttribute("data-paksa")) keluar(); else tampil("view-profil"); });
