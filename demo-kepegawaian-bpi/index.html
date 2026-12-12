@@ -289,7 +289,7 @@
       </button>
       <button type="button" class="menu-item tersembunyi" id="menu-admin">
         <span class="ubin-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg></span>
-        <span><span class="judul">Admin &amp; Rekap</span><div class="ket" id="ket-admin">Detail seluruh pegawai dan rekap mutabaah per pekan</div></span>
+        <span><span class="judul" id="judul-admin">Admin &amp; Rekap</span><div class="ket" id="ket-admin">Detail seluruh pegawai dan rekap mutabaah per pekan</div></span>
         <span class="panah" aria-hidden="true">›</span>
       </button>
       <button type="button" class="btn btn-ganti tersembunyi" id="menu-ganti-pw">Ganti Password</button>
@@ -620,8 +620,8 @@
 
 <script>
 "use strict";
-var KUNCI = "yar_demo_v12";
-var KUNCI_SESI = "yar_demo_v12_sesi";
+var KUNCI = "yar_demo_v13";
+var KUNCI_SESI = "yar_demo_v13_sesi";
 var EMAIL_SEED = ["admin@demo.yar","pegawai@demo.yar","siti.maryam@demo.yar","m.rizki@demo.yar","fatimah.zahra@demo.yar","abdullah.hasan@demo.yar","nur.aisyah@demo.yar","yusuf.ibrahim@demo.yar","khadijah.nur@demo.yar"];
 var LEMBAGA = ["SDIT AR RAHMAH","SMPIT AR RAHMAH","PP AR RAHMAH","SMABA AR RAHMAH","Kesekretariatan Ar Rahmah","Kopmen BMT"];
 var AMANAH = ["Kepala Sekolah","Wakil Kepala Sekolah","Guru Kelas","Guru Mapel","Guru BTA","Guru Tahfidz","Guru Diniyah","Pengasuh","Musyrif","Musyrifah","Kepala Asrama","Staf Tata Usaha","Staf Kebersihan","Staf Keamanan","Staf Dapur","Staf Sarana Prasarana","Pegawai Yayasan","Lainnya"];
@@ -822,16 +822,17 @@ function renderMenu(){
   var lencana = $("menu-lencana-admin");
   lencana.classList.toggle("tersembunyi", peran === "pegawai");
   lencana.textContent = namaPeran(peran);
-  $("menu-profil").classList.toggle("tersembunyi", !(peran === "pegawai" || peran === "yayasan"));
-  $("menu-mutabaah").classList.toggle("tersembunyi", !(peran === "pegawai" || peran === "bpi"));
-  $("menu-admin").classList.toggle("tersembunyi", peran !== "super");
+  /* Admin juga pegawai: menu Profil Pegawai dan Mutabaah milik sendiri tampil untuk semua peran */
+  $("menu-profil").classList.remove("tersembunyi");
+  $("menu-mutabaah").classList.remove("tersembunyi");
+  $("menu-admin").classList.toggle("tersembunyi", peran === "pegawai");
   $("menu-ganti-pw").classList.toggle("tersembunyi", peran === "pegawai");
   $("menu-tanggal").textContent = tanggalHariIni();
-  if(peran === "yayasan"){ $("ket-profil").textContent = "Melihat/mengelola data dan berkas pegawai, menambah pegawai"; }
-  else { $("ket-profil").textContent = "Data pribadi dan unggahan berkas Anda"; }
-  if(peran === "bpi"){ $("ket-mutabaah").textContent = "Rekap dan detail mutabaah pegawai"; }
-  else { $("ket-mutabaah").textContent = "Laporan amal yaumiyah pekanan (Sabtu setelah Isya \u2013 Senin 09.00)"; }
-  if(peran === "super"){ $("ket-admin").textContent = "Detail seluruh pegawai, rekap mutabaah, dan kelola admin"; }
+  $("ket-profil").textContent = "Data pribadi dan unggahan berkas Anda";
+  $("ket-mutabaah").textContent = "Laporan amal yaumiyah pekanan (Sabtu setelah Isya \u2013 Senin 09.00)";
+  if(peran === "super"){ $("judul-admin").textContent = "Admin & Rekap"; $("ket-admin").textContent = "Detail seluruh pegawai, rekap mutabaah, dan kelola admin"; }
+  else if(peran === "yayasan"){ $("judul-admin").textContent = "Admin \u2014 Profil Pegawai"; $("ket-admin").textContent = "Melihat/mengelola data dan berkas pegawai, menambah pegawai"; }
+  else if(peran === "bpi"){ $("judul-admin").textContent = "Admin \u2014 Mutabaah"; $("ket-admin").textContent = "Rekap dan detail mutabaah pegawai"; }
 }
 function keMenu(pesanSukses){
   renderMenu(); tampil("view-menu");
@@ -1789,9 +1790,9 @@ document.addEventListener("click", function(e){
   }
 });
 
-$("menu-profil").addEventListener("click", function(){ if(sesi && sesi.peran === "yayasan"){ bukaAdmin("daftar"); return; } bersihPesan("pesan-profil"); renderProfil(); tampil("view-profil"); });
-$("menu-mutabaah").addEventListener("click", function(){ if(sesi && sesi.peran === "bpi"){ bukaAdmin("rekap"); return; } bersihPesan("pesan-mutabaah"); isiFormMutabaah(); tampil("view-mutabaah"); });
-$("menu-admin").addEventListener("click", function(){ bukaAdmin("daftar"); });
+$("menu-profil").addEventListener("click", function(){ bersihPesan("pesan-profil"); renderProfil(); tampil("view-profil"); });
+$("menu-mutabaah").addEventListener("click", function(){ bersihPesan("pesan-mutabaah"); isiFormMutabaah(); tampil("view-mutabaah"); });
+$("menu-admin").addEventListener("click", function(){ bukaAdmin(); });
 $("menu-ganti-pw").addEventListener("click", function(){ tampilGantiPassword(false); });
 $("m-pekan").addEventListener("change", function(){ bersihPesan("pesan-mutabaah"); $("ringkasan-terkirim").innerHTML = ""; isiFormMutabaah(); });
 $("a-cari").addEventListener("input", renderAdmin);
