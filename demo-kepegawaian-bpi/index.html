@@ -1315,12 +1315,14 @@ function batasi100(n){ return Math.min(100, Math.max(0, n)); }
    Mengisi kajian/menjadi murabbi: Ya=100, Tidak=0.
    Setiap butir dibatasi maks 100. Skor = (Primer + Sekunder) / 2. */
 function skorPekan(m){
-  var primer = batasi100((Number(m.subuh)||0)/35*100)
-    + batasi100((Number(m.tilawah)||0)/7*100)
-    + batasi100((Number(m.dhuha)||0)/4*100)
-    + batasi100((Number(m.tahajud)||0)/3*100)
-    + (m.kajian === "Hadir" ? 100 : (m.kajian === "Penugasan" ? 50 : 0));
-  primer = primer / 5;
+  var itemPrimer = {
+    sholat: batasi100((Number(m.subuh)||0)/35*100),
+    tilawah: batasi100((Number(m.tilawah)||0)/7*100),
+    dhuha: batasi100((Number(m.dhuha)||0)/4*100),
+    tahajud: batasi100((Number(m.tahajud)||0)/3*100),
+    kajian: (m.kajian === "Hadir" ? 100 : (m.kajian === "Penugasan" ? 50 : 0))
+  };
+  var primer = (itemPrimer.sholat + itemPrimer.tilawah + itemPrimer.dhuha + itemPrimer.tahajud + itemPrimer.kajian) / 5;
   var sekunder = batasi100((Number(m.dzikir)||0)/14*100)
     + (m.kahfi === "Ya" ? 100 : 0)
     + batasi100((Number(m.puasa)||0)/2*100)
@@ -1330,7 +1332,7 @@ function skorPekan(m){
     + (m.wudhu === "Selalu" ? 100 : (m.wudhu === "Sering" ? 75 : (m.wudhu === "Kadang" ? 50 : 0)))
     + (m.mengisi === "Ya" ? 100 : 0);
   sekunder = sekunder / 8;
-  return {primer:primer, sekunder:sekunder, total:(primer + sekunder) / 2};
+  return {primer:primer, sekunder:sekunder, total:(primer + sekunder) / 2, itemPrimer:itemPrimer};
 }
 function formatSkor(n){
   return (Math.round(n * 10) / 10).toString().replace(".", ",");
@@ -1348,6 +1350,7 @@ function periodeBulanan(){
 }
 function skorBulananPegawai(p, periode){
   var totalPrimer = 0, totalSekunder = 0, jumlah = 0;
+  var totalItem = {sholat:0, tilawah:0, dhuha:0, tahajud:0, kajian:0};
   DB.mutabaah.forEach(function(m){
     if(m.pegawaiId !== p.id) return;
     var b = bulanDariPekan(m.pekan);
@@ -1357,10 +1360,15 @@ function skorBulananPegawai(p, periode){
     if(nilai > periode.selesai.tahun * 12 + periode.selesai.bulan) return;
     var s = skorPekan(m);
     totalPrimer += s.primer; totalSekunder += s.sekunder; jumlah++;
+    totalItem.sholat += s.itemPrimer.sholat; totalItem.tilawah += s.itemPrimer.tilawah;
+    totalItem.dhuha += s.itemPrimer.dhuha; totalItem.tahajud += s.itemPrimer.tahajud;
+    totalItem.kajian += s.itemPrimer.kajian;
   });
   if(!jumlah) return null;
   var primer = totalPrimer / jumlah, sekunder = totalSekunder / jumlah;
-  return {primer:primer, sekunder:sekunder, total:(primer + sekunder) / 2, pekan:jumlah};
+  var itemPrimer = {sholat: totalItem.sholat / jumlah, tilawah: totalItem.tilawah / jumlah,
+    dhuha: totalItem.dhuha / jumlah, tahajud: totalItem.tahajud / jumlah, kajian: totalItem.kajian / jumlah};
+  return {primer:primer, sekunder:sekunder, total:(primer + sekunder) / 2, pekan:jumlah, itemPrimer:itemPrimer};
 }
 function bandingSkor(a, b){
   if(a.skor == null && b.skor == null) return (a.nama || "").localeCompare(b.nama || "");
@@ -1398,18 +1406,25 @@ function renderBulanan(){
     '<li>Sholat 5 waktu = jumlah \u00f7 35 \u00d7 100</li><li>Tilawah = juz \u00f7 7 \u00d7 100</li><li>Dhuha = jumlah \u00f7 4 \u00d7 100</li><li>Tahajud = jumlah \u00f7 3 \u00d7 100</li><li>Kajian (UPA): Hadir = 100, Penugasan = 50, Tidak Hadir = 0</li></ul></div>' +
     '<div class="rumus-kartu"><h4>Aktivitas Sekunder (8 butir)</h4><ul>' +
     '<li>Dzikir = jumlah \u00f7 14 \u00d7 100</li><li>Al-Kahfi: Ya = 100, Tidak = 0</li><li>Puasa sunnah = jumlah \u00f7 2 \u00d7 100</li><li>Infaq: Ya = 100, Tidak = 0</li><li>Baca buku: Ya = 100, Tidak = 0</li><li>Olahraga: Ya = 100, Tidak = 0</li><li>Menjaga wudhu: Selalu = 100, Sering = 75, Kadang = 50, Tidak = 0</li><li>Mengisi kajian/menjadi murabbi: Ya = 100, Tidak = 0</li></ul></div></div>' +
-    '<p style="margin:12px 0 0;font-weight:600">Skor = (skor rata-rata aktivitas primer + skor rata-rata aktivitas sekunder) \u00f7 2</p></div>';
+    '<p style="margin:12px 0 0;font-weight:600">Skor = (skor rata-rata aktivitas primer + skor rata-rata aktivitas sekunder) \u00f7 2</p>' +
+    '<p style="margin:8px 0 0;color:#5b7268">Kolom persentase per item aktivitas primer (Sholat 5 waktu, Tilawah, Dhuha, Tahajud, Kajian UPA) adalah rata-rata nilai butir itu selama periode yang dipilih, dengan rumus yang sama dan dibatasi maks 100%.</p></div>';
   var jumlahIsi = pegawaiSaja().filter(function(p){ return skorBulananPegawai(p, periode); }).length;
   html += '<p style="font-size:14px;line-height:20px;color:#5b7268;margin:12px 0 0">' + jumlahIsi + ' dari ' + pegawaiSaja().length + ' pegawai sudah mengisi pada periode ini.</p>';
   html += '<h3 class="judul-rekap">Rekap Bulanan \u2014 ' + esc(periode.label) + '</h3>';
   html += '<div class="tabel-gulung"><table class="tabel-rekap"><thead><tr>' +
     '<th>No</th><th>Nama</th><th>Lembaga</th><th>Amanah</th>' +
+    '<th>Sholat 5 waktu (%)</th><th>Tilawah (%)</th><th>Dhuha (%)</th><th>Tahajud (%)</th><th>Kajian (UPA) (%)</th>' +
     '<th>Skor rata-rata aktivitas primer</th><th>Skor rata-rata aktivitas sekunder</th><th>Skor</th>' +
     '</tr></thead><tbody>';
   urutanBulanan(periode).forEach(function(r, idx){
     var p = r.p, s = r.s;
     html += '<tr><td>' + (idx + 1) + '</td><td>' + esc(p.nama || p.email) +
       '<span class="sub-nama" style="display:block;font-size:12px;line-height:16px;color:#5b7268;font-weight:400">' + (s ? (s.pekan + ' pekan terisi') : 'Belum mengisi') + '</span></td><td>' + esc(p.lembaga || "\u2014") + '</td><td>' + esc(p.amanah || "\u2014") + '</td><td class="angka">' +
+      (s ? formatSkor(s.itemPrimer.sholat) + '%' : "\u2014") + '</td><td class="angka">' +
+      (s ? formatSkor(s.itemPrimer.tilawah) + '%' : "\u2014") + '</td><td class="angka">' +
+      (s ? formatSkor(s.itemPrimer.dhuha) + '%' : "\u2014") + '</td><td class="angka">' +
+      (s ? formatSkor(s.itemPrimer.tahajud) + '%' : "\u2014") + '</td><td class="angka">' +
+      (s ? formatSkor(s.itemPrimer.kajian) + '%' : "\u2014") + '</td><td class="angka">' +
       (s ? formatSkor(s.primer) : "\u2014") + '</td><td class="angka">' +
       (s ? formatSkor(s.sekunder) : "\u2014") + '</td><td class="skor">' +
       (s ? formatSkor(s.total) : "\u2014") + '</td></tr>';
@@ -1421,11 +1436,16 @@ function renderBulanan(){
 function unduhCSVBulanan(){
   var periode = periodeBulanan();
   if(!periode) return;
-  var kepala = ["No","Nama","Lembaga","Amanah","Skor Rata-rata Aktivitas Primer","Skor Rata-rata Aktivitas Sekunder","Skor"];
+  var kepala = ["No","Nama","Lembaga","Amanah","Sholat 5 Waktu (%)","Tilawah (%)","Dhuha (%)","Tahajud (%)","Kajian (UPA) (%)","Skor Rata-rata Aktivitas Primer","Skor Rata-rata Aktivitas Sekunder","Skor"];
   var baris = [kepala.map(selCSV).join(";")];
   urutanBulanan(periode).forEach(function(r, idx){
     var p = r.p, s = r.s;
     baris.push([idx + 1, p.nama, p.lembaga, p.amanah,
+      s ? formatSkor(s.itemPrimer.sholat) : "\u2014",
+      s ? formatSkor(s.itemPrimer.tilawah) : "\u2014",
+      s ? formatSkor(s.itemPrimer.dhuha) : "\u2014",
+      s ? formatSkor(s.itemPrimer.tahajud) : "\u2014",
+      s ? formatSkor(s.itemPrimer.kajian) : "\u2014",
       s ? formatSkor(s.primer) : "\u2014",
       s ? formatSkor(s.sekunder) : "\u2014",
       s ? formatSkor(s.total) : "\u2014"].map(selCSV).join(";"));
