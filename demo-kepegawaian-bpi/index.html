@@ -493,7 +493,7 @@
   </div>
   <div class="isi">
     <div class="kartu" style="margin-top:0">
-      <p style="font-size:14px;line-height:20px;color:#5b7268;margin:0">Unggah berkas CSV sesuai template (pemisah titik koma). Baris yang bermasalah tidak ikut diimpor dan ditampilkan alasannya di pratinjau. Pegawai yang diimpor dibuatkan akun dengan password sementara (dikirim ke email pegawai); pegawai wajib menggantinya saat pertama masuk, lalu melengkapi Profil Pegawai yang belum terisi.</p>
+      <p style="font-size:14px;line-height:20px;color:#5b7268;margin:0">Unggah berkas CSV sesuai template (pemisah titik koma). Kolomnya sama dengan isian Tambah Pegawai: Nama lengkap, Email aktif, Lembaga, Amanah, Jenis kelamin, Status pegawai — isian lain dilengkapi pegawai sendiri di Profil Pegawai. Baris yang bermasalah tidak ikut diimpor dan ditampilkan alasannya di pratinjau. Pegawai yang diimpor dibuatkan akun dengan password sementara (dikirim ke email pegawai); pegawai wajib menggantinya saat pertama masuk, lalu melengkapi Profil Pegawai yang belum terisi.</p>
       <div id="pesan-impor" class="pesan" role="alert"></div>
       <label for="impor-file">Berkas CSV</label>
       <input id="impor-file" type="file" accept=".csv,text/csv">
@@ -620,8 +620,8 @@
 
 <script>
 "use strict";
-var KUNCI = "yar_demo_v13";
-var KUNCI_SESI = "yar_demo_v13_sesi";
+var KUNCI = "yar_demo_v14";
+var KUNCI_SESI = "yar_demo_v14_sesi";
 var EMAIL_SEED = ["admin@demo.yar","pegawai@demo.yar","siti.maryam@demo.yar","m.rizki@demo.yar","fatimah.zahra@demo.yar","abdullah.hasan@demo.yar","nur.aisyah@demo.yar","yusuf.ibrahim@demo.yar","khadijah.nur@demo.yar"];
 var LEMBAGA = ["SDIT AR RAHMAH","SMPIT AR RAHMAH","PP AR RAHMAH","SMABA AR RAHMAH","Kesekretariatan Ar Rahmah","Kopmen BMT"];
 var AMANAH = ["Kepala Sekolah","Wakil Kepala Sekolah","Guru Kelas","Guru Mapel","Guru BTA","Guru Tahfidz","Guru Diniyah","Pengasuh","Musyrif","Musyrifah","Kepala Asrama","Staf Tata Usaha","Staf Kebersihan","Staf Keamanan","Staf Dapur","Staf Sarana Prasarana","Pegawai Yayasan","Lainnya"];
@@ -1466,8 +1466,8 @@ function selCSV(v){
   return '"' + s.replace(/"/g, '""') + '"';
 }
 /* ---------- Impor / Ekspor Pegawai (CSV) ---------- */
-var KOLOM_PEGAWAI_CSV = ["Nama lengkap","Email aktif","Lembaga","Amanah","Jenis kelamin","Status pegawai","Nomor HP/WA","Alamat","Tanggal lahir (YYYY-MM-DD)","Pendidikan terakhir","Tanggal mulai bekerja (YYYY-MM-DD)"];
-var CONTOH_PEGAWAI_CSV = ["Contoh Pegawai","contoh@demo.yar","SDIT AR RAHMAH","Guru Kelas","Laki-laki","Pegawai Tetap","0812-3456-7890","Jl. Contoh No. 10, Pacitan","1992-03-14","S1 Pendidikan Guru Sekolah Dasar","2021-07-12"];
+var KOLOM_PEGAWAI_CSV = ["Nama lengkap","Email aktif","Lembaga","Amanah","Jenis kelamin","Status pegawai"];
+var CONTOH_PEGAWAI_CSV = ["Contoh Pegawai","contoh@demo.yar","SDIT AR RAHMAH","Guru Kelas","Laki-laki","Pegawai Tetap"];
 var imporSiap = [];
 function bolehKelolaPegawai(){
   return sesi && (sesi.peran === "super" || sesi.peran === "yayasan");
@@ -1481,7 +1481,7 @@ function unduhBerkasCSV(namaFile, teks){
   setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
 }
 function barisPegawaiCSV(p){
-  return [p.nama, p.email, p.lembaga, p.amanah, p.gender, p.status, p.nohp, p.alamat, p.ttl, p.pendidikan, p.mulai];
+  return [p.nama, p.email, p.lembaga, p.amanah, p.gender, p.status];
 }
 function unduhTemplatePegawai(){
   if(!bolehKelolaPegawai()) return;
@@ -1513,12 +1513,6 @@ function parseCSV(teks){
   if(cur.length > 1 || cur[0] !== "") baris.push(cur);
   return baris.filter(function(r){ return r.some(function(v){ return String(v).trim() !== ""; }); });
 }
-function tanggalValid(t){
-  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t);
-  if(!m) return false;
-  var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
-  return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3];
-}
 function cocokDaftar(v, daftar){
   var cari = String(v || "").trim().toLowerCase();
   var ketemu = null;
@@ -1542,7 +1536,7 @@ function validasiImpor(teks){
   var valid = [], bermasalah = [];
   for(var i = mulai; i < baris.length; i++){
     var r = baris[i].slice();
-    while(r.length < 11) r.push("");
+    while(r.length < 6) r.push("");
     var nama = String(r[0] || "").trim();
     var email = String(r[1] || "").trim().toLowerCase();
     var alasan = [];
@@ -1565,16 +1559,11 @@ function validasiImpor(teks){
     var status = cocokDaftar(r[5], STATUS_PEGAWAI);
     if(!String(r[5] || "").trim()) alasan.push("Status pegawai kosong");
     else if(!status) alasan.push("Status pegawai tidak dikenal: " + String(r[5]).trim());
-    var ttl = String(r[8] || "").trim();
-    if(ttl && !tanggalValid(ttl)) alasan.push("Tanggal lahir tidak valid (pakai YYYY-MM-DD): " + ttl);
-    var mulaiKerja = String(r[10] || "").trim();
-    if(mulaiKerja && !tanggalValid(mulaiKerja)) alasan.push("Tanggal mulai bekerja tidak valid (pakai YYYY-MM-DD): " + mulaiKerja);
     if(alasan.length){
       bermasalah.push({baris: i + 1, ringkas: (nama || "(tanpa nama)") + (email ? " — " + email : ""), alasan: alasan});
     } else {
       valid.push({nama: nama, email: email, lembaga: lembaga, amanah: amanah, gender: gender,
-        status: status, nohp: String(r[6] || "").trim(), alamat: String(r[7] || "").trim(),
-        ttl: ttl, pendidikan: String(r[9] || "").trim(), mulai: mulaiKerja});
+        status: status});
     }
   }
   return {valid: valid, bermasalah: bermasalah};
@@ -1622,8 +1611,8 @@ function jalankanImpor(){
   imporSiap.forEach(function(v, idx){
     var idBaru = "p" + dasar + "-" + idx;
     DB.pegawai.push({id: idBaru, nama: v.nama, email: v.email, lembaga: v.lembaga, amanah: v.amanah,
-      gender: v.gender, ttl: v.ttl, mulai: v.mulai, status: v.status, alamat: v.alamat, nohp: v.nohp,
-      pendidikan: v.pendidikan, foto: "", rekening: {bank: "", no: "", nama: ""}, berkas: berkasAwal([])});
+      gender: v.gender, ttl: "", mulai: "", status: v.status, alamat: "", nohp: "",
+      pendidikan: "", foto: "", rekening: {bank: "", no: "", nama: ""}, berkas: berkasAwal([])});
     var pw = passwordSementara();
     DB.users.push({email: v.email, password: pw, peran: "pegawai", pegawaiId: idBaru, wajibGanti: true});
     dibuat.push({email: v.email, pw: pw});
