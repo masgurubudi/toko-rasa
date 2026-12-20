@@ -204,7 +204,8 @@
         </div>
         <button type="submit" class="btn">Masuk</button>
       </form>
-      <p style="font-size:14px;line-height:20px;color:#5b7268;margin:16px 0 0">Akun pegawai didaftarkan oleh admin yayasan. Bila email Anda belum terdaftar di sistem atau Anda lupa password, hubungi admin yayasan.</p>
+      <div style="text-align:center"><button type="button" id="tautan-lupa-password" style="background:none;border:none;width:100%;padding:10px 8px 2px;font-size:14px;line-height:20px;font-weight:700;color:#0f766e;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit">Lupa Password?</button></div>
+      <p style="font-size:14px;line-height:20px;color:#5b7268;margin:12px 0 0">Akun pegawai didaftarkan oleh admin yayasan. Bila lupa password, atur ulang sendiri lewat tautan Lupa Password? di atas. Hubungi admin yayasan hanya bila email Anda belum terdaftar atau ada masalah lain.</p>
     </div>
     <section class="akun-demo" aria-label="Akun demo">
       <div class="judul-akun">Akun demo siap pakai</div>
@@ -223,7 +224,7 @@
     </section>
     <footer class="kaki">
       <div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div>
-      <div class="versi">Versi 1.0</div>
+      <div class="versi">Versi 1.1</div>
     </footer>
   </div>
 </section>
@@ -255,7 +256,46 @@
       <div style="text-align:center"><button type="button" id="batal-ganti-pw" style="background:none;border:none;width:100%;padding:8px;font-size:14px;line-height:20px;font-weight:700;color:#b91c1c;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit">Keluar</button></div>
     </div>
   </div>
-    <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.0</div></footer>
+    <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.1</div></footer>
+</section>
+
+<!-- ================= LUPA PASSWORD ================= -->
+<section id="view-lupa-password" class="tersembunyi">
+  <header class="kepala-hijau">
+    <span class="demo-label">Versi Demo — data contoh</span>
+    <h1 class="judul-login">Lupa Password</h1>
+    <p class="subjudul-login">Sistem Kepegawaian &amp; BPI</p>
+    <p class="penjelasan-login">Masukkan email yang terdaftar di sistem. Kami kirim tautan untuk membuat password baru ke email tersebut.</p>
+  </header>
+  <div class="isi">
+    <div class="kartu">
+      <div id="pesan-lupa-password" class="pesan" role="alert"></div>
+      <form id="form-lupa-password">
+        <label for="lupa-email">Email terdaftar</label>
+        <input id="lupa-email" type="email" autocomplete="email" placeholder="nama@email.com">
+        <button type="submit" class="btn">Kirim Tautan Atur Ulang</button>
+      </form>
+      <div id="simulasi-lupa-password"></div>
+      <div style="text-align:center"><button type="button" data-ke="view-login" style="background:none;border:none;width:100%;padding:10px 8px 2px;font-size:14px;line-height:20px;font-weight:700;color:#0f766e;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit">Kembali Masuk</button></div>
+    </div>
+    <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.1</div></footer>
+  </div>
+</section>
+
+<!-- ================= ATUR ULANG PASSWORD ================= -->
+<section id="view-atur-ulang" class="tersembunyi">
+  <header class="kepala-hijau">
+    <span class="demo-label">Versi Demo — data contoh</span>
+    <h1 class="judul-login">Buat Password Baru</h1>
+    <p class="subjudul-login">Sistem Kepegawaian &amp; BPI</p>
+  </header>
+  <div class="isi">
+    <div class="kartu">
+      <div id="pesan-atur-ulang" class="pesan" role="alert"></div>
+      <div id="isi-atur-ulang"></div>
+    </div>
+    <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.1</div></footer>
+  </div>
 </section>
 
 <!-- ================= MENU UTAMA ================= -->
@@ -298,7 +338,7 @@
     </div>
     <footer class="kaki">
       <div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div>
-      <div class="versi">Versi 1.0</div>
+      <div class="versi">Versi 1.1</div>
     </footer>
   </div>
 </section>
@@ -363,7 +403,7 @@
     </div>
     <button type="button" class="btn btn-keluar" style="color:#065f46" id="profil-ganti-pw">Ganti Password</button>
   </div>
-    <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.0</div></footer>
+    <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.1</div></footer>
 </section>
 
 <!-- ================= MUTABAAH ================= -->
@@ -451,7 +491,7 @@
       <div id="riwayat-mutabaah" style="margin-top:12px"></div>
     </div>
   </div>
-    <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.0</div></footer>
+    <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.1</div></footer>
 </section>
 
 <!-- ================= TAMBAH PEGAWAI (ADMIN) ================= -->
@@ -482,7 +522,7 @@
       <div id="simulasi-tambah-pegawai"></div>
     </div>
   </div>
-    <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.0</div></footer>
+    <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.1</div></footer>
 </section>
 
 <!-- ================= IMPOR PEGAWAI ================= -->
@@ -503,7 +543,7 @@
       <div id="simulasi-impor-pegawai"></div>
     </div>
   </div>
-  <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.0</div></footer>
+  <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.1</div></footer>
 </section>
 
 <!-- ================= TAMBAH ADMIN ================= -->
@@ -547,7 +587,7 @@
       <div id="simulasi-tambah-admin"></div>
     </div>
   </div>
-  <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.0</div></footer>
+  <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.1</div></footer>
 </section>
 
 <!-- ================= ADMIN ================= -->
@@ -613,18 +653,18 @@
         <div id="daftar-admin"></div>
       </div>
   </div>
-    <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.0</div></footer>
+    <footer class="kaki"><div class="desain">Design by <a href="https://rasa.web.id">rasa.web.id</a></div><div class="versi">Versi 1.1</div></footer>
 </section>
 
 </div>
 
 <script>
 "use strict";
-var KUNCI = "yar_demo_v14";
-var KUNCI_SESI = "yar_demo_v14_sesi";
+var KUNCI = "yar_demo_v15";
+var KUNCI_SESI = "yar_demo_v15_sesi";
 var EMAIL_SEED = ["admin@demo.yar","pegawai@demo.yar","siti.maryam@demo.yar","m.rizki@demo.yar","fatimah.zahra@demo.yar","abdullah.hasan@demo.yar","nur.aisyah@demo.yar","yusuf.ibrahim@demo.yar","khadijah.nur@demo.yar"];
-var LEMBAGA = ["SDIT AR RAHMAH","SMPIT AR RAHMAH","PP AR RAHMAH","SMABA AR RAHMAH","Kesekretariatan Ar Rahmah","Kopmen BMT"];
-var AMANAH = ["Kepala Sekolah","Wakil Kepala Sekolah","Guru Kelas","Guru Mapel","Guru BTA","Guru Tahfidz","Guru Diniyah","Pengasuh","Musyrif","Musyrifah","Kepala Asrama","Staf Tata Usaha","Staf Kebersihan","Staf Keamanan","Staf Dapur","Staf Sarana Prasarana","Pegawai Yayasan","Lainnya"];
+var LEMBAGA = ["SDIT AR RAHMAH","SMPIT AR RAHMAH","PP AR RAHMAH","SMABA AR RAHMAH","Yayasan Ar Rahmah","Kesekretariatan Ar Rahmah","Kopmen BMT"];
+var AMANAH = ["Kepala Unit","Wakil Kepala Unit","Guru Kelas","Guru Mapel","Guru BTA","Guru Tahfidz","Guru Diniyah","Pengasuh","Musrif/ah","Kepala Asrama","Staf Tata Usaha","Staf Kebersihan","Staf Keamanan","Staf Dapur","Staf Sarana Prasarana","Pengurus Yayasan","Pegawai Yayasan","Lainnya"];
 var STATUS_PEGAWAI = ["Pegawai Tetap","Pegawai Kontrak","Pegawai Honorer","Pegawai Khusus","Magang","Lainnya"];
 var JENIS_KELAMIN = ["","Laki-laki","Perempuan"];
 var NAMA_MURABBI = ["","TINUK PRASETYORINI","SUJILAH","EVA SUPRIATININGSIH","SUMIATI","ERLIN SULANDARI","WASTINI","LILIK NUR HAMIDAH","NUR HIDAYATI","ANA WAHYUNINGTYASTUTI","RUSMIYATI","NANING DWI LESTARI","SUYITNO","SOPINGI","BAMBANG ASMOROSANTO","DITA SUKMA PERDANA","SUGENG RIONO","NUR HIDAYAT","SUGENG ARIANTO","SLAMET SEFTEDI","BUDI BADRUL ZAMAN","SUBIYANTO MUNIR","MUKHLAS SOFAN HAJI","Lainnya"];
@@ -721,11 +761,11 @@ function dataAwal(){
   var pegawai = [
     {id:"p1", nama:"Ahmad Fauzi, S.Pd.", email:"pegawai@demo.yar", lembaga:"SMPIT AR RAHMAH", amanah:"Guru Mapel", gender:"Laki-laki", ttl:"1990-05-17", mulai:"2018-07-16", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 1, Pacitan", nohp:"0812-3456-7801", pendidikan:"S1 Pendidikan Matematika", foto:"", berkas:berkasAwal(["ktp","kk","sk","sertifikat"])},
     {id:"p2", nama:"Siti Maryam, S.Pd.I.", email:"siti.maryam@demo.yar", lembaga:"SDIT AR RAHMAH", amanah:"Guru Kelas", gender:"Perempuan", ttl:"1993-09-03", mulai:"2019-07-15", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 2, Pacitan", nohp:"0812-3456-7802", pendidikan:"S1 PGMI", foto:"", berkas:berkasAwal(["ktp","kk","sk"])},
-    {id:"p3", nama:"Muhammad Rizki, S.Pd.", email:"m.rizki@demo.yar", lembaga:"PP AR RAHMAH", amanah:"Musyrif", gender:"", ttl:"1996-01-25", mulai:"2021-07-12", status:"Pegawai Kontrak", alamat:"Asrama Pondok, Pacitan", nohp:"0812-3456-7803", pendidikan:"S1 Pendidikan Agama Islam", foto:"", berkas:berkasAwal(["ktp","kk"])},
+    {id:"p3", nama:"Muhammad Rizki, S.Pd.", email:"m.rizki@demo.yar", lembaga:"PP AR RAHMAH", amanah:"Musrif/ah", gender:"", ttl:"1996-01-25", mulai:"2021-07-12", status:"Pegawai Kontrak", alamat:"Asrama Pondok, Pacitan", nohp:"0812-3456-7803", pendidikan:"S1 Pendidikan Agama Islam", foto:"", berkas:berkasAwal(["ktp","kk"])},
     {id:"p4", nama:"Fatimah Zahra, S.Pd.", email:"fatimah.zahra@demo.yar", lembaga:"SMABA AR RAHMAH", amanah:"Guru Tahfidz", gender:"", ttl:"1995-11-30", mulai:"2020-07-13", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 4, Pacitan", nohp:"0812-3456-7804", pendidikan:"S1 Ilmu Al-Qur'an dan Tafsir", foto:"", berkas:berkasAwal(["ktp","kk","sk","sertifikat"])},
     {id:"p5", nama:"Abdullah Hasan", email:"abdullah.hasan@demo.yar", lembaga:"Kopmen BMT", amanah:"Pegawai Yayasan", gender:"", ttl:"1988-07-19", mulai:"2016-01-04", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 5, Pacitan", nohp:"0812-3456-7805", pendidikan:"S1 Ekonomi Syariah", foto:"", berkas:berkasAwal(["ktp","kk","sk"])},
     {id:"p6", nama:"Nur Aisyah, A.Md.", email:"nur.aisyah@demo.yar", lembaga:"Kesekretariatan Ar Rahmah", amanah:"Staf Tata Usaha", gender:"", ttl:"1998-04-08", mulai:"2022-08-01", status:"Pegawai Kontrak", alamat:"Jl. Contoh No. 6, Pacitan", nohp:"0812-3456-7806", pendidikan:"D3 Administrasi", foto:"", berkas:berkasAwal(["ktp","kk"])},
-    {id:"p7", nama:"Yusuf Ibrahim, M.Pd.", email:"yusuf.ibrahim@demo.yar", lembaga:"SMPIT AR RAHMAH", amanah:"Wakil Kepala Sekolah", gender:"", ttl:"1986-12-21", mulai:"2014-07-14", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 7, Pacitan", nohp:"0812-3456-7807", pendidikan:"S2 Manajemen Pendidikan", foto:"", berkas:berkasAwal(["ktp","kk","sk","sertifikat"])},
+    {id:"p7", nama:"Yusuf Ibrahim, M.Pd.", email:"yusuf.ibrahim@demo.yar", lembaga:"SMPIT AR RAHMAH", amanah:"Wakil Kepala Unit", gender:"", ttl:"1986-12-21", mulai:"2014-07-14", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 7, Pacitan", nohp:"0812-3456-7807", pendidikan:"S2 Manajemen Pendidikan", foto:"", berkas:berkasAwal(["ktp","kk","sk","sertifikat"])},
     {id:"p8", nama:"Khadijah Nur, S.Pd.", email:"khadijah.nur@demo.yar", lembaga:"SDIT AR RAHMAH", amanah:"Guru BTA", gender:"", ttl:"1994-02-14", mulai:"2019-01-07", status:"Pegawai Tetap", alamat:"Jl. Contoh No. 8, Pacitan", nohp:"0812-3456-7808", pendidikan:"S1 Pendidikan Bahasa Arab", foto:"", berkas:berkasAwal(["ktp","kk"])},
     {id:"p9", nama:"Admin Yayasan (Contoh)", email:"admin@demo.yar", lembaga:"Kopmen BMT", amanah:"Pegawai Yayasan", gender:"", ttl:"1985-03-12", mulai:"2015-07-01", status:"Pegawai Tetap", alamat:"Pacitan, Jawa Timur", nohp:"0812-0000-0001", pendidikan:"S1", foto:"", berkas:berkasAwal([])}
   ];
@@ -748,7 +788,7 @@ function dataAwal(){
     mutContoh("p7",1,34,5,6,5,"Hadir","",14,"Ya",2,"Ya","Ya","Ya","Selalu","Ya","SOPINGI",""),
     mutContoh("p8",0,27,3,6,3,"Hadir","",12,"Ya",1,"Ya","Tidak","Tidak","Sering","Tidak","SUMIATI","")
   ];
-  return {users:users, pegawai:pegawai, mutabaah:mutabaah};
+  return {users:users, pegawai:pegawai, mutabaah:mutabaah, resetTokens:[]};
 }
 
 var DB = null;
@@ -760,7 +800,7 @@ function simpanDB(){ try{ localStorage.setItem(KUNCI, JSON.stringify(DB)); }catc
 function muatDB(){
   try{
     var mentah = localStorage.getItem(KUNCI);
-    if(mentah){ DB = JSON.parse(mentah); if(DB && DB.users && DB.pegawai && DB.mutabaah) return; }
+    if(mentah){ DB = JSON.parse(mentah); if(DB && DB.users && DB.pegawai && DB.mutabaah){ if(!DB.resetTokens) DB.resetTokens=[]; return; } }
   }catch(e){}
   DB = dataAwal(); simpanDB();
 }
@@ -790,7 +830,7 @@ function kotakSimulasiEmail(email, pw){
 }
 
 /* ---------- Navigasi ---------- */
-var SEMUA_VIEW = ["view-login","view-ganti-password","view-menu","view-profil","view-mutabaah","view-admin","view-tambah-pegawai","view-tambah-admin","view-impor-pegawai"];
+var SEMUA_VIEW = ["view-login","view-lupa-password","view-atur-ulang","view-ganti-password","view-menu","view-profil","view-mutabaah","view-admin","view-tambah-pegawai","view-tambah-admin","view-impor-pegawai"];
 function tampil(id){
   SEMUA_VIEW.forEach(function(v){ $(v).classList.toggle("tersembunyi", v !== id); });
   window.scrollTo(0,0);
@@ -1676,6 +1716,52 @@ function tampilGantiPassword(paksa){
   tampil("view-ganti-password");
 }
 
+
+/* ---------- Lupa password (atur ulang mandiri) ---------- */
+var tokenAturUlangAktif = "";
+function buatTokenReset(){
+  var t = "";
+  for(var i=0;i<32;i++) t += "0123456789abcdef".charAt(Math.floor(Math.random()*16));
+  return t;
+}
+function bukaAturUlang(token){
+  tokenAturUlangAktif = token;
+  bersihPesan("pesan-atur-ulang");
+  var rec = null;
+  (DB.resetTokens||[]).forEach(function(r){ if(r.token === token) rec = r; });
+  var user = rec ? cariUser(rec.email) : null;
+  var sah = rec && !rec.dipakai && rec.kedaluwarsa >= Date.now() && user && user.aktif !== false;
+  if(!sah){
+    $("isi-atur-ulang").innerHTML =
+      '<div class="pesan gagal" style="display:block">Tautan atur ulang ini sudah kedaluwarsa, sudah dipakai, atau tidak sah.</div>' +
+      '<p style="font-size:14px;line-height:20px;color:#5b7268;margin:0">Minta tautan baru lewat halaman Lupa Password.</p>' +
+      '<button type="button" class="btn" data-ke="view-lupa-password" style="margin-top:16px">Minta Tautan Baru</button>';
+  } else {
+    $("isi-atur-ulang").innerHTML =
+      '<p style="font-size:14px;line-height:20px;color:#5b7268;margin:0 0 16px">Buat password baru untuk ' + esc(rec.email) + '. Setelah disimpan, password lama tidak berlaku lagi.</p>' +
+      '<form id="form-atur-ulang">' +
+      '<label for="reset-baru">Password baru (minimal 6 karakter)</label>' +
+      '<div class="pw-wrap"><input id="reset-baru" type="password" autocomplete="new-password">' +
+      '<button type="button" class="eye-btn" data-eye="reset-baru" aria-label="Tampilkan password" title="Tampilkan password"></button></div>' +
+      '<label for="reset-ulangi">Ulangi password baru</label>' +
+      '<div class="pw-wrap"><input id="reset-ulangi" type="password" autocomplete="new-password">' +
+      '<button type="button" class="eye-btn" data-eye="reset-ulangi" aria-label="Tampilkan password" title="Tampilkan password"></button></div>' +
+      '<button type="submit" class="btn">Simpan Password Baru</button></form>';
+    siapkanMata();
+    $("form-atur-ulang").addEventListener("submit", function(e){
+      e.preventDefault();
+      var baru = $("reset-baru").value;
+      if(baru.length < 6){ pesan("pesan-atur-ulang","Password baru minimal 6 karakter.",false); return; }
+      if(baru !== $("reset-ulangi").value){ pesan("pesan-atur-ulang","Ulangi password baru tidak sama.",false); return; }
+      user.password = baru; user.wajibGanti = false; rec.dipakai = true; simpanDB();
+      $("login-email").value = rec.email; $("login-password").value = "";
+      tampil("view-login");
+      pesan("pesan-login","Password berhasil diganti. Silakan masuk dengan password baru Anda.",true);
+    });
+  }
+  tampil("view-atur-ulang");
+}
+
 /* ---------- Kejadian ---------- */
 document.addEventListener("click", function(e){
   var t = e.target;
@@ -1715,6 +1801,8 @@ document.addEventListener("click", function(e){
     if(keLogin.getAttribute("data-email-login")) $("login-email").value = keLogin.getAttribute("data-email-login");
     $("login-password").value = ""; tampil("view-login"); return;
   }
+  var tautanReset = t.closest ? t.closest("[data-token-reset]") : null;
+  if(tautanReset){ bukaAturUlang(tautanReset.getAttribute("data-token-reset")); return; }
   var simpanPeran = t.closest ? t.closest("[data-simpan-peran]") : null;
   if(simpanPeran){
     var emSp = simpanPeran.getAttribute("data-simpan-peran");
@@ -1824,7 +1912,7 @@ $("form-login").addEventListener("submit", function(e){
     return;
   }
   if(user.password !== pw){
-    pesan("pesan-login", "Email atau password tidak sesuai. Periksa kembali.", false);
+    pesan("pesan-login", "Password salah. Periksa kembali, atau gunakan tautan Lupa Password? di bawah tombol Masuk.", false);
     return;
   }
   sesi = {email:user.email, peran:user.peran, pegawaiId:user.pegawaiId};
@@ -1832,6 +1920,36 @@ $("form-login").addEventListener("submit", function(e){
   bersihPesan("pesan-login");
   if(user.wajibGanti){ tampilGantiPassword(true); }
   else{ keMenu(); }
+});
+
+
+$("tautan-lupa-password").addEventListener("click", function(){
+  bersihPesan("pesan-lupa-password"); $("simulasi-lupa-password").innerHTML = "";
+  $("lupa-email").value = $("login-email").value.trim();
+  tampil("view-lupa-password");
+});
+$("form-lupa-password").addEventListener("submit", function(e){
+  e.preventDefault();
+  var email = $("lupa-email").value.trim().toLowerCase();
+  $("simulasi-lupa-password").innerHTML = "";
+  var user = email ? cariUser(email) : null;
+  if(user && user.aktif !== false){
+    if(!DB.resetTokens) DB.resetTokens = [];
+    var terakhir = null;
+    DB.resetTokens.forEach(function(r){ if(r.email === user.email) terakhir = r; });
+    if(!terakhir || terakhir.dibuat <= Date.now() - 120000){
+      var token = buatTokenReset();
+      DB.resetTokens.push({email:user.email, token:token, dibuat:Date.now(), kedaluwarsa:Date.now() + 3600000, dipakai:false});
+      simpanDB();
+      $("simulasi-lupa-password").innerHTML =
+        '<div class="simulasi-email"><div class="kepala">Simulasi email (demo \u2014 tidak benar-benar terkirim)</div>' +
+        '<p>Kepada: <strong>' + esc(user.email) + '</strong></p>' +
+        '<p>Klik tautan berikut untuk membuat password baru (berlaku 1 jam dan hanya bisa dipakai satu kali):</p>' +
+        '<p><button type="button" data-token-reset="' + token + '" style="background:none;border:none;padding:0;font-size:14px;line-height:20px;font-weight:700;color:#0f766e;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit;word-break:break-all;text-align:left">Atur Ulang Password Saya</button></p>' +
+        '<p style="color:#5b7268">Bila Anda tidak merasa meminta atur ulang password, abaikan email ini; password Anda tidak berubah.</p></div>';
+    }
+  }
+  pesan("pesan-lupa-password","Bila email terdaftar, tautan atur ulang sudah dikirim ke email tersebut. Periksa kotak masuk (dan folder spam), lalu klik tautannya dalam 1 jam.",true);
 });
 
 $("tombol-tambah-admin").addEventListener("click", function(){
