@@ -432,8 +432,8 @@
         <input id="m-subuh" type="number" min="0" step="1">
         <p class="hint" id="hint-m-subuh">Maksimal 35 kali dalam sepekan.</p>
         <label for="m-tilawah">2. Tilawah Al-Qur'an berapa juz?</label>
-        <input id="m-tilawah" type="number" min="0" step="0.5">
-        <p class="hint">Target one day one juz. Boleh desimal, contoh 2.5 juz.</p>
+        <input id="m-tilawah" type="number" min="0" step="any" inputmode="decimal">
+        <p class="hint">Target one day one juz. Boleh tidak bulat, contoh 2,5 atau 1,8 juz.</p>
         <label for="m-dhuha">3. Sholat dhuha berapa kali?</label>
         <input id="m-dhuha" type="number" min="0" step="1">
         <p class="hint" id="hint-m-dhuha">Minimal 4 kali sepekan.</p>
@@ -666,8 +666,8 @@
 
 <script>
 "use strict";
-var KUNCI = "yar_demo_v16";
-var KUNCI_SESI = "yar_demo_v16_sesi";
+var KUNCI = "yar_demo_v17";
+var KUNCI_SESI = "yar_demo_v17_sesi";
 var EMAIL_SEED = ["admin@demo.yar","pegawai@demo.yar","siti.maryam@demo.yar","m.rizki@demo.yar","fatimah.zahra@demo.yar","abdullah.hasan@demo.yar","nur.aisyah@demo.yar","yusuf.ibrahim@demo.yar","khadijah.nur@demo.yar"];
 var LEMBAGA = ["SDIT AR RAHMAH","SMPIT AR RAHMAH","PP AR RAHMAH","SMABA AR RAHMAH","Yayasan Ar Rahmah","Kesekretariatan Ar Rahmah","Kopmen BMT"];
 var AMANAH = ["Kepala Unit","Wakil Kepala Unit","Guru Kelas","Guru Mapel","Guru BTA","Guru Tahfidz","Guru Diniyah","Pengasuh","Musrif/ah","Kepala Asrama","Staf Tata Usaha","Staf Kebersihan","Staf Keamanan","Staf Dapur","Staf Sarana Prasarana","Pengurus Yayasan","Pegawai Yayasan","Lainnya"];
@@ -1067,7 +1067,7 @@ function htmlKartuMutabaah(m, denganEdit){
   if(!pPemilik || pPemilik.gender !== "Laki-laki")
     html += barisRincian("Berhalangan (hari)", nilaiBerhalangan(m) + " hari");
   html += barisRincian(labelSholat, m.subuh + " kali");
-  html += barisRincian("Tilawah", m.tilawah + " juz");
+  html += barisRincian("Tilawah", String(m.tilawah).replace(".", ",") + " juz");
   html += barisRincian("Sholat dhuha", m.dhuha + " kali");
   html += barisRincian("Sholat malam (tahajud)", m.tahajud + " kali");
   html += barisRincian("Kajian (UPA) pekanan", m.kajian + (m.alasan ? " (" + m.alasan + ")" : ""));
