@@ -423,18 +423,23 @@
     <form id="form-mutabaah">
       <div class="kartu-plain">
         <h3>Aktivitas Primer</h3><p class="muted" style="font-size:14px;line-height:20px;margin:0">Isi jumlahnya dalam sepekan ini.</p>
+        <div id="wrap-berhalangan">
+          <label for="m-berhalangan" id="label-m-berhalangan">Berhalangan (haid/nifas) berapa hari dalam sepekan ini?</label>
+          <input id="m-berhalangan" type="number" min="0" max="7" step="1" value="0">
+          <p class="hint">Khusus perempuan, isi 0–7 hari. Target sholat 5 waktu, dhuha, dan tahajud disesuaikan dengan hari tidak berhalangan; tilawah dan kajian tidak disesuaikan.</p>
+        </div>
         <label for="m-subuh" id="label-m-subuh">1. Sholat 5 waktu berjamaah di masjid (laki-laki) atau sholat tepat waktu (perempuan) berapa kali?</label>
         <input id="m-subuh" type="number" min="0" step="1">
-        <p class="hint">Maksimal 35 kali dalam sepekan.</p>
+        <p class="hint" id="hint-m-subuh">Maksimal 35 kali dalam sepekan.</p>
         <label for="m-tilawah">2. Tilawah Al-Qur'an berapa juz?</label>
         <input id="m-tilawah" type="number" min="0" step="0.5">
         <p class="hint">Target one day one juz. Boleh desimal, contoh 2.5 juz.</p>
         <label for="m-dhuha">3. Sholat dhuha berapa kali?</label>
         <input id="m-dhuha" type="number" min="0" step="1">
-        <p class="hint">Minimal 4 kali sepekan.</p>
+        <p class="hint" id="hint-m-dhuha">Minimal 4 kali sepekan.</p>
         <label for="m-tahajud">4. Sholat malam (tahajud) berapa kali?</label>
         <input id="m-tahajud" type="number" min="0" step="1">
-        <p class="hint">Minimal 3 kali sepekan.</p>
+        <p class="hint" id="hint-m-tahajud">Minimal 3 kali sepekan.</p>
         <span class="label-form" id="label-m-kajian">5. Hadir Kajian (UPA) pekanan?</span>
         <input type="hidden" id="m-kajian" value="Hadir">
         <div class="pill-grup" data-pill-grup="m-kajian" role="group" aria-labelledby="label-m-kajian"></div>
@@ -636,6 +641,7 @@
             <div><label for="b-selesai" style="margin-top:0">Bulan selesai</label>
             <select id="b-selesai"></select></div>
           </div>
+          <p style="font-size:14px;line-height:20px;color:#5b7268;margin:8px 0 0">Pekan masuk bulan mayoritas hari pekan Ahad–Sabtu (bulan hari Rabu pekan itu). Desember 2026 mempunyai lima pekan, termasuk Pekan ke-5: 2 Januari 2027.</p>
           <div id="isi-rekap-bulanan"></div>
         </div>
       </div>
@@ -660,15 +666,19 @@
 
 <script>
 "use strict";
-var KUNCI = "yar_demo_v15";
-var KUNCI_SESI = "yar_demo_v15_sesi";
+var KUNCI = "yar_demo_v16";
+var KUNCI_SESI = "yar_demo_v16_sesi";
 var EMAIL_SEED = ["admin@demo.yar","pegawai@demo.yar","siti.maryam@demo.yar","m.rizki@demo.yar","fatimah.zahra@demo.yar","abdullah.hasan@demo.yar","nur.aisyah@demo.yar","yusuf.ibrahim@demo.yar","khadijah.nur@demo.yar"];
 var LEMBAGA = ["SDIT AR RAHMAH","SMPIT AR RAHMAH","PP AR RAHMAH","SMABA AR RAHMAH","Yayasan Ar Rahmah","Kesekretariatan Ar Rahmah","Kopmen BMT"];
 var AMANAH = ["Kepala Unit","Wakil Kepala Unit","Guru Kelas","Guru Mapel","Guru BTA","Guru Tahfidz","Guru Diniyah","Pengasuh","Musrif/ah","Kepala Asrama","Staf Tata Usaha","Staf Kebersihan","Staf Keamanan","Staf Dapur","Staf Sarana Prasarana","Pengurus Yayasan","Pegawai Yayasan","Lainnya"];
 var STATUS_PEGAWAI = ["Pegawai Tetap","Pegawai Kontrak","Pegawai Honorer","Pegawai Khusus","Magang","Lainnya"];
 var JENIS_KELAMIN = ["","Laki-laki","Perempuan"];
 var NAMA_MURABBI = ["","TINUK PRASETYORINI","SUJILAH","EVA SUPRIATININGSIH","SUMIATI","ERLIN SULANDARI","WASTINI","LILIK NUR HAMIDAH","NUR HIDAYATI","ANA WAHYUNINGTYASTUTI","RUSMIYATI","NANING DWI LESTARI","SUYITNO","SOPINGI","BAMBANG ASMOROSANTO","DITA SUKMA PERDANA","SUGENG RIONO","NUR HIDAYAT","SUGENG ARIANTO","SLAMET SEFTEDI","BUDI BADRUL ZAMAN","SUBIYANTO MUNIR","MUKHLAS SOFAN HAJI","Lainnya"];
-var PEKAN = ["Pekan ke-1: 5 Desember 2026","Pekan ke-2: 12 Desember 2026","Pekan ke-3: 19 Desember 2026","Pekan ke-4: 26 Desember 2026"];
+/* Tanggal pada label pekan adalah hari Sabtu penutup pekan Ahad–Sabtu.
+   Pekan masuk bulan mayoritas harinya, yaitu bulan hari Rabu pekan itu
+   (Sabtu dikurangi 3 hari), sehingga Desember 2026 mempunyai lima pekan
+   dan Pekan ke-5 (2 Januari 2027) tetap masuk Desember 2026. */
+var PEKAN = ["Pekan ke-1: 5 Desember 2026","Pekan ke-2: 12 Desember 2026","Pekan ke-3: 19 Desember 2026","Pekan ke-4: 26 Desember 2026","Pekan ke-5: 2 Januari 2027"];
 var BERKAS = [
   {kunci:"ktp", nama:"KTP"},
   {kunci:"kk", nama:"KK"},
@@ -746,9 +756,10 @@ function berkasAwal(terunggah){
   BERKAS.forEach(function(x){ b[x.kunci] = terunggah.indexOf(x.kunci) >= 0; });
   return b;
 }
-function mutContoh(pegawaiId, pekan, subuh, tilawah, dhuha, tahajud, kajian, alasan, dzikir, kahfi, puasa, infaq, baca, olahraga, wudhu, mengisi, namaMurabbi, namaLain){
+function mutContoh(pegawaiId, pekan, subuh, tilawah, dhuha, tahajud, kajian, alasan, dzikir, kahfi, puasa, infaq, baca, olahraga, wudhu, mengisi, namaMurabbi, namaLain, berhalangan){
   return {
     id: "mut-" + pegawaiId + "-" + pekan, pegawaiId: pegawaiId, pekan: PEKAN[pekan],
+    berhalangan: berhalangan || 0,
     subuh: subuh, tilawah: tilawah, dhuha: dhuha, tahajud: tahajud, kajian: kajian,
     alasan: alasan || "",
     dzikir: dzikir, kahfi: kahfi, puasa: puasa,
@@ -777,7 +788,7 @@ function dataAwal(){
     mutContoh("p1",0,26,3.5,5,3,"Hadir","",12,"Ya",2,"Ya","Ya","Ya","Sering","Ya","SOPINGI",""),
     mutContoh("p1",1,28,4,6,4,"Hadir","",14,"Ya",1,"Ya","Tidak","Ya","Selalu","Tidak","SOPINGI",""),
     mutContoh("p2",0,25,2.5,7,2,"Hadir","",12,"Ya",2,"Ya","Ya","Tidak","Selalu","Tidak","TINUK PRASETYORINI",""),
-    mutContoh("p2",1,26,3,7,3,"Tidak Hadir","Anak sakit",13,"Tidak",1,"Tidak","Ya","Ya","Sering","Tidak","TINUK PRASETYORINI",""),
+    mutContoh("p2",1,18,3,7,3,"Tidak Hadir","Anak sakit",13,"Tidak",1,"Tidak","Ya","Ya","Sering","Tidak","TINUK PRASETYORINI","",3),
     mutContoh("p3",0,32,5,4,5,"Hadir","",14,"Ya",2,"Ya","Ya","Ya","Selalu","Ya","SUYITNO",""),
     mutContoh("p4",0,29,7,6,6,"Hadir","",14,"Ya",2,"Ya","Ya","Tidak","Selalu","Ya","EVA SUPRIATININGSIH",""),
     mutContoh("p4",1,28,6.5,5,5,"Hadir","",13,"Ya",1,"Ya","Tidak","Ya","Sering","Ya","EVA SUPRIATININGSIH",""),
@@ -786,7 +797,13 @@ function dataAwal(){
     mutContoh("p6",1,18,1,5,1,"Hadir","",9,"Tidak",0,"Tidak","Ya","Ya","Kadang","Tidak","SUJILAH",""),
     mutContoh("p7",0,33,4.5,7,4,"Hadir","",14,"Ya",2,"Ya","Ya","Ya","Selalu","Ya","SOPINGI",""),
     mutContoh("p7",1,34,5,6,5,"Hadir","",14,"Ya",2,"Ya","Ya","Ya","Selalu","Ya","SOPINGI",""),
-    mutContoh("p8",0,27,3,6,3,"Hadir","",12,"Ya",1,"Ya","Tidak","Tidak","Sering","Tidak","SUMIATI","")
+    mutContoh("p8",0,27,3,6,3,"Hadir","",12,"Ya",1,"Ya","Tidak","Tidak","Sering","Tidak","SUMIATI",""),
+    /* Pekan ke-5 (2 Januari 2027) masuk rekap Desember 2026. Contoh
+       berhalangan: Siti Maryam Pekan ke-2 berhalangan 3 hari, sholat
+       18 kali dari maksimal 20 (5 x 4 hari tidak berhalangan) = 90%. */
+    mutContoh("p1",4,29,4,5,4,"Hadir","",13,"Ya",2,"Ya","Ya","Ya","Selalu","Tidak","SOPINGI",""),
+    mutContoh("p2",4,27,3.5,6,3,"Hadir","",12,"Ya",1,"Ya","Ya","Tidak","Selalu","Tidak","TINUK PRASETYORINI",""),
+    mutContoh("p3",4,31,5,4,4,"Hadir","",14,"Ya",2,"Ya","Tidak","Ya","Selalu","Ya","SUYITNO","")
   ];
   return {users:users, pegawai:pegawai, mutabaah:mutabaah, resetTokens:[]};
 }
@@ -954,6 +971,41 @@ function labelSholat5Waktu(gender){
   if(gender === "Perempuan") return "1. Sholat 5 waktu tepat waktu berapa kali?";
   return "1. Sholat 5 waktu berjamaah di masjid (laki-laki) atau sholat tepat waktu (perempuan) berapa kali?";
 }
+/* Berhalangan (haid/nifas) hanya untuk pegawai perempuan: laki-laki tidak
+   melihat isian ini dan tersimpan 0. Bila jenis kelamin belum diisi, isian
+   tetap tampil dengan label khusus perempuan. */
+function nilaiBerhalangan(m){
+  var b = Math.round(Number(m && m.berhalangan) || 0);
+  return Math.min(7, Math.max(0, b));
+}
+function formatTarget(n){
+  return (Math.round(n * 100) / 100).toString().replace(".", ",");
+}
+function aturBerhalangan(){
+  var pSaya = pegawaiSaya();
+  var gender = pSaya ? pSaya.gender : "";
+  var laki = gender === "Laki-laki";
+  $("wrap-berhalangan").classList.toggle("tersembunyi", laki);
+  $("label-m-berhalangan").textContent = gender === "Perempuan"
+    ? "Berhalangan (haid/nifas) berapa hari dalam sepekan ini?"
+    : "Berhalangan (haid/nifas) berapa hari dalam sepekan ini? (khusus perempuan)";
+  var b = laki ? 0 : nilaiBerhalangan({berhalangan: $("m-berhalangan").value});
+  var hariEfektif = 7 - b;
+  if(b === 0){
+    $("hint-m-subuh").textContent = "Maksimal 35 kali dalam sepekan.";
+    $("hint-m-dhuha").textContent = "Minimal 4 kali sepekan.";
+    $("hint-m-tahajud").textContent = "Minimal 3 kali sepekan.";
+  }else if(hariEfektif === 0){
+    var teksPenuh = "Berhalangan penuh sepekan: butir ini tidak ikut dihitung dalam rata-rata primer.";
+    $("hint-m-subuh").textContent = teksPenuh;
+    $("hint-m-dhuha").textContent = teksPenuh;
+    $("hint-m-tahajud").textContent = teksPenuh;
+  }else{
+    $("hint-m-subuh").textContent = "Maksimal " + (5 * hariEfektif) + " kali dalam sepekan (5 \u00d7 " + hariEfektif + " hari tidak berhalangan).";
+    $("hint-m-dhuha").textContent = "Target " + formatTarget(4 * hariEfektif / 7) + " kali sepekan (disesuaikan dengan " + hariEfektif + " hari tidak berhalangan).";
+    $("hint-m-tahajud").textContent = "Target " + formatTarget(3 * hariEfektif / 7) + " kali sepekan (disesuaikan dengan " + hariEfektif + " hari tidak berhalangan).";
+  }
+}
 function aturNamaMurabbiLain(){
   var lain = $("m-nama-murabbi").value === "Lainnya";
   $("wrap-nama-murabbi-lain").classList.toggle("tersembunyi", !lain);
@@ -973,6 +1025,8 @@ function isiFormMutabaah(){
     status.style.display = "none"; status.textContent = "";
   }
   $("tombol-kirim-mutabaah").textContent = lap ? "Kirim Perbaikan Laporan" : "Kirim Laporan";
+  $("m-berhalangan").value = lap ? nilaiBerhalangan(lap) : 0;
+  aturBerhalangan();
   $("m-subuh").value = lap ? lap.subuh : 0;
   $("m-tilawah").value = lap ? lap.tilawah : 0;
   $("m-dhuha").value = lap ? lap.dhuha : 0;
@@ -1010,6 +1064,8 @@ function htmlKartuMutabaah(m, denganEdit){
   var pPemilik = cariPegawai(m.pegawaiId);
   var labelSholat = (pPemilik && pPemilik.gender === "Perempuan") ? "Sholat 5 waktu tepat waktu" : "Sholat 5 waktu berjamaah di masjid";
   html += '<div class="rincian-grid">';
+  if(!pPemilik || pPemilik.gender !== "Laki-laki")
+    html += barisRincian("Berhalangan (hari)", nilaiBerhalangan(m) + " hari");
   html += barisRincian(labelSholat, m.subuh + " kali");
   html += barisRincian("Tilawah", m.tilawah + " juz");
   html += barisRincian("Sholat dhuha", m.dhuha + " kali");
@@ -1315,7 +1371,8 @@ function renderRekap(){
          : '<span class="lencana-isi lencana-belum">Belum Mengisi</span>') +
       '</div>';
     if(m){
-      html += '<div class="rekap-ringkasan">Sholat 5 waktu ' + esc(m.subuh) + '\u00d7 \u2022 Tilawah ' + esc(String(m.tilawah).replace(".",",")) + ' juz \u2022 Dhuha ' + esc(m.dhuha) + '\u00d7 \u2022 Tahajud ' + esc(m.tahajud) + '\u00d7 \u2022 Kajian (UPA): ' + esc(m.kajian) + '</div>';
+      html += '<div class="rekap-ringkasan">Sholat 5 waktu ' + esc(m.subuh) + '\u00d7 \u2022 Tilawah ' + esc(String(m.tilawah).replace(".",",")) + ' juz \u2022 Dhuha ' + esc(m.dhuha) + '\u00d7 \u2022 Tahajud ' + esc(m.tahajud) + '\u00d7 \u2022 Kajian (UPA): ' + esc(m.kajian) +
+        (nilaiBerhalangan(m) > 0 ? ' \u2022 Berhalangan ' + nilaiBerhalangan(m) + ' hari' : '') + '</div>';
     }
     html += '</div>';
   });
@@ -1323,10 +1380,16 @@ function renderRekap(){
 }
 /* ---------- Rekap Bulanan ---------- */
 var NAMA_BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+/* Bulan rekap sebuah pekan adalah bulan mayoritas hari pekan Ahad–Sabtu,
+   yaitu bulan hari Rabu pekan itu. Tanggal pada label pekan adalah hari
+   Sabtu penutupnya, jadi hari Rabu = tanggal label dikurangi 3 hari.
+   Contoh: Pekan ke-5 (Sabtu 2 Januari 2027, Rabu 30 Desember 2026)
+   masuk rekap Desember 2026. */
 function bulanDariPekan(pekan){
   var m = String(pekan).match(/(\d{1,2}) (Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember) (\d{4})/);
   if(!m) return null;
-  return {tahun:Number(m[3]), bulan:NAMA_BULAN.indexOf(m[2]), label:m[2] + " " + m[3]};
+  var rabu = new Date(Number(m[3]), NAMA_BULAN.indexOf(m[2]), Number(m[1]) - 3);
+  return {tahun:rabu.getFullYear(), bulan:rabu.getMonth(), label:NAMA_BULAN[rabu.getMonth()] + " " + rabu.getFullYear()};
 }
 function daftarBulan(){
   var lihat = {}, daftar = [];
@@ -1347,6 +1410,13 @@ function batasi100(n){ return Math.min(100, Math.max(0, n)); }
    Primer = rata-rata 5 butir (0-100): Sholat 5 waktu = jumlah/35x100;
    Tilawah = juz/7x100; Dhuha = jumlah/4x100; Tahajud = jumlah/3x100;
    Kajian UPA: Hadir=100, Penugasan=50, Tidak Hadir=0.
+   Berhalangan (khusus perempuan, 0-7 hari) menyesuaikan tiga butir:
+   hari efektif = 7 - berhalangan; penyebut sholat = 5 x hari efektif,
+   target dhuha = 4 x hari efektif/7, target tahajud = 3 x hari
+   efektif/7. Tilawah dan kajian tidak disesuaikan. Berhalangan 7 hari:
+   sholat, dhuha, dan tahajud keluar dari rata-rata primer (primer =
+   rata-rata tilawah + kajian) dan nilai butirnya null agar tidak ikut
+   rata-rata butir bulanan. Berhalangan 0 memakai rumus lama persis.
    Sekunder = rata-rata 8 butir (0-100): Dzikir = jumlah/14x100;
    Al-Kahfi: Ya=100, Tidak=0; Puasa sunnah = jumlah/2x100;
    Infaq: Ya=100, Tidak=0; Baca buku: Ya=100, Tidak=0;
@@ -1355,14 +1425,17 @@ function batasi100(n){ return Math.min(100, Math.max(0, n)); }
    Mengisi kajian/menjadi murabbi: Ya=100, Tidak=0.
    Setiap butir dibatasi maks 100. Skor = (Primer + Sekunder) / 2. */
 function skorPekan(m){
+  var hariEfektif = 7 - nilaiBerhalangan(m);
   var itemPrimer = {
-    sholat: batasi100((Number(m.subuh)||0)/35*100),
+    sholat: hariEfektif > 0 ? batasi100((Number(m.subuh)||0)/(5*hariEfektif)*100) : null,
     tilawah: batasi100((Number(m.tilawah)||0)/7*100),
-    dhuha: batasi100((Number(m.dhuha)||0)/4*100),
-    tahajud: batasi100((Number(m.tahajud)||0)/3*100),
+    dhuha: hariEfektif > 0 ? batasi100((Number(m.dhuha)||0)/(4*hariEfektif/7)*100) : null,
+    tahajud: hariEfektif > 0 ? batasi100((Number(m.tahajud)||0)/(3*hariEfektif/7)*100) : null,
     kajian: (m.kajian === "Hadir" ? 100 : (m.kajian === "Penugasan" ? 50 : 0))
   };
-  var primer = (itemPrimer.sholat + itemPrimer.tilawah + itemPrimer.dhuha + itemPrimer.tahajud + itemPrimer.kajian) / 5;
+  var butirPrimer = [itemPrimer.tilawah, itemPrimer.kajian];
+  if(hariEfektif > 0) butirPrimer.push(itemPrimer.sholat, itemPrimer.dhuha, itemPrimer.tahajud);
+  var primer = butirPrimer.reduce(function(a, b){ return a + b; }, 0) / butirPrimer.length;
   var sekunder = batasi100((Number(m.dzikir)||0)/14*100)
     + (m.kahfi === "Ya" ? 100 : 0)
     + batasi100((Number(m.puasa)||0)/2*100)
@@ -1376,6 +1449,9 @@ function skorPekan(m){
 }
 function formatSkor(n){
   return (Math.round(n * 10) / 10).toString().replace(".", ",");
+}
+function formatItemPersen(n){
+  return n == null ? "\u2014" : formatSkor(n) + "%";
 }
 function periodeBulanan(){
   var bulan = daftarBulan();
@@ -1391,6 +1467,7 @@ function periodeBulanan(){
 function skorBulananPegawai(p, periode){
   var totalPrimer = 0, totalSekunder = 0, jumlah = 0;
   var totalItem = {sholat:0, tilawah:0, dhuha:0, tahajud:0, kajian:0};
+  var jumlahItem = {sholat:0, tilawah:0, dhuha:0, tahajud:0, kajian:0};
   DB.mutabaah.forEach(function(m){
     if(m.pegawaiId !== p.id) return;
     var b = bulanDariPekan(m.pekan);
@@ -1400,14 +1477,18 @@ function skorBulananPegawai(p, periode){
     if(nilai > periode.selesai.tahun * 12 + periode.selesai.bulan) return;
     var s = skorPekan(m);
     totalPrimer += s.primer; totalSekunder += s.sekunder; jumlah++;
-    totalItem.sholat += s.itemPrimer.sholat; totalItem.tilawah += s.itemPrimer.tilawah;
-    totalItem.dhuha += s.itemPrimer.dhuha; totalItem.tahajud += s.itemPrimer.tahajud;
-    totalItem.kajian += s.itemPrimer.kajian;
+    /* Butir bernilai null (berhalangan penuh sepekan) tidak ikut
+       rata-rata butir itu dalam periode. */
+    ["sholat","tilawah","dhuha","tahajud","kajian"].forEach(function(k){
+      if(s.itemPrimer[k] != null){ totalItem[k] += s.itemPrimer[k]; jumlahItem[k]++; }
+    });
   });
   if(!jumlah) return null;
   var primer = totalPrimer / jumlah, sekunder = totalSekunder / jumlah;
-  var itemPrimer = {sholat: totalItem.sholat / jumlah, tilawah: totalItem.tilawah / jumlah,
-    dhuha: totalItem.dhuha / jumlah, tahajud: totalItem.tahajud / jumlah, kajian: totalItem.kajian / jumlah};
+  var itemPrimer = {};
+  ["sholat","tilawah","dhuha","tahajud","kajian"].forEach(function(k){
+    itemPrimer[k] = jumlahItem[k] ? totalItem[k] / jumlahItem[k] : null;
+  });
   return {primer:primer, sekunder:sekunder, total:(primer + sekunder) / 2, pekan:jumlah, itemPrimer:itemPrimer};
 }
 function bandingSkor(a, b){
@@ -1443,11 +1524,12 @@ function renderBulanan(){
   var html = '<div class="rumus"><h3>Rumus Skor</h3>' +
     '<p style="margin:0;color:#5b7268">Setiap butir dinilai 0\u2013100 (dibatasi maks 100), lalu dirata-rata per kelompok aktivitas. Skor dihitung per pekan, kemudian dirata-rata dalam periode yang dipilih. Pekan yang belum diisi pegawai tidak ikut dihitung; bila tidak ada isian sama sekali dalam periode, skor tampil \u201c\u2014\u201d.</p>' +
     '<div class="rumus-grid"><div class="rumus-kartu"><h4>Aktivitas Primer (5 butir)</h4><ul>' +
-    '<li>Sholat 5 waktu = jumlah \u00f7 35 \u00d7 100</li><li>Tilawah = juz \u00f7 7 \u00d7 100</li><li>Dhuha = jumlah \u00f7 4 \u00d7 100</li><li>Tahajud = jumlah \u00f7 3 \u00d7 100</li><li>Kajian (UPA): Hadir = 100, Penugasan = 50, Tidak Hadir = 0</li></ul></div>' +
+    '<li>Sholat 5 waktu = jumlah \u00f7 (5 \u00d7 hari tidak berhalangan) \u00d7 100</li><li>Tilawah = juz \u00f7 7 \u00d7 100</li><li>Dhuha = jumlah \u00f7 (4 \u00d7 hari tidak berhalangan \u00f7 7) \u00d7 100</li><li>Tahajud = jumlah \u00f7 (3 \u00d7 hari tidak berhalangan \u00f7 7) \u00d7 100</li><li>Kajian (UPA): Hadir = 100, Penugasan = 50, Tidak Hadir = 0</li><li>Berhalangan (haid/nifas, khusus perempuan) 0\u20137 hari; hari tidak berhalangan = 7 \u2212 berhalangan. Tilawah dan kajian tidak disesuaikan. Berhalangan 7 hari: sholat, dhuha, dan tahajud tidak ikut rata-rata primer.</li></ul></div>' +
     '<div class="rumus-kartu"><h4>Aktivitas Sekunder (8 butir)</h4><ul>' +
     '<li>Dzikir = jumlah \u00f7 14 \u00d7 100</li><li>Al-Kahfi: Ya = 100, Tidak = 0</li><li>Puasa sunnah = jumlah \u00f7 2 \u00d7 100</li><li>Infaq: Ya = 100, Tidak = 0</li><li>Baca buku: Ya = 100, Tidak = 0</li><li>Olahraga: Ya = 100, Tidak = 0</li><li>Menjaga wudhu: Selalu = 100, Sering = 75, Kadang = 50, Tidak = 0</li><li>Mengisi kajian/menjadi murabbi: Ya = 100, Tidak = 0</li></ul></div></div>' +
     '<p style="margin:12px 0 0;font-weight:600">Skor = (skor rata-rata aktivitas primer + skor rata-rata aktivitas sekunder) \u00f7 2</p>' +
-    '<p style="margin:8px 0 0;color:#5b7268">Kolom persentase per item aktivitas primer (Sholat 5 waktu, Tilawah, Dhuha, Tahajud, Kajian UPA) adalah rata-rata nilai butir itu selama periode yang dipilih, dengan rumus yang sama dan dibatasi maks 100%.</p></div>';
+    '<p style="margin:8px 0 0;color:#5b7268">Kolom persentase per item aktivitas primer (Sholat 5 waktu, Tilawah, Dhuha, Tahajud, Kajian UPA) adalah rata-rata nilai butir itu selama periode yang dipilih, dengan rumus yang sama dan dibatasi maks 100%. Pekan berhalangan penuh tidak ikut rata-rata butir sholat, dhuha, dan tahajud.</p>' +
+    '<p style="margin:8px 0 0;color:#5b7268">Pekan masuk bulan mayoritas hari pekan Ahad\u2013Sabtu (bulan hari Rabu pekan itu), sehingga Desember 2026 mempunyai lima pekan: Pekan ke-1 (5 Desember), ke-2 (12 Desember), ke-3 (19 Desember), ke-4 (26 Desember), dan ke-5 (2 Januari 2027).</p></div>';
   var jumlahIsi = pegawaiSaja().filter(function(p){ return skorBulananPegawai(p, periode); }).length;
   html += '<p style="font-size:14px;line-height:20px;color:#5b7268;margin:12px 0 0">' + jumlahIsi + ' dari ' + pegawaiSaja().length + ' pegawai sudah mengisi pada periode ini.</p>';
   html += '<h3 class="judul-rekap">Rekap Bulanan \u2014 ' + esc(periode.label) + '</h3>';
@@ -1460,11 +1542,11 @@ function renderBulanan(){
     var p = r.p, s = r.s;
     html += '<tr><td>' + (idx + 1) + '</td><td>' + esc(p.nama || p.email) +
       '<span class="sub-nama" style="display:block;font-size:12px;line-height:16px;color:#5b7268;font-weight:400">' + (s ? (s.pekan + ' pekan terisi') : 'Belum mengisi') + '</span></td><td>' + esc(p.lembaga || "\u2014") + '</td><td>' + esc(p.amanah || "\u2014") + '</td><td class="angka">' +
-      (s ? formatSkor(s.itemPrimer.sholat) + '%' : "\u2014") + '</td><td class="angka">' +
-      (s ? formatSkor(s.itemPrimer.tilawah) + '%' : "\u2014") + '</td><td class="angka">' +
-      (s ? formatSkor(s.itemPrimer.dhuha) + '%' : "\u2014") + '</td><td class="angka">' +
-      (s ? formatSkor(s.itemPrimer.tahajud) + '%' : "\u2014") + '</td><td class="angka">' +
-      (s ? formatSkor(s.itemPrimer.kajian) + '%' : "\u2014") + '</td><td class="angka">' +
+      (s ? formatItemPersen(s.itemPrimer.sholat) : "\u2014") + '</td><td class="angka">' +
+      (s ? formatItemPersen(s.itemPrimer.tilawah) : "\u2014") + '</td><td class="angka">' +
+      (s ? formatItemPersen(s.itemPrimer.dhuha) : "\u2014") + '</td><td class="angka">' +
+      (s ? formatItemPersen(s.itemPrimer.tahajud) : "\u2014") + '</td><td class="angka">' +
+      (s ? formatItemPersen(s.itemPrimer.kajian) : "\u2014") + '</td><td class="angka">' +
       (s ? formatSkor(s.primer) : "\u2014") + '</td><td class="angka">' +
       (s ? formatSkor(s.sekunder) : "\u2014") + '</td><td class="skor">' +
       (s ? formatSkor(s.total) : "\u2014") + '</td></tr>';
@@ -1481,11 +1563,11 @@ function unduhCSVBulanan(){
   urutanBulanan(periode).forEach(function(r, idx){
     var p = r.p, s = r.s;
     baris.push([idx + 1, p.nama, p.lembaga, p.amanah,
-      s ? formatSkor(s.itemPrimer.sholat) : "\u2014",
-      s ? formatSkor(s.itemPrimer.tilawah) : "\u2014",
-      s ? formatSkor(s.itemPrimer.dhuha) : "\u2014",
-      s ? formatSkor(s.itemPrimer.tahajud) : "\u2014",
-      s ? formatSkor(s.itemPrimer.kajian) : "\u2014",
+      s && s.itemPrimer.sholat != null ? formatSkor(s.itemPrimer.sholat) : "\u2014",
+      s && s.itemPrimer.tilawah != null ? formatSkor(s.itemPrimer.tilawah) : "\u2014",
+      s && s.itemPrimer.dhuha != null ? formatSkor(s.itemPrimer.dhuha) : "\u2014",
+      s && s.itemPrimer.tahajud != null ? formatSkor(s.itemPrimer.tahajud) : "\u2014",
+      s && s.itemPrimer.kajian != null ? formatSkor(s.itemPrimer.kajian) : "\u2014",
       s ? formatSkor(s.primer) : "\u2014",
       s ? formatSkor(s.sekunder) : "\u2014",
       s ? formatSkor(s.total) : "\u2014"].map(selCSV).join(";"));
@@ -1668,14 +1750,14 @@ function jalankanImpor(){
 }
 function unduhCSV(){
   var pekan = $("a-pekan").value;
-  var kepala = ["Nama","Jenis Kelamin","Lembaga","Amanah","Status Mengisi","Sholat 5 Waktu","Tilawah (juz)","Dhuha","Sholat Malam (Tahajud)","Kajian (UPA) Pekanan","Alasan Tidak Hadir","Dzikir Pagi dan Petang","Al-Kahfi Hari Jumat","Puasa Sunnah (kali)","Infaq/shodaqoh","Membaca Buku/Mendengarkan Kajian Islami","Olahraga","Menjaga Wudhu di Tempat Kerja","Mengisi Kajian/Menjadi Murabbi/yah","Nama Murabbi/Naqib"];
+  var kepala = ["Nama","Jenis Kelamin","Lembaga","Amanah","Status Mengisi","Berhalangan (hari)","Sholat 5 Waktu","Tilawah (juz)","Dhuha","Sholat Malam (Tahajud)","Kajian (UPA) Pekanan","Alasan Tidak Hadir","Dzikir Pagi dan Petang","Al-Kahfi Hari Jumat","Puasa Sunnah (kali)","Infaq/shodaqoh","Membaca Buku/Mendengarkan Kajian Islami","Olahraga","Menjaga Wudhu di Tempat Kerja","Mengisi Kajian/Menjadi Murabbi/yah","Nama Murabbi/Naqib"];
   var baris = [kepala.map(selCSV).join(";")];
   urutanPekanan(pekan).forEach(function(r){
     var p = r.p, m = r.m;
     if(m){
-      baris.push([p.nama,p.gender||"",p.lembaga,p.amanah,"Sudah Mengisi",m.subuh,String(m.tilawah).replace(".",","),m.dhuha,m.tahajud,m.kajian,m.alasan||"",m.dzikir,m.kahfi,m.puasa,m.infaq,m.baca,m.olahraga,m.wudhu,m.mengisi,(m.namaMurabbi==="Lainnya" ? (m.namaMurabbiLain||"Lainnya") : (m.namaMurabbi||""))].map(selCSV).join(";"));
+      baris.push([p.nama,p.gender||"",p.lembaga,p.amanah,"Sudah Mengisi",nilaiBerhalangan(m),m.subuh,String(m.tilawah).replace(".",","),m.dhuha,m.tahajud,m.kajian,m.alasan||"",m.dzikir,m.kahfi,m.puasa,m.infaq,m.baca,m.olahraga,m.wudhu,m.mengisi,(m.namaMurabbi==="Lainnya" ? (m.namaMurabbiLain||"Lainnya") : (m.namaMurabbi||""))].map(selCSV).join(";"));
     }else{
-      baris.push([p.nama,p.gender||"",p.lembaga,p.amanah,"Belum Mengisi","","","","","","","","","","","","","","",""].map(selCSV).join(";"));
+      baris.push([p.nama,p.gender||"",p.lembaga,p.amanah,"Belum Mengisi","","","","","","","","","","","","","","","",""].map(selCSV).join(";"));
     }
   });
   var blob = new Blob(["\ufeff" + baris.join("\r\n")], {type:"text/csv;charset=utf-8"});
@@ -1892,6 +1974,8 @@ $("menu-mutabaah").addEventListener("click", function(){ bersihPesan("pesan-muta
 $("menu-admin").addEventListener("click", function(){ bukaAdmin(); });
 $("menu-ganti-pw").addEventListener("click", function(){ tampilGantiPassword(false); });
 $("m-pekan").addEventListener("change", function(){ bersihPesan("pesan-mutabaah"); $("ringkasan-terkirim").innerHTML = ""; isiFormMutabaah(); });
+$("m-berhalangan").addEventListener("input", aturBerhalangan);
+$("m-berhalangan").addEventListener("change", aturBerhalangan);
 $("a-cari").addEventListener("input", renderAdmin);
 $("a-filter-lembaga").addEventListener("change", renderAdmin);
 $("a-pekan").addEventListener("change", renderRekap);
@@ -2125,6 +2209,16 @@ $("profil-foto-input").addEventListener("change", function(e){
 $("form-mutabaah").addEventListener("submit", function(e){
   e.preventDefault();
   if(!sesi) return;
+  var pSaya = pegawaiSaya();
+  var berhalangan = 0;
+  if(!pSaya || pSaya.gender !== "Laki-laki"){
+    var mentahBerhalangan = $("m-berhalangan").value;
+    berhalangan = Number(mentahBerhalangan);
+    if(mentahBerhalangan === "" || isNaN(berhalangan) || berhalangan % 1 !== 0 || berhalangan < 0 || berhalangan > 7){
+      pesan("pesan-mutabaah","Berhalangan (haid/nifas): isi bilangan bulat 0 sampai 7 hari.",false);
+      $("m-berhalangan").focus(); return;
+    }
+  }
   var subuh = angkaTidakNegatif("m-subuh","Sholat 5 waktu"); if(subuh===null) return;
   var tilawah = angkaTidakNegatif("m-tilawah","Tilawah"); if(tilawah===null) return;
   var dhuha = angkaTidakNegatif("m-dhuha","Sholat dhuha"); if(dhuha===null) return;
@@ -2151,6 +2245,7 @@ $("form-mutabaah").addEventListener("submit", function(e){
   var data = {
     id:"mut-" + sesi.pegawaiId + "-" + PEKAN.indexOf(pekan),
     pegawaiId:sesi.pegawaiId, pekan:pekan,
+    berhalangan:berhalangan,
     subuh:subuh, tilawah:tilawah, dhuha:dhuha, tahajud:tahajud,
     kajian:kajian, alasan:kajian==="Hadir" ? "" : alasan,
     dzikir:dzikir,
