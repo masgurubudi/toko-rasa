@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prototipe Scan Wajah — rasa.web.id</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 12px; line-height: 1.45; }
+  main { max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 1.25rem; margin: 4px 0 2px; }
+  h2 { font-size: 1.05rem; margin: 18px 0 8px; }
+  .kecil { font-size: .85rem; opacity: .85; }
+  .kotak { border: 1px solid #8886; border-radius: 12px; padding: 12px; margin-top: 12px; }
+  video { width: 100%; border-radius: 12px; background: #000; aspect-ratio: 4/3; object-fit: cover; }
+  button { font-size: 1rem; padding: 12px 16px; border-radius: 10px; border: 1px solid #8888; cursor: pointer; min-height: 48px; }
+  button.utama { font-weight: 700; width: 100%; }
+  button:disabled { opacity: .5; }
+  input[type="text"] { font-size: 1rem; padding: 12px; width: 100%; border-radius: 10px; border: 1px solid #8888; margin-bottom: 8px; }
+  .baris { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .baris > button { flex: 1; }
+  .tab { display: flex; gap: 8px; margin-top: 12px; }
+  .tab button { flex: 1; font-weight: 700; }
+  .tab button.aktif { outline: 3px solid currentColor; outline-offset: -3px; }
+  #status { font-size: 1.35rem; font-weight: 800; text-align: center; padding: 14px 8px; border: 2px solid #8888; border-radius: 12px; margin-top: 10px; min-height: 64px; }
+  #status.hadir { border-style: solid; }
+  #status.ragu { border-style: dashed; }
+  #status.belum { border-style: dotted; }
+  ul { list-style: none; padding: 0; margin: 8px 0; }
+  li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 4px; border-bottom: 1px solid #8884; }
+  li button { padding: 8px 12px; min-height: 40px; }
+  .pilihan button { width: 100%; margin-top: 8px; font-weight: 700; }
+  label.sakelar { display: flex; gap: 8px; align-items: center; font-size: 1rem; padding: 8px 0; }
+  label.sakelar input { width: 22px; height: 22px; }
+  footer { text-align: center; margin: 24px 0 8px; }
+  .sembunyi { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Prototipe Scan Wajah</h1>
+  <p class="kecil">Coba absensi dengan wajah: daftarkan wajah sekali, lalu hadapkan wajah ke kamera untuk tercatat hadir.</p>
+  <p class="kecil"><strong>Data hanya di perangkat ini.</strong> Ciri wajah dan catatan hadir disimpan di penyimpanan peramban perangkat ini saja, tidak dikirim ke mana pun. Pencocokan wajah berjalan sepenuhnya di perangkat ini.</p>
+  <p class="kecil">Petunjuk: cahaya cukup terang, wajah lurus menghadap kamera, jarak ±40–60 cm dari kamera.</p>
+  <p id="muat" class="kecil">Memuat model wajah… (unduhan pertama ±7 MB, perlu internet)</p>
+
+  <div class="tab">
+    <button id="tabDaftar" class="aktif" type="button">1 · Daftarkan Wajah</button>
+    <button id="tabScan" type="button">2 · Scan Hadir</button>
+  </div>
+
+  <div class="kotak">
+    <video id="video" autoplay muted playsinline></video>
+    <div class="baris" style="margin-top:8px">
+      <button id="btnKamera" type="button">Nyalakan Kamera</button>
+      <button id="btnGanti" type="button">Ganti Kamera Depan/Belakang</button>
+    </div>
+    <p id="info" class="kecil">Kamera belum menyala.</p>
+  </div>
+
+  <section id="panelDaftar" class="kotak">
+    <h2>Daftarkan Wajah</h2>
+    <input id="nama" type="text" placeholder="Ketik nama, mis. Budi" autocomplete="off">
+    <button id="btnAmbil" class="utama" type="button">Ambil Wajah (3 contoh)</button>
+    <p class="kecil">Hadapkan wajah ke kamera, lalu ketuk tombol di atas. Tiga contoh diambil berurutan; gerakkan kepala sedikit di antaranya.</p>
+    <h2>Wajah Terdaftar (<span id="jumlah">0</span>)</h2>
+    <ul id="daftarNama"></ul>
+    <button id="btnKosongDaftar" type="button">Kosongkan Semua Pendaftaran</button>
+  </section>
+
+  <section id="panelScan" class="kotak sembunyi">
+    <h2>Scan Hadir</h2>
+    <label class="sakelar"><input id="suara" type="checkbox" checked> Suara menyebut nama</label>
+    <div id="status">Menunggu wajah…</div>
+    <div id="pilihan" class="pilihan"></div>
+    <p id="proses" class="kecil"></p>
+    <h2>Catatan Hadir Hari Ini</h2>
+    <ul id="catatan"></ul>
+    <button id="btnKosongCatatan" type="button">Kosongkan Catatan</button>
+  </section>
+
+  <footer class="kecil">rasa.web.id<br>Versi Prototipe</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var MODEL_URL = "https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model";
+  var KUNCI_DAFTAR = "prototipe-wajah-daftar";
+  var KUNCI_CATATAN = "prototipe-wajah-catatan";
+  var BATAS_YAKIN = 0.45, BATAS_RAGU = 0.60, JEDA_ULANG = 20000;
+
+  var video = document.getElementById("video");
+  var info = document.getElementById("info");
+  var muat = document.getElementById("muat");
+  var statusEl = document.getElementById("status");
+  var pilihanEl = document.getElementById("pilihan");
+  var prosesEl = document.getElementById("proses");
+
+  var modelSiap = false, kameraDepan = true, aliran = null;
+  var mode = "daftar", memindai = false, mengambil = false;
+  var terakhir = {}; // nama -> waktu tercatat/disebut terakhir
+
+  function baca(kunci, bawaan) {
+    try { var v = JSON.parse(localStorage.getItem(kunci)); return v == null ? bawaan : v; }
+    catch (e) { return bawaan; }
+  }
+  function simpan(kunci, nilai) { localStorage.setItem(kunci, JSON.stringify(nilai)); }
+  function daftar() { return baca(KUNCI_DAFTAR, []); } // [{nama, contoh:[[128 angka],...]}]
+  function catatan() { return baca(KUNCI_CATATAN, []); } // [{nama, jam, tanggal}]
+
+  function jamSekarang() {
+    var d = new Date();
+    function dua(n) { return (n < 10 ? "0" : "") + n; }
+    return dua(d.getHours()) + "." + dua(d.getMinutes()) + "." + dua(d.getSeconds());
+  }
+  function tanggalHariIni() {
+    var d = new Date();
+    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  }
+
+  // ---------- tampilan daftar & catatan ----------
+  function tampilDaftar() {
+    var d = daftar();
+    document.getElementById("jumlah").textContent = d.length;
+    var ul = document.getElementById("daftarNama");
+    ul.innerHTML = "";
+    if (!d.length) { ul.innerHTML = "<li>Belum ada wajah terdaftar.</li>"; return; }
+    d.forEach(function (orang, i) {
+      var li = document.createElement("li");
+      var span = document.createElement("span");
+      span.textContent = orang.nama + " (" + orang.contoh.length + " contoh)";
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.textContent = "Hapus";
+      btn.onclick = function () {
+        var baru = daftar(); baru.splice(i, 1); simpan(KUNCI_DAFTAR, baru); tampilDaftar();
+      };
+      li.appendChild(span); li.appendChild(btn); ul.appendChild(li);
+    });
+  }
+  function tampilCatatan() {
+    var hari = tanggalHariIni();
+    var c = catatan().filter(function (x) { return x.tanggal === hari; });
+    var ul = document.getElementById("catatan");
+    ul.innerHTML = "";
+    if (!c.length) { ul.innerHTML = "<li>Belum ada catatan hadir hari ini.</li>"; return; }
+    c.slice().reverse().forEach(function (x) {
+      var li = document.createElement("li");
+      li.textContent = x.nama + " — " + x.jam;
+      ul.appendChild(li);
+    });
+  }
+
+  // ---------- suara ----------
+  function sebut(teks) {
+    if (!document.getElementById("suara").checked) return;
+    try {
+      var u = new SpeechSynthesisUtterance(teks);
+      u.lang = "id-ID";
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    } catch (e) { /* suara tidak tersedia */ }
+  }
+
+  // ---------- model ----------
+  function muatModel() {
+    if (typeof faceapi === "undefined") {
+      muat.textContent = "Model wajah gagal dimuat: pustaka tidak terunduh. Periksa internet, lalu muat ulang halaman.";
+      return;
+    }
+    Promise.all([
+      faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+      faceapi.nets.faceLandmark68TinyNet.loadFromUri(MODEL_URL),
+      faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
+    ]).then(function () {
+      modelSiap = true;
+      muat.textContent = "Model wajah siap. Wajah terdaftar: " + daftar().length + ".";
+    }).catch(function () {
+      muat.textContent = "Model wajah gagal dimuat. Periksa internet, lalu muat ulang halaman.";
+    });
+  }
+
+  // ---------- kamera ----------
+  function nyalakanKamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      info.textContent = "Peramban ini tidak mendukung kamera. Coba Chrome atau Safari terbaru.";
+      return Promise.resolve(false);
+    }
+    if (aliran) aliran.getTracks().forEach(function (t) { t.stop(); });
+    return navigator.mediaDevices.getUserMedia({
+      video: { facingMode: kameraDepan ? "user" : "environment", width: { ideal: 640 }, height: { ideal: 480 } },
+      audio: false
+    }).then(function (s) {
+      aliran = s; video.srcObject = s;
+      info.textContent = "Kamera menyala (" + (kameraDepan ? "depan" : "belakang") + ").";
+      return true;
+    }).catch(function (e) {
+      if (e && (e.name === "NotAllowedError" || e.name === "SecurityError")) {
+        info.textContent = "Izin kamera ditolak. Izinkan kamera untuk situs ini di pengaturan peramban, lalu ketuk Nyalakan Kamera lagi.";
+      } else if (e && e.name === "NotFoundError") {
+        info.textContent = "Kamera tidak ditemukan di perangkat ini.";
+      } else {
+        info.textContent = "Kamera gagal dinyalakan. Coba ketuk Nyalakan Kamera lagi.";
+      }
+      return false;
+    });
+  }
+
+  function deteksiSekali() {
+    return faceapi
+      .detectSingleFace(video, new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.5 }))
+      .withFaceLandmarks(true)
+      .withFaceDescriptor();
+  }
+  function tunggu(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  // ---------- daftarkan wajah ----------
+  function ambilWajah() {
+    var nama = document.getElementById("nama").value.trim();
+    if (!nama) { info.textContent = "Ketik nama dulu, baru ambil wajah."; return; }
+    if (!modelSiap) { info.textContent = "Model wajah belum siap, tunggu sebentar."; return; }
+    if (!aliran) { info.textContent = "Nyalakan kamera dulu."; return; }
+    if (mengambil) return;
+    mengambil = true;
+    var btn = document.getElementById("btnAmbil");
+    btn.disabled = true;
+    var contoh = [];
+    function langkah(n) {
+      if (n > 3) {
+        var d = daftar().filter(function (o) { return o.nama.toLowerCase() !== nama.toLowerCase(); });
+        d.push({ nama: nama, contoh: contoh });
+        simpan(KUNCI_DAFTAR, d);
+        tampilDaftar();
+        muat.textContent = "Model wajah siap. Wajah terdaftar: " + d.length + ".";
+        info.textContent = "Wajah " + nama + " terdaftar dengan " + contoh.length + " contoh. Lanjut ke tab Scan Hadir untuk mencoba.";
+        document.getElementById("nama").value = "";
+        mengambil = false; btn.disabled = false;
+        return;
+      }
+      info.textContent = "Mengambil contoh " + n + " dari 3… hadapkan wajah lurus ke kamera.";
+      deteksiSekali().then(function (hasil) {
+        if (hasil && hasil.descriptor) contoh.push(Array.from(hasil.descriptor));
+        else info.textContent = "Contoh " + n + ": wajah tidak terdeteksi, dicoba lagi…";
+        return tunggu(700);
+      }).then(function () {
+        if (contoh.length < n && n === 3 && !contoh.length) {
+          info.textContent = "Wajah tidak terdeteksi. Periksa cahaya dan jarak ±40–60 cm, lalu coba lagi.";
+          mengambil = false; btn.disabled = false;
+          return;
+        }
+        langkah(n + 1);
+      }).catch(function () {
+        info.textContent = "Pengambilan wajah gagal. Coba lagi.";
+        mengambil = false; btn.disabled = false;
+      });
+    }
+    langkah(1);
+  }
+
+  // ---------- scan hadir ----------
+  function jarak(a, b) {
+    var s = 0;
+    for (var i = 0; i < a.length; i++) { var d = a[i] - b[i]; s += d * d; }
+    return Math.sqrt(s);
+  }
+  function cocokkan(descriptor) {
+    return daftar().map(function (orang) {
+      var terdekat = Math.min.apply(null, orang.contoh.map(function (c) { return jarak(descriptor, c); }));
+      return { nama: orang.nama, jarak: terdekat };
+    }).sort(function (x, y) { return x.jarak - y.jarak; });
+  }
+  function catatHadir(nama) {
+    var c = catatan();
+    c.push({ nama: nama, jam: jamSekarang(), tanggal: tanggalHariIni() });
+    simpan(KUNCI_CATATAN, c);
+    tampilCatatan();
+    terakhir[nama] = Date.now();
+    statusEl.className = "hadir";
+    statusEl.textContent = "HADIR — " + nama + " · " + jamSekarang();
+    pilihanEl.innerHTML = "";
+    sebut(nama + ", hadir");
+  }
+  function putaranScan() {
+    if (mode !== "scan" || memindai) return;
+    if (!modelSiap || !aliran) { setTimeout(putaranScan, 600); return; }
+    memindai = true;
+    var mulai = performance.now();
+    deteksiSekali().then(function (hasil) {
+      var ms = Math.round(performance.now() - mulai);
+      prosesEl.textContent = "Waktu proses pindai terakhir: " + ms + " ms · Wajah terdaftar: " + daftar().length;
+      if (!hasil || !hasil.descriptor) {
+        statusEl.className = "";
+        statusEl.textContent = "Menunggu wajah…";
+        pilihanEl.innerHTML = "";
+      } else {
+        var urut = cocokkan(Array.from(hasil.descriptor));
+        if (!urut.length || urut[0].jarak > BATAS_RAGU) {
+          statusEl.className = "belum";
+          statusEl.textContent = "BELUM TERDAFTAR — wajah belum terdaftar";
+          pilihanEl.innerHTML = "";
+        } else if (urut[0].jarak <= BATAS_YAKIN) {
+          var nama = urut[0].nama;
+          if (Date.now() - (terakhir[nama] || 0) >= JEDA_ULANG) catatHadir(nama);
+          // dalam 20 detik: diam, tidak dicatat/disebut ulang
+        } else {
+          statusEl.className = "ragu";
+          statusEl.textContent = "RAGU — ketuk nama yang benar:";
+          pilihanEl.innerHTML = "";
+          urut.filter(function (x) { return x.jarak <= BATAS_RAGU; }).slice(0, 3).forEach(function (x) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = x.nama;
+            btn.onclick = function () { catatHadir(x.nama); };
+            pilihanEl.appendChild(btn);
+          });
+        }
+      }
+    }).catch(function () {
+      prosesEl.textContent = "Pindai gagal sesaat, dicoba lagi…";
+    }).then(function () {
+      memindai = false;
+      if (mode === "scan") setTimeout(putaranScan, 250);
+    });
+  }
+
+  // ---------- tombol & tab ----------
+  function gantiMode(m) {
+    mode = m;
+    document.getElementById("panelDaftar").classList.toggle("sembunyi", m !== "daftar");
+    document.getElementById("panelScan").classList.toggle("sembunyi", m !== "scan");
+    document.getElementById("tabDaftar").classList.toggle("aktif", m === "daftar");
+    document.getElementById("tabScan").classList.toggle("aktif", m === "scan");
+    if (m === "scan") putaranScan();
+  }
+  document.getElementById("tabDaftar").onclick = function () { gantiMode("daftar"); };
+  document.getElementById("tabScan").onclick = function () { gantiMode("scan"); };
+  document.getElementById("btnKamera").onclick = nyalakanKamera;
+  document.getElementById("btnGanti").onclick = function () { kameraDepan = !kameraDepan; nyalakanKamera(); };
+  document.getElementById("btnAmbil").onclick = ambilWajah;
+  document.getElementById("btnKosongDaftar").onclick = function () {
+    simpan(KUNCI_DAFTAR, []); tampilDaftar();
+    muat.textContent = "Model wajah siap. Wajah terdaftar: 0.";
+  };
+  document.getElementById("btnKosongCatatan").onclick = function () {
+    simpan(KUNCI_CATATAN, []); tampilCatatan();
+  };
+
+  tampilDaftar();
+  tampilCatatan();
+  muatModel();
+})();
+</script>
+</body>
+</html>
