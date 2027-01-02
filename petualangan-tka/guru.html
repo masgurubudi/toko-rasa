@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Rekap Guru — Petualangan TKA Matematika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e6f4ef;--surface:#ffffff;--surface-alt:#f2faf6;--text:#12312d;--dim:#4d6b66;
+  --border:#c9e2d8;--accent:#0b6e5d;--accent-strong:#0b3d3a;--on-accent:#ffffff;
+  --amber:#d97706;--amber-bg:#fef3c7;--coral:#c2410c;--coral-bg:#ffedd5;
+  --good:#15803d;--good-bg:#dcfce7;--bad:#b91c1c;--bad-bg:#fee2e2;--trail:#7fb8a8;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a2422;--surface:#123330;--surface-alt:#173f3a;--text:#e8f5f0;--dim:#a7c6bd;
+    --border:#24524b;--accent:#2dd4bf;--accent-strong:#99f6e4;--on-accent:#042f2e;
+    --amber:#fbbf24;--amber-bg:#453309;--coral:#fdba74;--coral-bg:#431407;
+    --good:#4ade80;--good-bg:#052e16;--bad:#fca5a5;--bad-bg:#450a0a;--trail:#2f6b5f;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:24px;min-height:100vh}
+button,select,input{min-height:2rem;font-family:inherit}
+main{margin:0 auto;width:100%;max-width:896px;padding:20px 16px 24px}
+footer{margin:0 auto;max-width:768px;padding:8px 16px 32px;text-align:center;font-size:12px;line-height:16px;color:var(--dim)}
+.kartu{background:var(--surface);border-radius:24px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.tombol-pil{border:2px solid var(--border);background:var(--surface);color:var(--text);border-radius:9999px;padding:8px 16px;font-size:14px;line-height:20px;font-weight:700;cursor:pointer}
+h1.judul{margin-top:16px;font-family:"Baloo 2","Nunito",system-ui,sans-serif;font-weight:700;font-size:24px;line-height:32px;color:var(--accent-strong)}
+.sub{font-size:14px;line-height:20px;color:var(--dim)}
+label{display:block;font-size:14px;line-height:20px;font-weight:700}
+.input{margin-top:4px;width:100%;border-radius:16px;border:2px solid var(--border);background:var(--surface-alt);padding:12px 16px;font-size:16px;line-height:24px;color:var(--text);outline:none}
+.input:focus{border-color:var(--accent)}
+.form-pin{margin-top:20px;max-width:384px}
+.tombol-rekap{margin-top:16px;width:100%;border:0;border-radius:16px;background:var(--accent);color:var(--on-accent);padding:12px 16px;font-family:"Baloo 2","Nunito",system-ui,sans-serif;font-weight:700;font-size:16px;line-height:24px;cursor:pointer}
+.tombol-rekap:disabled{opacity:.6}
+.galat{margin-top:12px;font-size:14px;line-height:20px;font-weight:600;color:var(--bad)}
+.baris-aksi{margin-top:20px;margin-bottom:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+.jumlah{font-size:14px;line-height:20px;font-weight:700}
+.grup-tombol{display:flex;gap:8px}
+.catatan-kaki{margin-top:12px;font-size:12px;line-height:16px;color:var(--dim)}
+ul.kartu-siswa{list-style:none}
+ul.kartu-siswa li{background:var(--surface);border-radius:24px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.05);margin-top:12px}
+ul.kartu-siswa li:first-child{margin-top:0}
+.baris-nama{display:flex;justify-content:space-between;gap:12px}
+.nama-siswa{font-weight:700;font-size:16px;line-height:24px}
+.meta-siswa{font-size:14px;line-height:20px;color:var(--dim)}
+.pil-bintang{flex-shrink:0;height:fit-content;border-radius:9999px;background:var(--amber-bg);color:var(--amber);padding:4px 12px;font-size:14px;line-height:20px;font-weight:800}
+.bintang-pos{margin-top:8px;display:flex;flex-wrap:wrap;column-gap:12px;row-gap:4px;font-size:14px;line-height:20px}
+.bintang-pos .glyph{color:var(--amber)}
+.bintang-pos .glyph .kosong{color:var(--dim);opacity:.5}
+.kosong-kotak{border-radius:24px;background:var(--surface);padding:24px;text-align:center;font-size:16px;line-height:24px;color:var(--dim)}
+.wadah-tabel{display:none}
+@media (min-width:768px){
+  ul.kartu-siswa{display:none}
+  .wadah-tabel{display:block;overflow-x:auto;border-radius:24px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  table{width:100%;min-width:1750px;border-collapse:collapse;font-size:14px;line-height:20px}
+  thead tr{background:var(--surface-alt);text-align:left}
+  th{font-weight:800;padding-top:12px;padding-bottom:12px}
+  tbody tr{border-top:1px solid var(--border)}
+  td{padding-top:12px;padding-bottom:12px}
+  .px4{padding-left:16px;padding-right:16px}.px3{padding-left:12px;padding-right:12px}.px2{padding-left:8px;padding-right:8px}
+  .tengah{text-align:center}
+  td.nama{font-weight:700}
+  td.terjauh{font-weight:800}
+  td.bintang-sel{text-align:center;color:var(--amber)}
+  td.bintang-sel .kosong{color:var(--dim);opacity:.5}
+  td.poin{text-align:center;font-weight:800}
+  td.aktif{color:var(--dim)}
+}
+.baris-pil{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.pil{border-radius:9999px;padding:8px 16px;font-size:14px;line-height:20px;font-weight:800;background:var(--surface);color:var(--accent-strong)}
+.pil.bintang{background:var(--amber-bg);color:var(--amber)}
+.baris-tombol-admin{margin-top:12px;display:flex;gap:8px}
+section.saringan{margin-top:20px}
+h2.bagian{font-family:"Baloo 2","Nunito",system-ui,sans-serif;font-weight:700;font-size:18px;line-height:28px}
+.grid-saringan{margin-top:12px;display:grid;gap:12px}
+@media (min-width:640px){.grid-saringan{grid-template-columns:1fr 1fr 1fr}}
+.label-centang{margin-top:12px;display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:600}
+.label-centang input{width:20px;height:20px;min-height:0}
+section.ringkasan{margin-top:20px}
+ul.ringkasan-list{list-style:none;margin-top:12px}
+ul.ringkasan-list li{margin-top:12px}
+ul.ringkasan-list li:first-child{margin-top:0}
+.tombol-sekolah{width:100%;text-align:left;border:2px solid transparent;border-radius:24px;padding:16px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.05);cursor:pointer;color:var(--text)}
+.tombol-sekolah.terpilih{border-color:var(--accent);background:var(--surface-alt)}
+.baris-sekolah{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.nama-sekolah{font-family:"Baloo 2","Nunito",system-ui,sans-serif;font-weight:700;font-size:16px;line-height:24px}
+.meta-sekolah{font-size:14px;line-height:20px;font-weight:600;color:var(--dim)}
+.detail-sekolah{margin-top:4px;font-size:14px;line-height:20px;color:var(--dim)}
+section.siswa-admin{margin-top:24px}
+.baris-judul-siswa{margin-bottom:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+</style>
+</head>
+<body>
+<div id="layar"></div>
+<footer>Mengikuti urutan buku Siap TKA SMP/MTs (Wiworo, BBGTK DIY) — Empat elemen lengkap M1–M24</footer>
+<script>
+"use strict";
+var FB_CFG = {"apiKey": "AIzaSyCRJo9Xou0X9K3ZGlvmArtUOod9ohR4lQk", "authDomain": "database-mpi-spendaka.firebaseapp.com", "projectId": "database-mpi-spendaka", "storageBucket": "database-mpi-spendaka.firebasestorage.app", "messagingSenderId": "909550540115", "appId": "1:909550540115:web:efcbb3efc2d138306bfda6"};
+var SCHOOLS = [{"nama": "MTs AL FALAH KARANGREJO", "npsn": "20584811", "kecamatan": "Arjosari"}, {"nama": "MTs DARUL HUDA TEMON", "npsn": "20584814", "kecamatan": "Arjosari"}, {"nama": "MTs GUPPI JETISKIDUL", "npsn": "20584810", "kecamatan": "Arjosari"}, {"nama": "MTs MA'ARIF 12 SEDAYU", "npsn": "69853440", "kecamatan": "Arjosari"}, {"nama": "MTs MA'ARIF GEMBONG", "npsn": "20584812", "kecamatan": "Arjosari"}, {"nama": "MTs MA'ARIF MLATI", "npsn": "20584813", "kecamatan": "Arjosari"}, {"nama": "MTs PEMBANGUNAN KIKIL", "npsn": "20584809", "kecamatan": "Arjosari"}, {"nama": "MTs PONDOK TREMAS", "npsn": "20584808", "kecamatan": "Arjosari"}, {"nama": "SMP NEGERI 1 ARJOSARI", "npsn": "20510961", "kecamatan": "Arjosari"}, {"nama": "SMP NEGERI 2 ARJOSARI", "npsn": "20510972", "kecamatan": "Arjosari"}, {"nama": "SMP NEGERI 3 ARJOSARI SATU ATAP", "npsn": "20549692", "kecamatan": "Arjosari"}, {"nama": "SMP NEGERI 4 ARJOSARI SATU ATAP", "npsn": "20573295", "kecamatan": "Arjosari"}, {"nama": "SMP PGRI ARJOSARI", "npsn": "20511079", "kecamatan": "Arjosari"}, {"nama": "MTs MA'ARIF 08 BANDAR", "npsn": "20584805", "kecamatan": "Bandar"}, {"nama": "MTs MUHAMMADIYAH BANDAR", "npsn": "20584817", "kecamatan": "Bandar"}, {"nama": "MTs MUHAMMADIYAH TUMPUK", "npsn": "20584815", "kecamatan": "Bandar"}, {"nama": "MTs NURUL FIKRI", "npsn": "20584816", "kecamatan": "Bandar"}, {"nama": "SMP ISLAM TERPADU MA ARIF BANDAR", "npsn": "69760669", "kecamatan": "Bandar"}, {"nama": "SMP NEGERI 1 BANDAR", "npsn": "20510960", "kecamatan": "Bandar"}, {"nama": "SMP NEGERI 2 BANDAR", "npsn": "20510971", "kecamatan": "Bandar"}, {"nama": "SMP NEGERI 3 BANDAR", "npsn": "20510940", "kecamatan": "Bandar"}, {"nama": "SMP NEGERI 4 BANDAR SATU ATAP", "npsn": "20557250", "kecamatan": "Bandar"}, {"nama": "SMP PGRI BANDAR", "npsn": "20511078", "kecamatan": "Bandar"}, {"nama": "MTs AL MUHAJIRIN", "npsn": "20584818", "kecamatan": "Donorojo"}, {"nama": "MTs MA'ARIF CIPTA INSAN MULIA", "npsn": "20584819", "kecamatan": "Donorojo"}, {"nama": "SMP NEGERI 1 DONOROJO", "npsn": "20510959", "kecamatan": "Donorojo"}, {"nama": "SMP NEGERI 2 DONOROJO", "npsn": "20510970", "kecamatan": "Donorojo"}, {"nama": "SMP NEGERI 3 DONOROJO", "npsn": "20510939", "kecamatan": "Donorojo"}, {"nama": "SMP NEGERI 4 DONOROJO SATU ATAP", "npsn": "20540380", "kecamatan": "Donorojo"}, {"nama": "SMP PGRI GENDARAN", "npsn": "20511077", "kecamatan": "Donorojo"}, {"nama": "MTs GUPPI SIDOMULYO", "npsn": "20584823", "kecamatan": "Kebonagung"}, {"nama": "MTs MA'ARIF 04 SIDOMULYO", "npsn": "20584824", "kecamatan": "Kebonagung"}, {"nama": "MTs MA'ARIF 06 MANTREN", "npsn": "20584825", "kecamatan": "Kebonagung"}, {"nama": "MTs MUHAMMADIYAH 03 KETRO", "npsn": "20584822", "kecamatan": "Kebonagung"}, {"nama": "MTs MUHAMMADIYAH 04 GEMBUK", "npsn": "20584821", "kecamatan": "Kebonagung"}, {"nama": "MTsN 2 PACITAN", "npsn": "20584820", "kecamatan": "Kebonagung"}, {"nama": "SMP NEGERI 1 KEBONAGUNG", "npsn": "20510967", "kecamatan": "Kebonagung"}, {"nama": "SMP NEGERI 2 KEBONAGUNG", "npsn": "20510969", "kecamatan": "Kebonagung"}, {"nama": "SMP NEGERI 3 KEBONAGUNG SATU ATAP", "npsn": "20573297", "kecamatan": "Kebonagung"}, {"nama": "SMP PGRI KEBONAGUNG", "npsn": "20511075", "kecamatan": "Kebonagung"}, {"nama": "MTs AL-HIMMAH", "npsn": "70010175", "kecamatan": "Nawangan"}, {"nama": "MTs MA'ARIF 11 TOKAWI", "npsn": "20584829", "kecamatan": "Nawangan"}, {"nama": "MTs MA'ARIF 13 NAWANGAN", "npsn": "20584828", "kecamatan": "Nawangan"}, {"nama": "MTs MUHAMMADIYAH 07 NAWANGAN", "npsn": "20584826", "kecamatan": "Nawangan"}, {"nama": "MTs MUHAMMADIYAH PAKIS BARU", "npsn": "20584806", "kecamatan": "Nawangan"}, {"nama": "MTs MUHAMMADIYAH PENGGUNG", "npsn": "20584827", "kecamatan": "Nawangan"}, {"nama": "SMP ISLAM TERPADU AL BANNA NAWANGAN", "npsn": "70004101", "kecamatan": "Nawangan"}, {"nama": "SMP NEGERI 1 NAWANGAN", "npsn": "20510968", "kecamatan": "Nawangan"}, {"nama": "SMP NEGERI 2 NAWANGAN", "npsn": "20510958", "kecamatan": "Nawangan"}, {"nama": "SMP NEGERI 3 NAWANGAN", "npsn": "20510938", "kecamatan": "Nawangan"}, {"nama": "SMP NEGERI 4 NAWANGAN", "npsn": "20510950", "kecamatan": "Nawangan"}, {"nama": "SMP PGRI GONDANG", "npsn": "20511076", "kecamatan": "Nawangan"}, {"nama": "MTs MA'ARIF 14 WONOASRI", "npsn": "20584831", "kecamatan": "Ngadirojo"}, {"nama": "MTs MA'ARIF WONOSOBO", "npsn": "20584830", "kecamatan": "Ngadirojo"}, {"nama": "SMP MIFTAHUL HUDA", "npsn": "20511072", "kecamatan": "Ngadirojo"}, {"nama": "SMP MUHAMMADIYAH 1 NGADIROJO", "npsn": "20511080", "kecamatan": "Ngadirojo"}, {"nama": "SMP NEGERI 1 NGADIROJO", "npsn": "20510937", "kecamatan": "Ngadirojo"}, {"nama": "SMP NEGERI 2 NGADIROJO", "npsn": "20510957", "kecamatan": "Ngadirojo"}, {"nama": "SMP NEGERI 3 NGADIROJO", "npsn": "20510946", "kecamatan": "Ngadirojo"}, {"nama": "SMP NEGERI 4 NGADIROJO SATU ATAP", "npsn": "20540381", "kecamatan": "Ngadirojo"}, {"nama": "SMP NEGERI 5 NGADIROJO SATU ATAP", "npsn": "20557251", "kecamatan": "Ngadirojo"}, {"nama": "MTs AL-ANWAR", "npsn": "20584834", "kecamatan": "Pacitan"}, {"nama": "MTs AL-QALAM", "npsn": "69761837", "kecamatan": "Pacitan"}, {"nama": "MTs MA'ARIF 02 PACITAN", "npsn": "20584833", "kecamatan": "Pacitan"}, {"nama": "MTsN 1 PACITAN", "npsn": "20584832", "kecamatan": "Pacitan"}, {"nama": "SMP ISLAM NAHDLATUSSUBBAN", "npsn": "20570463", "kecamatan": "Pacitan"}, {"nama": "SMP ISLAM TERPADU AR-RAHMAH", "npsn": "20574716", "kecamatan": "Pacitan"}, {"nama": "SMP MODEL AL-ISTIQOMAH PACITAN", "npsn": "20555834", "kecamatan": "Pacitan"}, {"nama": "SMP NEGERI 1 PACITAN", "npsn": "20510976", "kecamatan": "Pacitan"}, {"nama": "SMP NEGERI 2 PACITAN", "npsn": "20510956", "kecamatan": "Pacitan"}, {"nama": "SMP NEGERI 3 PACITAN", "npsn": "20510947", "kecamatan": "Pacitan"}, {"nama": "SMP NEGERI 4 PACITAN", "npsn": "20510949", "kecamatan": "Pacitan"}, {"nama": "SMP NEGERI 5 PACITAN SATU ATAP", "npsn": "20570232", "kecamatan": "Pacitan"}, {"nama": "SMP PGRI PACITAN", "npsn": "20511063", "kecamatan": "Pacitan"}, {"nama": "MTs AN-NUR", "npsn": "70010167", "kecamatan": "Pringkuku"}, {"nama": "MTs DINUL ISLAM", "npsn": "20584835", "kecamatan": "Pringkuku"}, {"nama": "MTs MAKKAH MADINATUL QUR'AN", "npsn": "70034995", "kecamatan": "Pringkuku"}, {"nama": "SMP MUHAMMADIYAH BOARDING SCHOOL PRINGKUKU", "npsn": "70014702", "kecamatan": "Pringkuku"}, {"nama": "SMP NEGERI 1 PRINGKUKU", "npsn": "20510975", "kecamatan": "Pringkuku"}, {"nama": "SMP NEGERI 2 PRINGKUKU", "npsn": "20510945", "kecamatan": "Pringkuku"}, {"nama": "SMP NEGERI 3 PRINGKUKU", "npsn": "20510955", "kecamatan": "Pringkuku"}, {"nama": "SMP PGRI SUGIHWARAS", "npsn": "20510965", "kecamatan": "Pringkuku"}, {"nama": "MTs MA'ARIF 7 BOMO", "npsn": "20584839", "kecamatan": "Punung"}, {"nama": "MTs MUHAMMADIYAH 11 TINATAR", "npsn": "20584838", "kecamatan": "Punung"}, {"nama": "MTs NURUL IMAN 1 PUNUNG", "npsn": "20584837", "kecamatan": "Punung"}, {"nama": "MTsN 3 PACITAN", "npsn": "20584836", "kecamatan": "Punung"}, {"nama": "SMP NEGERI 1 PUNUNG", "npsn": "20510974", "kecamatan": "Punung"}, {"nama": "SMP NEGERI 2 PUNUNG", "npsn": "20510944", "kecamatan": "Punung"}, {"nama": "SMP NEGERI 3 PUNUNG", "npsn": "20510954", "kecamatan": "Punung"}, {"nama": "MTs MA'ARIF 20 SUDIMORO", "npsn": "20584807", "kecamatan": "Sudimoro"}, {"nama": "MTs MA'ARIF SUDIMORO", "npsn": "20584841", "kecamatan": "Sudimoro"}, {"nama": "MTsS SA MISBAHUL JANNAH", "npsn": "20584842", "kecamatan": "Sudimoro"}, {"nama": "SMP NEGERI 1 SUDIMORO", "npsn": "20510973", "kecamatan": "Sudimoro"}, {"nama": "SMP NEGERI 2 SUDIMORO", "npsn": "20510943", "kecamatan": "Sudimoro"}, {"nama": "SMP NEGERI 3 SUDIMORO", "npsn": "20510953", "kecamatan": "Sudimoro"}, {"nama": "SMP NEGERI 4 SUDIMORO SATU ATAP", "npsn": "20549693", "kecamatan": "Sudimoro"}, {"nama": "SMP NEGERI 5 SUDIMORO SATU ATAP", "npsn": "20570242", "kecamatan": "Sudimoro"}, {"nama": "SMP NEGERI 6 SUDIMORO", "npsn": "69831500", "kecamatan": "Sudimoro"}, {"nama": "MTs AL FATTAH TAHUNAN", "npsn": "20584845", "kecamatan": "Tegalombo"}, {"nama": "MTs BABUSSALAM KASIHAN", "npsn": "20584846", "kecamatan": "Tegalombo"}, {"nama": "MTs MUHAMMADIYAH 01 TEGALOMBO", "npsn": "20584843", "kecamatan": "Tegalombo"}, {"nama": "MTs MUHAMMADIYAH 08 KASIHAN", "npsn": "20584844", "kecamatan": "Tegalombo"}, {"nama": "MTs MUHAMMADIYAH KEMUNING", "npsn": "20584847", "kecamatan": "Tegalombo"}, {"nama": "SMP HASYIM ASY'ARI KASIHAN", "npsn": "20570231", "kecamatan": "Tegalombo"}, {"nama": "SMP MUHAMMADIYAH 3", "npsn": "20511081", "kecamatan": "Tegalombo"}, {"nama": "SMP NEGERI 1 TEGALOMBO", "npsn": "20511021", "kecamatan": "Tegalombo"}, {"nama": "SMP NEGERI 2 TEGALOMBO", "npsn": "20510942", "kecamatan": "Tegalombo"}, {"nama": "SMP NEGERI 3 TEGALOMBO", "npsn": "20510952", "kecamatan": "Tegalombo"}, {"nama": "SMP NEGERI 4 TEGALOMBO SATU ATAP", "npsn": "20573296", "kecamatan": "Tegalombo"}, {"nama": "SMP NEGERI 5 TEGALOMBO SATU ATAP", "npsn": "69766201", "kecamatan": "Tegalombo"}, {"nama": "SMP PGRI TEGALOMBO", "npsn": "20510964", "kecamatan": "Tegalombo"}, {"nama": "MTs MA'ARIF 01 TULAKAN", "npsn": "60727517", "kecamatan": "Tulakan"}, {"nama": "MTs MA'ARIF 16 NGELO", "npsn": "20584850", "kecamatan": "Tulakan"}, {"nama": "MTs MA'ARIF 17 KALIKUNING", "npsn": "60727518", "kecamatan": "Tulakan"}, {"nama": "MTs MA'ARIF AL HIDAYAH KETRO", "npsn": "20584851", "kecamatan": "Tulakan"}, {"nama": "MTs MUHAMMADIYAH 02 TULAKAN", "npsn": "20584848", "kecamatan": "Tulakan"}, {"nama": "MTs MUHAMMADIYAH 05 KALIKUNING", "npsn": "20584849", "kecamatan": "Tulakan"}, {"nama": "MTs TERPADU AS SHIDDIEQ PADI", "npsn": "60727519", "kecamatan": "Tulakan"}, {"nama": "MTs TERPADU NURUL HUDA", "npsn": "69977748", "kecamatan": "Tulakan"}, {"nama": "SMP HASYIM ASY ARI TULAKAN", "npsn": "20511064", "kecamatan": "Tulakan"}, {"nama": "SMP MUHAMMADIYAH 2 TULAKAN", "npsn": "20511073", "kecamatan": "Tulakan"}, {"nama": "SMP NEGERI 1 TULAKAN", "npsn": "20511009", "kecamatan": "Tulakan"}, {"nama": "SMP NEGERI 2 TULAKAN", "npsn": "20510941", "kecamatan": "Tulakan"}, {"nama": "SMP NEGERI 3 TULAKAN", "npsn": "20510951", "kecamatan": "Tulakan"}, {"nama": "SMP NEGERI 4 TULAKAN", "npsn": "20510948", "kecamatan": "Tulakan"}, {"nama": "SMP PGRI MONTONGAN", "npsn": "20511074", "kecamatan": "Tulakan"}, {"nama": "SMP PGRI TULAKAN", "npsn": "20510963", "kecamatan": "Tulakan"}];
+var KECAMATAN = ["Arjosari","Bandar","Donorojo","Kebonagung","Nawangan","Ngadirojo","Pacitan","Pringkuku","Punung","Sudimoro","Tegalombo","Tulakan"];
+var BAB = [];
+for(var i=1;i<=24;i++)BAB.push("M"+i);
+var ELEMEN = [
+  {nama:"Bilangan",bab:["M1","M2","M3","M4","M5","M6"]},
+  {nama:"Aljabar",bab:["M7","M8","M9","M10","M11","M12","M13"]},
+  {nama:"Geometri",bab:["M14","M15","M16","M17","M18","M19","M20"]},
+  {nama:"Data",bab:["M21","M22","M23","M24"]}
+];
+var COLLECTION = "petualangan_tka";
+var PIN_MASTER = "112233";
+var layar = document.getElementById("layar");
+var semuaSiswa = [];
+var modeAdmin = false;
+var sekolahSaya = null;
+
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function fsURL(path){return "https://firestore.googleapis.com/v1/projects/"+FB_CFG.projectId+"/databases/(default)/documents"+path+"?key="+FB_CFG.apiKey;}
+function baca(fields,k){
+  var f=fields&&fields[k];if(!f)return null;
+  if(f.stringValue!==undefined)return f.stringValue;
+  if(f.integerValue!==undefined)return parseInt(f.integerValue,10);
+  if(f.timestampValue!==undefined)return f.timestampValue;
+  return null;
+}
+function bintangPos(siswa,kode){
+  var t=(((siswa.kemajuan||{}).bab||{})[kode]||{}).tuntas||[];
+  var b=0;
+  if(t.indexOf("sedang")>=0)b=1;
+  if(t.indexOf("menantang")>=0)b=2;
+  if(t.indexOf("sangat menantang")>=0&&t.indexOf("super menantang")>=0)b=3;
+  return b;
+}
+function glyph(b){return "★".repeat(b)+'<span class="kosong">'+"☆".repeat(3-b)+"</span>";}
+function fmtWaktu(iso){
+  if(!iso)return "—";
+  return new Date(iso).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jakarta"});
+}
+function muatSemua(){
+  var hasil=[];
+  function halaman(token){
+    var url=fsURL("/"+COLLECTION)+"&pageSize=300"+(token?"&pageToken="+encodeURIComponent(token):"");
+    return fetch(url).then(function(r){
+      if(!r.ok)throw new Error("gagal");
+      return r.json();
+    }).then(function(j){
+      (j.documents||[]).forEach(function(d){
+        var kemajuan={poin:0,bab:{}};
+        try{kemajuan=JSON.parse(baca(d.fields,"kemajuan")||"{}");}catch(e){}
+        hasil.push({
+          nama:baca(d.fields,"nama")||"",kelas:baca(d.fields,"kelas")||"",
+          npsn:baca(d.fields,"npsn")||"",sekolah:baca(d.fields,"sekolah")||"",
+          kecamatan:baca(d.fields,"kecamatan")||"",
+          poin:baca(d.fields,"poin")||0,bintang:baca(d.fields,"bintang")||0,
+          posTerjauh:baca(d.fields,"posTerjauh")||"M1",
+          diperbarui:baca(d.fields,"diperbarui")||"",kemajuan:kemajuan
+        });
+      });
+      if(j.nextPageToken)return halaman(j.nextPageToken);
+      return hasil;
+    });
+  }
+  return halaman(null);
+}
+function urutSiswa(daftar){
+  return daftar.slice().sort(function(a,b){
+    return a.kelas.localeCompare(b.kelas)||a.nama.localeCompare(b.nama);
+  });
+}
+function daftarSiswaHtml(daftar,tampilSekolah){
+  daftar=urutSiswa(daftar);
+  if(!daftar.length){
+    return '<p class="kosong-kotak">Belum ada siswa pada tampilan ini. Rekap akan terisi setelah siswa mulai berlatih.</p>';
+  }
+  var kartu='<ul class="kartu-siswa">'+daftar.map(function(s){
+    return '<li><div class="baris-nama"><div><div class="nama-siswa">'+esc(s.nama)+'</div>'+
+      '<div class="meta-siswa">Kelas '+esc(s.kelas)+' · Pos terjauh '+esc(s.posTerjauh)+'</div>'+
+      (tampilSekolah?'<div class="meta-siswa">'+esc(s.sekolah)+' · Kec. '+esc(s.kecamatan)+'</div>':'')+
+      '</div><span class="pil-bintang">★ '+s.bintang+'</span></div>'+
+      '<p class="bintang-pos">'+BAB.map(function(k){
+        return '<span><b>'+k+'</b> <span class="glyph">'+glyph(bintangPos(s,k))+'</span></span>';
+      }).join("")+'</p>'+
+      '<p class="meta-siswa" style="margin-top:8px">'+s.poin+' poin · Aktif terakhir '+esc(fmtWaktu(s.diperbarui))+'</p></li>';
+  }).join("")+'</ul>';
+  var tabel='<div class="wadah-tabel"><table><thead><tr>'+
+    '<th class="px4">Nama</th><th class="px3">Kelas</th>'+
+    (tampilSekolah?'<th class="px3">Sekolah</th><th class="px3">Kecamatan</th>':'')+
+    '<th class="px3">Pos Terjauh</th>'+
+    BAB.map(function(k){return '<th class="px2 tengah">'+k+'</th>';}).join("")+
+    '<th class="px3 tengah">Poin</th><th class="px4">Aktif Terakhir</th></tr></thead><tbody>'+
+    daftar.map(function(s){
+      return '<tr><td class="px4 nama">'+esc(s.nama)+'</td><td class="px3">'+esc(s.kelas)+'</td>'+
+        (tampilSekolah?'<td class="px3">'+esc(s.sekolah)+'</td><td class="px3">'+esc(s.kecamatan||"—")+'</td>':'')+
+        '<td class="px3 terjauh">'+esc(s.posTerjauh)+'</td>'+
+        BAB.map(function(k){return '<td class="px2 bintang-sel">'+glyph(bintangPos(s,k))+'</td>';}).join("")+
+        '<td class="px3 poin">'+s.poin+'</td><td class="px4 aktif">'+esc(fmtWaktu(s.diperbarui))+'</td></tr>';
+    }).join("")+'</tbody></table></div>';
+  return kartu+tabel;
+}
+var CATATAN_BINTANG='<p class="catatan-kaki">Bintang per pos: 1 = tingkat Sedang tuntas, 2 = Menantang tuntas, 3 = Sangat Menantang dan Super Menantang tuntas. Siswa diurutkan kelas lalu nama.</p>';
+
+function layarPin(){
+  layar.innerHTML='<main>'+
+    '<a href="index.html"><button class="tombol-pil" type="button">← Kembali</button></a>'+
+    '<h1 class="judul">Rekap Guru / Admin Kabupaten</h1>'+
+    '<p class="sub">Kemajuan siswa pada empat elemen (M1–M24). Guru masuk dengan <strong>NPSN sekolahnya</strong> (8 digit) dan hanya melihat siswa sekolahnya sendiri. Admin kabupaten masuk dengan PIN master dan melihat se-Kabupaten Pacitan.</p>'+
+    '<form class="kartu form-pin" id="form-pin"><label for="pin">PIN guru / admin</label>'+
+    '<input class="input" type="password" id="pin" inputmode="numeric" autocomplete="off" placeholder="NPSN sekolah atau PIN master">'+
+    '<div id="pesan"></div>'+
+    '<button class="tombol-rekap" type="submit" id="lihat">Lihat Rekap</button></form></main>';
+  document.getElementById("form-pin").onsubmit=function(ev){
+    ev.preventDefault();
+    var pesan=document.getElementById("pesan");
+    var pin=document.getElementById("pin").value.trim();
+    if(!pin){
+      pesan.innerHTML='<p class="galat">Isi PIN dulu: NPSN sekolah untuk guru, PIN master untuk admin kabupaten.</p>';
+      return;
+    }
+    var kunciSampai=parseInt(localStorage.getItem("petualangan-tka-kunci")||"0",10);
+    if(Date.now()<kunciSampai){
+      pesan.innerHTML='<p class="galat">Terlalu banyak PIN salah. Coba lagi setelah '+esc(fmtWaktu(new Date(kunciSampai).toISOString()))+'.</p>';
+      return;
+    }
+    var sekolah=null;
+    SCHOOLS.forEach(function(s){if(s.npsn===pin)sekolah=s;});
+    if(pin!==PIN_MASTER&&!sekolah){
+      var gagal=parseInt(localStorage.getItem("petualangan-tka-gagal")||"0",10)+1;
+      localStorage.setItem("petualangan-tka-gagal",String(gagal));
+      if(gagal>=5){
+        localStorage.setItem("petualangan-tka-kunci",String(Date.now()+10*60*1000));
+        localStorage.setItem("petualangan-tka-gagal","0");
+        pesan.innerHTML='<p class="galat">PIN tidak tepat lima kali. Akses dikunci 10 menit.</p>';
+      }else{
+        pesan.innerHTML='<p class="galat">PIN tidak tepat. Periksa kembali NPSN sekolah Bapak/Ibu.</p>';
+      }
+      return;
+    }
+    localStorage.setItem("petualangan-tka-gagal","0");
+    modeAdmin=pin===PIN_MASTER;
+    sekolahSaya=sekolah;
+    var tombol=document.getElementById("lihat");
+    tombol.disabled=true;tombol.textContent="Memuat…";
+    muatSemua().then(function(daftar){
+      semuaSiswa=daftar;
+      if(modeAdmin)layarAdmin();else layarSekolah();
+    }).catch(function(){
+      tombol.disabled=false;tombol.textContent="Lihat Rekap";
+      pesan.innerHTML='<p class="galat">Rekap belum bisa dimuat. Periksa koneksi lalu coba lagi.</p>';
+    });
+  };
+  window.scrollTo(0,0);
+}
+function muatUlang(selesai){
+  muatSemua().then(function(daftar){semuaSiswa=daftar;selesai();}).catch(function(){selesai();});
+}
+function layarSekolah(){
+  var daftar=semuaSiswa.filter(function(s){return s.npsn===sekolahSaya.npsn;});
+  layar.innerHTML='<main>'+
+    '<a href="index.html"><button class="tombol-pil" type="button">← Kembali</button></a>'+
+    '<h1 class="judul">Rekap '+esc(sekolahSaya.nama)+'</h1>'+
+    '<p class="sub">Kec. '+esc(sekolahSaya.kecamatan)+' · NPSN '+esc(sekolahSaya.npsn)+' · Kemajuan siswa sekolah ini pada empat elemen (M1–M24), urut kelas lalu nama.</p>'+
+    '<div class="baris-aksi"><p class="jumlah">'+daftar.length+' siswa terdaftar</p>'+
+    '<div class="grup-tombol"><button class="tombol-pil" id="muat-ulang">Muat Ulang</button>'+
+    '<button class="tombol-pil" id="keluar">Keluar</button></div></div>'+
+    daftarSiswaHtml(daftar,false)+CATATAN_BINTANG+'</main>';
+  document.getElementById("muat-ulang").onclick=function(){muatUlang(layarSekolah);};
+  document.getElementById("keluar").onclick=layarPin;
+  window.scrollTo(0,0);
+}
+function layarAdmin(){
+  var sekolahAktif=new Set(semuaSiswa.map(function(s){return s.npsn;}));
+  var totalBintang=semuaSiswa.reduce(function(n,s){return n+s.bintang;},0);
+  var totalPoin=semuaSiswa.reduce(function(n,s){return n+s.poin;},0);
+  var terpilih=null;
+  layar.innerHTML='<main>'+
+    '<a href="index.html"><button class="tombol-pil" type="button">← Kembali</button></a>'+
+    '<h1 class="judul">Admin Kabupaten Pacitan</h1>'+
+    '<p class="sub">Kemajuan siswa SMP/MTs se-Kabupaten Pacitan pada empat elemen (M1–M24).</p>'+
+    '<div class="baris-pil"><span class="pil">'+semuaSiswa.length+' siswa</span>'+
+    '<span class="pil">'+sekolahAktif.size+' dari '+SCHOOLS.length+' sekolah aktif</span>'+
+    '<span class="pil bintang">★ '+totalBintang+' bintang</span>'+
+    '<span class="pil">'+totalPoin+' poin</span></div>'+
+    '<div class="baris-tombol-admin"><button class="tombol-pil" id="muat-ulang">Muat Ulang</button>'+
+    '<button class="tombol-pil" id="keluar">Keluar</button></div>'+
+    '<section class="saringan kartu"><h2 class="bagian">Saring Sekolah</h2>'+
+    '<div class="grid-saringan">'+
+    '<div><label for="saring-kec">Kecamatan</label><select class="input" id="saring-kec">'+
+    '<option value="">Semua kecamatan</option>'+
+    KECAMATAN.map(function(k){return '<option>'+esc(k)+'</option>';}).join("")+'</select></div>'+
+    '<div><label for="cari">Cari nama sekolah</label><input class="input" type="search" id="cari" placeholder="mis. Kebonagung"></div>'+
+    '<div><label for="urut">Urutkan ringkasan</label><select class="input" id="urut">'+
+    '<option value="jauh">Paling jauh kemajuannya</option>'+
+    '<option value="siswa">Siswa terbanyak</option>'+
+    '<option value="nama">Nama sekolah</option></select></div></div>'+
+    '<label class="label-centang"><input type="checkbox" id="tampil-kosong"> Tampilkan juga sekolah yang belum ada siswanya</label>'+
+    '</section><div id="wadah-admin"></div></main>';
+  document.getElementById("muat-ulang").onclick=function(){muatUlang(layarAdmin);};
+  document.getElementById("keluar").onclick=layarPin;
+  function ringkasan(){
+    var per={};
+    SCHOOLS.forEach(function(s){
+      per[s.npsn]={npsn:s.npsn,nama:s.nama,kecamatan:s.kecamatan,siswa:0,bintang:0,poin:0,terjauh:"M1",
+        elemen:{Bilangan:0,Aljabar:0,Geometri:0,Data:0}};
+    });
+    semuaSiswa.forEach(function(s){
+      if(!per[s.npsn]){
+        per[s.npsn]={npsn:s.npsn,nama:s.sekolah||"(tanpa sekolah)",kecamatan:s.kecamatan||"",siswa:0,bintang:0,poin:0,terjauh:"M1",
+          elemen:{Bilangan:0,Aljabar:0,Geometri:0,Data:0},lama:true};
+      }
+      var p=per[s.npsn];
+      p.siswa++;p.bintang+=s.bintang;p.poin+=s.poin;
+      if(parseInt(s.posTerjauh.slice(1),10)>parseInt(p.terjauh.slice(1),10))p.terjauh=s.posTerjauh;
+      ELEMEN.forEach(function(e){
+        e.bab.forEach(function(k){p.elemen[e.nama]+=bintangPos(s,k);});
+      });
+    });
+    return Object.keys(per).map(function(k){return per[k];});
+  }
+  function gambar(){
+    var kec=document.getElementById("saring-kec").value;
+    var q=document.getElementById("cari").value.toLowerCase();
+    var urut=document.getElementById("urut").value;
+    var tampilKosong=document.getElementById("tampil-kosong").checked;
+    var daftar=ringkasan().filter(function(p){
+      return (tampilKosong||p.siswa>0)&&(!kec||p.kecamatan===kec)&&p.nama.toLowerCase().indexOf(q)>=0;
+    });
+    daftar.sort(function(a,b){
+      if(urut==="siswa")return b.siswa-a.siswa||a.nama.localeCompare(b.nama);
+      if(urut==="nama")return a.nama.localeCompare(b.nama);
+      return parseInt(b.terjauh.slice(1),10)-parseInt(a.terjauh.slice(1),10)||b.bintang-a.bintang||a.nama.localeCompare(b.nama);
+    });
+    var siswaTampil=terpilih?semuaSiswa.filter(function(s){return s.npsn===terpilih.npsn;}):
+      semuaSiswa.filter(function(s){
+        return (!kec||s.kecamatan===kec)&&s.sekolah.toLowerCase().indexOf(q)>=0;
+      });
+    document.getElementById("wadah-admin").innerHTML=
+      '<section class="ringkasan"><h2 class="bagian">Ringkasan per Sekolah ('+daftar.length+' sekolah)</h2>'+
+      '<p class="sub">Ketuk satu sekolah untuk melihat daftar siswanya.</p>'+
+      (daftar.length?'<ul class="ringkasan-list">'+daftar.map(function(p){
+        var rata=p.siswa?(p.bintang/p.siswa).toFixed(1).replace(".",","):"0";
+        return '<li><button class="tombol-sekolah'+(terpilih&&terpilih.npsn===p.npsn?" terpilih":"")+'" data-npsn="'+esc(p.npsn)+'">'+
+          '<span class="baris-sekolah"><span class="nama-sekolah">'+esc(p.nama)+'</span>'+
+          '<span class="meta-sekolah">'+(p.lama?"Catatan lama":"Kec. "+esc(p.kecamatan)+" · NPSN "+esc(p.npsn))+'</span></span>'+
+          '<span class="detail-sekolah" style="display:block">'+p.siswa+' siswa aktif · '+p.bintang+' bintang (rata-rata '+rata+' per siswa) · '+p.poin+' poin · pos terjauh '+p.terjauh+
+          ' · bintang per elemen: Bilangan '+p.elemen.Bilangan+', Aljabar '+p.elemen.Aljabar+', Geometri '+p.elemen.Geometri+', Data '+p.elemen.Data+
+          (terpilih&&terpilih.npsn===p.npsn?" · ✓ Sedang ditampilkan di bawah":"")+'</span></button></li>';
+      }).join("")+'</ul>'
+      :'<p class="kosong-kotak" style="margin-top:12px">Tidak ada sekolah yang cocok. Coba longgarkan saringannya, atau tampilkan juga sekolah yang belum ada siswanya.</p>')+
+      '</section>'+
+      '<section class="siswa-admin"><div class="baris-judul-siswa"><h2 class="bagian">'+
+      (terpilih?"Siswa "+esc(terpilih.nama)+" ("+siswaTampil.length+" siswa)":
+        "Semua Siswa Sesuai Saringan ("+siswaTampil.length+" siswa)")+'</h2>'+
+      (terpilih?'<button class="tombol-pil" id="semua-siswa">Lihat Semua Siswa</button>':'')+'</div>'+
+      daftarSiswaHtml(siswaTampil,!terpilih)+CATATAN_BINTANG+'</section>';
+    Array.prototype.forEach.call(document.querySelectorAll(".tombol-sekolah"),function(b){
+      b.onclick=function(){
+        var npsn=b.getAttribute("data-npsn");
+        terpilih=(terpilih&&terpilih.npsn===npsn)?null:
+          ringkasan().filter(function(p){return p.npsn===npsn;})[0];
+        gambar();
+      };
+    });
+    var tombolSemua=document.getElementById("semua-siswa");
+    if(tombolSemua)tombolSemua.onclick=function(){terpilih=null;gambar();};
+  }
+  document.getElementById("saring-kec").onchange=gambar;
+  document.getElementById("cari").oninput=gambar;
+  document.getElementById("urut").onchange=gambar;
+  document.getElementById("tampil-kosong").onchange=gambar;
+  gambar();
+  window.scrollTo(0,0);
+}
+layarPin();
+</script>
+</body>
+</html>
